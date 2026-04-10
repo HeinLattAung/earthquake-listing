@@ -3,27 +3,63 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kraken's Weather Check</title>
+    <title>Kraken's Earthquake Tracker</title>
     <link rel="stylesheet" href="./style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-    <div class="card">
-        <h1>Kraken's <br> Last 7-days ago Earthquake Data in Myanmar</h1>
-        <br>
-        <div class="data">
-            <table>
-                <thead>
-                    <tr class="table-header">
-                        <td><b>Location</b></td>
-                        <td><b>Time</b></td>
-                        <td><b>Magnitude</b></td>
-                    </tr>
-                </thead>
-                <tbody id="earthquake-data">
-                </tbody>
-                <tfoot>
-                </tfoot>
-            </table> 
+    <div class="container">
+        <div class="card">
+            <div class="card-header">
+                <div class="logo">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M2 12h2l3-9 4 18 4-18 3 9h2"/>
+                    </svg>
+                </div>
+                <h1>Kraken's Earthquake Tracker</h1>
+                <p class="subtitle">Live seismic activity in Myanmar &mdash; Last 30 days</p>
+            </div>
+
+            <div class="stats-bar" id="stats-bar">
+                <div class="stat">
+                    <span class="stat-value" id="total-count">--</span>
+                    <span class="stat-label">Total Events</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value" id="max-mag">--</span>
+                    <span class="stat-label">Max Magnitude</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value" id="avg-mag">--</span>
+                    <span class="stat-label">Avg Magnitude</span>
+                </div>
+            </div>
+
+            <div class="data-wrapper">
+                <div class="loading" id="loading">
+                    <div class="spinner"></div>
+                    <p>Fetching earthquake data...</p>
+                </div>
+                <div class="data" id="data-container" style="display:none;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Location</th>
+                                <th>Time</th>
+                                <th>Magnitude</th>
+                            </tr>
+                        </thead>
+                        <tbody id="earthquake-data">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card-footer">
+                <p>Data source: USGS Earthquake Hazards Program</p>
+            </div>
         </div>
     </div>
 
