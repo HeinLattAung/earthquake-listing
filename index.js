@@ -5,7 +5,7 @@ startDate.setDate(today.getDate() - 30);
 const formattedStartDate = startDate.toISOString().split('T')[0];
 const formattedEndDate = today.toISOString().split('T')[0];
 
-const url = `https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=${formattedStartDate}&endtime=${formattedEndDate}&minmagnitude=0.1&latitude=21.9162&longitude=95.9560&maxradiuskm=500`;
+const url = `https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=${formattedStartDate}&endtime=${formattedEndDate}&minmagnitude=0.1&minlatitude=9.5&maxlatitude=28.5&minlongitude=92.0&maxlongitude=101.5`;
 
 function getMagClass(mag) {
     if (mag >= 6) return 'mag-extreme';
@@ -36,15 +36,21 @@ fetch(url)
         loading.style.display = 'none';
         dataContainer.style.display = 'block';
 
-        if (data.features && data.features.length > 0) {
+        // Filter to only Myanmar/Burma earthquakes
+        const features = (data.features || []).filter(f => {
+            const place = (f.properties.place || '').toLowerCase();
+            return place.includes('myanmar') || place.includes('burma');
+        });
+
+        if (features.length > 0) {
             // Update stats
-            const mags = data.features.map(f => f.properties.mag).filter(m => m != null);
-            document.getElementById('total-count').textContent = data.features.length;
+            const mags = features.map(f => f.properties.mag).filter(m => m != null);
+            document.getElementById('total-count').textContent = features.length;
             document.getElementById('max-mag').textContent = Math.max(...mags).toFixed(1);
             document.getElementById('avg-mag').textContent = (mags.reduce((a, b) => a + b, 0) / mags.length).toFixed(1);
 
             // Build rows
-            tbody.innerHTML = data.features.map((feature, i) => {
+            tbody.innerHTML = features.map((feature, i) => {
                 const place = feature.properties.place || 'Unknown location';
                 const mag = feature.properties.mag ?? 0;
                 const time = formatTime(feature.properties.time);
