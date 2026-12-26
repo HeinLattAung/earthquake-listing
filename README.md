@@ -2,7 +2,7 @@
 
 **Was that an earthquake, where, and how strong?** The latest earthquakes in and near Myanmar, and every one listed since 1900, in Burmese and English.
 
-[Open the site](https://earthquake-listing-in-myanmar.vercel.app) · [Burmese](https://earthquake-listing-in-myanmar.vercel.app/my)
+[Open the site](https://myanmarquakes.vercel.app) · [Burmese](https://myanmarquakes.vercel.app/my)
 
 ![The main screen: the latest earthquake in one sentence, then a map of Myanmar beside a timeline of ten years](docs/images/main.webp)
 
