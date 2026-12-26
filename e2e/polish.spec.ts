@@ -52,6 +52,17 @@ for (const path of ["/", "/my"])
     expect(await name.evaluate((link) => link.scrollWidth - link.clientWidth)).toBeLessThanOrEqual(0);
   });
 
+test("draws the Burmese language link with our own letters", async ({ page }) => {
+  await page.goto(QUIET);
+  await page.evaluate(() => document.fonts.ready);
+  const loaded = await page.evaluate(() =>
+    [...document.fonts].filter((font) => font.status === "loaded").map((font) => font.family.replaceAll('"', "")),
+  );
+  expect(loaded).toContain("Burmese Word");
+  // The whole Burmese font is only for Burmese pages.
+  expect(loaded).not.toContain("Noto Sans Myanmar");
+});
+
 test("shows the country before any script has run", async ({ browser }) => {
   const page = await browser.newPage({ javaScriptEnabled: false });
   await page.goto(QUIET);

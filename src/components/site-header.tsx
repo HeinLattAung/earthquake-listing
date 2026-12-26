@@ -34,7 +34,8 @@ export function SiteHeader({ path, isAlarm = false, isElsewhere = false }: SiteH
           {site.skip}
         </a>
         <Link
-          href={pathIn(lang, "/")} // One line, also with the letters that show before ours arrive. A second line would push the page down.
+          // One line, also with the letters that show before ours arrive. A second line would push the page down.
+          href={pathIn(lang, "/")}
           className="mr-auto min-w-0 overflow-hidden py-2.5 font-strong whitespace-nowrap md:[font-stretch:112%]"
         >
           {site.name}
@@ -57,8 +58,8 @@ export function SiteHeader({ path, isAlarm = false, isElsewhere = false }: SiteH
             hrefLang={other}
             // The filters and the selection come along.
             onClick={(event) => (event.currentTarget.href = otherPath + location.search)}
-            // One Burmese word is not worth loading the Burmese font, and every device has one.
-            className={cn(linkStyle, other === "my" && "font-[system-ui]")}
+            // One word is not worth the whole Burmese font, so it has its own small file.
+            className={cn(linkStyle, other === "my" && "[font-family:'Burmese_Word',system-ui]")}
           >
             {wordsFor(other).site.language}
           </a>
