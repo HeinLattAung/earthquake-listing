@@ -1,0 +1,303 @@
+# Burmese wording
+
+This is a first version. **No native reader has checked it yet.** Please read the right column. To change something, edit `src/words/my.ts` and `src/words/my-towns.ts`.
+
+Look at these first:
+
+1. **Safety.** The sentence in the footer that this is not a warning service, and "More earthquakes can follow."
+2. **Main terms.** ပြင်းအား for magnitude, အနက် for depth, စစ်ကိုင်းပြတ်ရွေ့ for the Sagaing fault, အိန္ဒိယမြေထုချပ် for the Indian plate, နောက်ဆက်တွဲ for "What followed". The English site avoids the word aftershock, because the grouping is not proof. The Burmese should not promise more either.
+3. **Town names.** Kanbe has no Burmese name yet, because the right spelling is not certain. USGS writes Myaydo, an old name. The town there is taken to be Aunglan (အောင်လံ). Most small towns abroad stay in Latin letters.
+4. **Dates in lists** are day, month, year: ၂၈-၃-၂၀၂၅. The names of the months did not fit on a phone.
+5. **Short months** on the timeline, such as ဖေ and ဩ.
+
+The examples use the Mandalay earthquake of 2025. The other numbers are made up.
+
+## Sentences that change with the earthquake
+
+| English | Burmese |
+| --- | --- |
+| Magnitude 7.7 near Mandalay | ပြင်းအား ၇.၇၊ မန္တလေးအနီး |
+| Magnitude 4.3, 20 km north-northeast of Myingyan | ပြင်းအား ၄.၃၊ မြင်းခြံ မြောက်-အရှေ့မြောက်ဘက် ၂၀ ကီလိုမီတာ |
+| 28 March 2025 at 12:50, 10 km deep, 523 km from Bago. 2,545 people told USGS they felt it. | ၂၀၂၅ ခုနှစ် မတ် ၂၈ ရက် ၁၂:၅၀ နာရီ၊ အနက် ၁၀ ကီလိုမီတာ၊ ပဲခူးမှ ၅၂၃ ကီလိုမီတာအကွာ။ လှုပ်ခတ်မှု ခံစားရကြောင်း လူ ၂,၅၄၅ ဦးက USGS သို့ သတင်းပို့ထားပါသည်။ |
+| Nobody has told USGS they felt it. | လှုပ်ခတ်မှု ခံစားရကြောင်း USGS သို့ သတင်းပို့သူ မရှိသေးပါ။ |
+| 269 others are listed within 150 km since 1900. 1 was at least this strong. The typical magnitude was 4.4. | ၁၉၀၀ ပြည့်နှစ်မှစ၍ ၁၅၀ ကီလိုမီတာအတွင်း အခြားငလျင် ၂၆၉ ကြိမ် စာရင်းတွင် ရှိပါသည်။ ၎င်းတို့အနက် ၁ ကြိမ်သည် ဤငလျင်နှင့် အနည်းဆုံး ပြင်းအားတူပါသည်။ အများအားဖြင့် ပြင်းအား ၄.၄ ဝန်းကျင် ရှိပါသည်။ |
+| At least 72 earthquakes followed nearby, the strongest 6.7. | ဤငလျင်နောက်ပိုင်း အနီးတစ်ဝိုက်တွင် အနည်းဆုံး ၇၂ ကြိမ် ထပ်လှုပ်ခဲ့ပြီး အပြင်းဆုံးမှာ ပြင်းအား ၆.၇ ဖြစ်ပါသည်။ |
+| 2 weaker earthquakes came in the less than a minute before it. | ဤငလျင်မတိုင်မီ တစ်မိနစ်အောက်အတွင်း ပိုအားနည်းသော ငလျင် ၂ ကြိမ် လှုပ်ခဲ့ပါသည်။ |
+| It came 18 months after a stronger one: Magnitude 7.7 near Mandalay. They probably belong together. | ပိုပြင်းသော ငလျင်တစ်ခုပြီး ၁၈ လအကြာတွင် လှုပ်ခဲ့ပါသည်– ပြင်းအား ၇.၇၊ မန္တလေးအနီး။ နှစ်ခုစလုံး ဆက်စပ်နေနိုင်ပါသည်။ |
+| Shallow earthquakes shake the ground right above them the most. USGS often writes 10 km when it cannot measure the depth. | အနက်တိမ်သော ငလျင်များသည် အပေါ်တည့်တည့်ရှိ မြေပြင်ကို အပြင်းဆုံး လှုပ်ခတ်စေပါသည်။ အနက်ကို မတိုင်းတာနိုင်သည့်အခါ USGS က ၁၀ ကီလိုမီတာဟု ရေးလေ့ရှိပါသည်။ |
+| At this depth the shaking right above it is weaker than from a shallow earthquake of the same size. | ဤအနက်တွင် အပေါ်တည့်တည့်ရှိ လှုပ်ခတ်မှုသည် ပြင်းအားတူ အနက်တိမ်ငလျင်ထက် ပိုအားနည်းပါသည်။ |
+| Deep earthquakes are often felt far away, but less strongly right above them. | အနက်ကြီးသော ငလျင်များကို အဝေးမှပင် ခံစားရတတ်သော်လည်း အပေါ်တည့်တည့်တွင် လှုပ်ခတ်မှု ပိုအားနည်းပါသည်။ |
+| USGS does not know how deep it was. | ငလျင်၏ အနက်ကို USGS မသိရပါ။ |
+| 41 earthquakes of magnitude 5 or more less than 30 km deep within 100 km of Bago since 1900 | ၁၉၀၀ ပြည့်နှစ်မှစ၍ ပဲခူးမှ ၁၀၀ ကီလိုမီတာအတွင်း အနက် ၃၀ ကီလိုမီတာအောက် ပြင်းအား ၅ နှင့်အထက် ငလျင် ၄၁ ကြိမ် |
+| No earthquakes more than 70 km deep from 1950 to 1981 | ၁၉၅၀ ပြည့်နှစ်မှ ၁၉၈၁ ခုနှစ်အထိ အနက် ၇၀ ကီလိုမီတာအထက် ငလျင် မတွေ့ပါ |
+| The latest earthquake was 2 hours ago, on 28 March 2025 at 12:50 Myanmar time. | နောက်ဆုံးငလျင်သည် လွန်ခဲ့သော ၂ နာရီက မြန်မာစံတော်ချိန် ၂၀၂၅ ခုနှစ် မတ် ၂၈ ရက် ၁၂:၅၀ နာရီတွင် လှုပ်ခဲ့ပါသည်။ |
+| 2 hours ago, on 28 March 2025 at 12:50 Myanmar time. 10 km deep. 3 more earthquakes since, the strongest 4.6. | လွန်ခဲ့သော ၂ နာရီက မြန်မာစံတော်ချိန် ၂၀၂၅ ခုနှစ် မတ် ၂၈ ရက် ၁၂:၅၀ နာရီတွင် လှုပ်ခဲ့ပါသည်။ အနက် ၁၀ ကီလိုမီတာ။ ထို့နောက် ငလျင် ၃ ကြိမ် ထပ်လှုပ်ခဲ့ပြီး အပြင်းဆုံးမှာ ပြင်းအား ၄.၆ ဖြစ်ပါသည်။ |
+| 2 hours ago, on 28 March 2025 at 12:50 Myanmar time. 10 km deep. More earthquakes can follow. | လွန်ခဲ့သော ၂ နာရီက မြန်မာစံတော်ချိန် ၂၀၂၅ ခုနှစ် မတ် ၂၈ ရက် ၁၂:၅၀ နာရီတွင် လှုပ်ခဲ့ပါသည်။ အနက် ၁၀ ကီလိုမီတာ။ နောက်ထပ် ငလျင်များ လှုပ်နိုင်ပါသည်။ |
+| Checked with USGS less than a minute ago. A new earthquake can take a while to appear. | USGS တွင် ယခုလေးတင် စစ်ဆေးထားပါသည်။ ငလျင်အသစ် ပေါ်လာရန် အချိန်အနည်းငယ် ကြာနိုင်ပါသည်။ |
+| 889 earthquakes in the last 10 years | ပြီးခဲ့သော ၁၀ နှစ်အတွင်း ငလျင် ၈၈၉ ကြိမ် |
+| Strongest in the last year | ပြီးခဲ့သော တစ်နှစ်အတွင်း အပြင်းဆုံးငလျင်များ |
+| USGS cannot be reached. This list was saved on 28 March 2025 at 14:50, so newer earthquakes are missing. | USGS ကို ဆက်သွယ်၍ မရပါ။ ဤစာရင်းကို ၂၀၂၅ ခုနှစ် မတ် ၂၈ ရက် ၁၄:၅၀ နာရီတွင် သိမ်းထားသဖြင့် ထို့နောက်ပိုင်း ငလျင်များ မပါသေးပါ။ |
+| USGS cannot be reached. This is what was known on 28 March 2025 at 14:50. | USGS ကို ဆက်သွယ်၍ မရပါ။ ဤသည်မှာ ၂၀၂၅ ခုနှစ် မတ် ၂၈ ရက် ၁၄:၅၀ နာရီတွင် သိရှိထားသော အချက်အလက် ဖြစ်ပါသည်။ |
+| 28 March 2025 at 12:50 Myanmar time, 10 km deep. See where it was, how far from your city, and what followed. | မြန်မာစံတော်ချိန် ၂၀၂၅ ခုနှစ် မတ် ၂၈ ရက် ၁၂:၅၀ နာရီ၊ အနက် ၁၀ ကီလိုမီတာ။ မည်သည့်နေရာတွင် လှုပ်ခဲ့သည်၊ သင့်မြို့မှ မည်မျှဝေးသည်၊ နောက်ပိုင်း ဘာဖြစ်ခဲ့သည်ကို ကြည့်ပါ။ |
+| 28 March 2025 at 12:50 Myanmar time, 2 hours ago. | လွန်ခဲ့သော ၂ နာရီက မြန်မာစံတော်ချိန် ၂၀၂၅ ခုနှစ် မတ် ၂၈ ရက် ၁၂:၅၀ နာရီ။ |
+| At least 42 followed in 30 days | ရက် ၃၀ အတွင်း အနည်းဆုံး ၄၂ ကြိမ် ထပ်လှုပ်ခဲ့သည် |
+| At least 4 followed so far | ယခုအထိ အနည်းဆုံး ၄ ကြိမ် ထပ်လှုပ်ခဲ့သည် |
+| 269 earthquakes here since 1900 | ဤနေရာတွင် ၁၉၀၀ ပြည့်နှစ်မှစ၍ ငလျင် ၂၆၉ ကြိမ် |
+| All earthquakes near Sagaing | စစ်ကိုင်းအနီးရှိ ငလျင်အားလုံး |
+| Show 50 more | နောက်ထပ် ၅၀ ခု ပြရန် |
+| 50 of 3,179 shown | ၃,၁၇၉ ခုအနက် ၅၀ ခု ပြထားသည် |
+| 5 or more | ၅ မှစ၍ |
+| 1950s | ၁၉၅၀–၁၉၅၉ |
+| 2020s so far | ၂၀၂၀–ယခု |
+| 28 Mar 2025 | ၂၈-၃-၂၀၂၅ |
+
+## Header and footer
+
+| English | Burmese |
+| --- | --- |
+| Myanmar earthquakes | မြန်မာ့ငလျင်များ |
+| %s, Myanmar earthquakes | %s၊ မြန်မာ့ငလျင်များ |
+| The latest earthquakes in and near Myanmar, and every one listed since 1900. | မြန်မာနိုင်ငံနှင့် အနီးတစ်ဝိုက်ရှိ နောက်ဆုံးငလျင်များနှင့် ၁၉၀၀ ပြည့်နှစ်မှစ၍ စာရင်းရှိ ငလျင်အားလုံး။ |
+| English | မြန်မာ |
+| Skip to content | အကြောင်းအရာသို့ သွားရန် |
+| Main | ပင်မ |
+| Now | ယခု |
+| History | မှတ်တမ်း |
+| Earthquakes from the US Geological Survey, which lists few below magnitude 4 in Myanmar. You can feel shaking that never appears here. This is not a warning service. | ငလျင်အချက်အလက်များကို အမေရိကန် ဘူမိဗေဒဌာန (USGS) မှ ရယူထားပါသည်။ မြန်မာနိုင်ငံရှိ ပြင်းအား ၄ အောက် ငလျင်အများစု ဤစာရင်းတွင် မပါပါ။ ဤနေရာတွင် မပေါ်သော လှုပ်ခတ်မှုကိုလည်း ခံစားရနိုင်ပါသည်။ ဤဝဘ်ဆိုက်သည် ကြိုတင်သတိပေးသည့် ဝန်ဆောင်မှု မဟုတ်ပါ။ |
+
+## On several pages
+
+| English | Burmese |
+| --- | --- |
+| Magnitude | ပြင်းအား |
+| Depth | အနက် |
+| Under 30 km | ၃၀ ကီလိုမီတာအောက် |
+| 30 to 70 km | ၃၀ မှ ၇၀ ကီလိုမီတာ |
+| Over 70 km | ၇၀ ကီလိုမီတာအထက် |
+| Your city | သင့်မြို့ |
+| Choose | ရွေးပါ |
+| See how far away it was | မည်မျှဝေးသည်ကို ကြည့်ရန် |
+| Open this earthquake | ဤငလျင်ကို ဖွင့်ရန် |
+| Earlier | ယခင် |
+| Later | နောက် |
+| Try again | ထပ်ကြိုးစားရန် |
+| Since 1900 | ၁၉၀၀ မှစ၍ |
+| Older lists are incomplete. More dots do not mean more earthquakes. | ရှေးစာရင်းများ မပြည့်စုံပါ။ အစက်များခြင်းသည် ငလျင်ပိုများခြင်းကို မဆိုလိုပါ။ |
+| Loading earthquakes… | ငလျင်များကို ရယူနေသည်… |
+| The earthquakes could not be loaded | ငလျင်များကို မရယူနိုင်ပါ |
+| The earthquakes since 1900 could not be loaded | ၁၉၀၀ မှစ၍ ငလျင်များကို မရယူနိုင်ပါ |
+| Check your connection, then try again. | အင်တာနက်ချိတ်ဆက်မှုကို စစ်ဆေးပြီး ထပ်ကြိုးစားပါ။ |
+| Live data is not available | နောက်ဆုံးရ အချက်အလက် မရနိုင်သေးပါ |
+| Earthquakes | ငလျင်များ |
+
+## Main screen
+
+| English | Burmese |
+| --- | --- |
+| Mostly magnitude 4 and above. USGS lists few smaller ones here. | အများစုမှာ ပြင်းအား ၄ နှင့်အထက် ဖြစ်ပါသည်။ ပိုသေးသော ငလျင်အနည်းငယ်ကိုသာ USGS က စာရင်းသွင်းပါသည်။ |
+| Period shown | ပြထားသော ကာလ |
+| 1 year | ၁ နှစ် |
+| 10 years | ၁၀ နှစ် |
+| Since 1900 | ၁၉၀၀ မှစ၍ |
+| Loading earthquakes since 1900… | ၁၉၀၀ မှစ၍ ငလျင်များကို ရယူနေသည်… |
+| The latest earthquake | နောက်ဆုံးငလျင် |
+| The strongest this week | ယခုသီတင်းပတ်၏ အပြင်းဆုံးငလျင် |
+| Under the surface | မြေမျက်နှာပြင်အောက် |
+| The country seen from the east, with north to the right. Many shallow earthquakes follow the Sagaing fault. The deep ones are where the Indian plate sinks below Myanmar. | နိုင်ငံကို အရှေ့ဘက်မှ ကြည့်ထားပြီး မြောက်ဘက်သည် ညာဘက်တွင် ရှိပါသည်။ အနက်တိမ်သော ငလျင်အများအပြားသည် စစ်ကိုင်းပြတ်ရွေ့တစ်လျှောက် ဖြစ်ပါသည်။ အနက်ကြီးသော ငလျင်များမှာ အိန္ဒိယမြေထုချပ် မြန်မာနိုင်ငံအောက်သို့ ငုပ်ဝင်နေသည့် နေရာတွင် ဖြစ်ပါသည်။ |
+| Depth is stretched so it can be seen, and the depth lines fit the deep earthquakes in the west. When USGS cannot measure a depth it often writes 10 or 35 km, so some earthquakes form flat layers. | မြင်သာစေရန် အနက်ကို ဆွဲဆန့်ထားပြီး အနက်ပြမျဉ်းများသည် အနောက်ဘက်ရှိ အနက်ကြီးသော ငလျင်များအတွက် မှန်ကန်ပါသည်။ အနက်ကို မတိုင်းတာနိုင်သည့်အခါ USGS က ၁၀ သို့မဟုတ် ၃၅ ကီလိုမီတာဟု ရေးလေ့ရှိသောကြောင့် အချို့ငလျင်များ အလွှာပြားသဖွယ် ပေါ်နေပါသည်။ |
+| Latest | နောက်ဆုံးငလျင်များ |
+| Search all earthquakes since 1900 | ၁၉၀၀ မှစ၍ ငလျင်အားလုံးကို ရှာရန် |
+| There are no earthquakes to show | ပြစရာ ငလျင် မရှိပါ |
+| Try again in a minute. | တစ်မိနစ်ခန့်အကြာ ထပ်ကြိုးစားပါ။ |
+
+## Pictures, for screen readers
+
+| English | Burmese |
+| --- | --- |
+| Map of Myanmar beside a timeline. Both share the north to south axis. The lists below have the same earthquakes. | မြန်မာမြေပုံနှင့် အချိန်မျဉ်း။ နှစ်ခုစလုံး မြောက်မှတောင်သို့ အမြင့်တူ ပြထားပါသည်။ အောက်ပါစာရင်းများတွင် တူညီသော ငလျင်များ ပါရှိပါသည်။ |
+| Map of the surroundings beside a timeline. Both share the north to south axis. | အနီးတစ်ဝိုက်မြေပုံနှင့် အချိန်မျဉ်း။ နှစ်ခုစလုံး မြောက်မှတောင်သို့ အမြင့်တူ ပြထားပါသည်။ |
+| Myanmar lying flat, with each earthquake drawn below the surface at its depth. | ပြားချပ်ချပ် ပြထားသော မြန်မာမြေပုံအောက်တွင် ငလျင်တစ်ခုစီကို ၎င်း၏အနက်၌ ပြထားပါသည်။ |
+| A cut through the ground from west to east, with each earthquake at its depth. | အနောက်မှအရှေ့သို့ မြေကို ဖြတ်ကြည့်ပုံ။ ငလျင်တစ်ခုစီကို ၎င်း၏အနက်၌ ပြထားပါသည်။ |
+| 2025 Mandalay earthquake | ၂၀၂၅ မန္တလေးငလျင် |
+
+## Earthquake page
+
+| English | Burmese |
+| --- | --- |
+| Earthquake not found | ငလျင်ကို မတွေ့ပါ |
+| The earthquake on a map of Myanmar | မြန်မာမြေပုံပေါ်ရှိ ငလျင်၏ တည်နေရာ |
+| It was offshore. | ပင်လယ်ပြင်တွင် လှုပ်ခဲ့ပါသည်။ |
+| It was near the border, so it may have been on the other side. | နယ်စပ်အနီးတွင် ဖြစ်သဖြင့် တစ်ဖက်နိုင်ငံတွင် လှုပ်ခဲ့ခြင်းလည်း ဖြစ်နိုင်ပါသည်။ |
+| Share | မျှဝေရန် |
+| Link copied | လင့်ခ်ကို ကူးပြီးပါပြီ |
+| Could not copy. Use the address of this page. | ကူး၍ မရပါ။ ဤစာမျက်နှာ၏ လိပ်စာကို သုံးပါ။ |
+| Tell USGS if you felt it | ခံစားရပါက USGS သို့ သတင်းပို့ရန် |
+| More at USGS | USGS တွင် ဆက်ဖတ်ရန် |
+| Who felt it | ခံစားရသူများ |
+| People could not report to USGS yet. | ထိုအချိန်က USGS သို့ သတင်းပို့၍ မရသေးပါ။ |
+| Many who feel an earthquake do not report it. | ငလျင်ကို ခံစားရသော်လည်း သတင်းမပို့သူ များပါသည်။ |
+| How usual it is here | ဤနေရာတွင် ဖြစ်လေ့ရှိမှု |
+| Before and after | ရှေ့နှင့် နောက် |
+| No other listed earthquake seems to belong to it. | စာရင်းတွင် ဤငလျင်နှင့် ဆက်စပ်ပုံရသော အခြားငလျင် မရှိပါ။ |
+| Found with a common rule for place and time. It can miss some, or include one that is not related. | နေရာနှင့် အချိန်ဆိုင်ရာ အသုံးများသော စည်းမျဉ်းဖြင့် ရှာထားပါသည်။ အချို့ကို လွတ်သွားနိုင်ပြီး မဆက်စပ်သော ငလျင်လည်း ပါနိုင်ပါသည်။ |
+| Within 150 km. Older lists are incomplete, so more dots do not mean more earthquakes. | ၁၅၀ ကီလိုမီတာအတွင်း။ ရှေးစာရင်းများ မပြည့်စုံသောကြောင့် အစက်များခြင်းသည် ငလျင်ပိုများခြင်းကို မဆိုလိုပါ။ |
+| Earthquakes shown | ပြထားသော ငလျင်များ |
+| What followed | နောက်ဆက်တွဲ |
+| This earthquake | ဤငလျင် |
+| Below the ground here | ဤနေရာ၏ မြေအောက် |
+| A cut through the ground from west, on the left, to east. It shows the same earthquakes as the map. Depth has the same scale as distance, so this is the true shape. | ဘယ်ဘက်ရှိ အနောက်မှ ညာဘက်ရှိ အရှေ့သို့ မြေကို ဖြတ်ကြည့်ထားပုံ ဖြစ်ပါသည်။ မြေပုံပေါ်ရှိ ငလျင်များကိုပင် ပြထားပါသည်။ အနက်နှင့် အကွာအဝေးကို စကေးတူ ပြထားသဖြင့် ပုံသဏ္ဌာန်အမှန် ဖြစ်ပါသည်။ |
+| Strongest that followed | နောက်ပိုင်း အပြင်းဆုံးငလျင်များ |
+| Strongest within 150 km since 1900 | ၁၉၀၀ မှစ၍ ၁၅၀ ကီလိုမီတာအတွင်း အပြင်းဆုံးငလျင်များ |
+| No other earthquake is listed here | ဤနေရာတွင် အခြားငလျင် စာရင်းမရှိပါ |
+| Distance from cities | မြို့များမှ အကွာအဝေး |
+| (your city) | (သင့်မြို့) |
+
+## History
+
+| English | Burmese |
+| --- | --- |
+| Every earthquake listed in and near Myanmar since 1900. Search by town, year, magnitude and depth. | ၁၉၀၀ ပြည့်နှစ်မှစ၍ မြန်မာနိုင်ငံနှင့် အနီးတစ်ဝိုက်ရှိ စာရင်းဝင် ငလျင်အားလုံး။ မြို့၊ ခုနှစ်၊ ပြင်းအားနှင့် အနက်အလိုက် ရှာနိုင်ပါသည်။ |
+| Filter earthquakes | ငလျင်များကို စစ်ထုတ်ရန် |
+| Near | မြို့အနီး |
+| Any town | မည်သည့်မြို့မဆို |
+| No town with this name. Try a larger one nearby. | ဤအမည်ဖြင့် မြို့မတွေ့ပါ။ အနီးရှိ ပိုကြီးသော မြို့ကို စမ်းကြည့်ပါ။ |
+| Suggestions | အကြံပြုချက်များ |
+| From | မှ |
+| To | အထိ |
+| Any | အားလုံး |
+| Clear filters | စစ်ထုတ်မှုများ ဖယ်ရှားရန် |
+| The filters work again when they are loaded. Check your connection. | ငလျင်များ ရယူပြီးပါက စစ်ထုတ်မှုများ ပြန်အလုပ်လုပ်ပါမည်။ အင်တာနက်ချိတ်ဆက်မှုကို စစ်ဆေးပါ။ |
+| Nothing in the list fits these filters | ဤစစ်ထုတ်မှုများနှင့် ကိုက်ညီသော ငလျင် စာရင်းတွင် မရှိပါ |
+| Try more years, a smaller magnitude or another town. | နှစ်ပိုများများ၊ ပြင်းအားပိုနည်းနည်း သို့မဟုတ် အခြားမြို့ဖြင့် စမ်းကြည့်ပါ။ |
+| Newest first | အသစ်ဆုံးမှ စ၍ |
+| Strongest first | အပြင်းဆုံးမှ စ၍ |
+| Order | အစီအစဉ် |
+| Newest | အသစ်ဆုံး |
+| Strongest | အပြင်းဆုံး |
+| The list grew, not the earthquakes | တိုးလာသည်မှာ စာရင်းဖြစ်ပြီး ငလျင်မဟုတ်ပါ |
+| Until about 1970, only strong earthquakes here were written down. Then more instruments came, and smaller ones joined the list. | ၁၉၇၀ ဝန်းကျင်အထိ ပြင်းထန်သော ငလျင်များကိုသာ မှတ်တမ်းတင်ခဲ့ပါသည်။ ထို့နောက် တိုင်းတာရေးကိရိယာများ ပိုများလာပြီး ပိုသေးသော ငလျင်များပါ စာရင်းဝင်လာပါသည်။ |
+| Strong ones were noticed in every decade. Their number goes up and down, but it does not keep growing. | ပြင်းထန်သော ငလျင်များကို ဆယ်စုနှစ်တိုင်းတွင် သတိပြုမိခဲ့ပါသည်။ ၎င်းတို့၏ အရေအတွက်သည် အတက်အကျရှိသော်လည်း ဆက်တိုက် မတိုးလာပါ။ |
+| Each column has its own scale. | ကော်လံတစ်ခုစီတွင် သီးခြားစကေး ရှိပါသည်။ |
+| Decade | ဆယ်စုနှစ် |
+| All listed | စာရင်းအားလုံး |
+| Magnitude 6 or more | ပြင်းအား ၆ နှင့်အထက် |
+
+## Missing pages
+
+| English | Burmese |
+| --- | --- |
+| Page not found | စာမျက်နှာ မတွေ့ပါ |
+| This page does not exist | ဤစာမျက်နှာ မရှိပါ |
+| The address may have a mistake in it. | လိပ်စာတွင် အမှားပါနေနိုင်ပါသည်။ |
+| This earthquake is not in the list | ဤငလျင် စာရင်းတွင် မရှိပါ |
+| USGS removes a report when it turns out to be wrong. Or the address has a mistake, or the earthquake was too far from Myanmar. | သတင်းပို့ချက် မှားယွင်းကြောင်း သိရပါက USGS က ဖယ်ရှားပါသည်။ လိပ်စာ မှားနေခြင်း သို့မဟုတ် ငလျင်သည် မြန်မာနိုင်ငံမှ ဝေးလွန်းခြင်းလည်း ဖြစ်နိုင်ပါသည်။ |
+| This earthquake cannot be shown now | ဤငလျင်ကို ယခု မပြနိုင်ပါ |
+| USGS cannot be reached, and the earthquake is not in the saved list. If it is new, try again in a few minutes. | USGS ကို ဆက်သွယ်၍ မရပါ။ ဤငလျင်သည် သိမ်းထားသော စာရင်းတွင် မပါပါ။ ငလျင်အသစ်ဖြစ်ပါက မိနစ်အနည်းငယ်အကြာ ထပ်ကြိုးစားပါ။ |
+| See the latest earthquakes | နောက်ဆုံးငလျင်များကို ကြည့်ရန် |
+
+## Directions
+
+| English | Burmese |
+| --- | --- |
+| north | မြောက်ဘက် |
+| north-northeast | မြောက်-အရှေ့မြောက်ဘက် |
+| northeast | အရှေ့မြောက်ဘက် |
+| east-northeast | အရှေ့-အရှေ့မြောက်ဘက် |
+| east | အရှေ့ဘက် |
+| east-southeast | အရှေ့-အရှေ့တောင်ဘက် |
+| southeast | အရှေ့တောင်ဘက် |
+| south-southeast | တောင်-အရှေ့တောင်ဘက် |
+| south | တောင်ဘက် |
+| south-southwest | တောင်-အနောက်တောင်ဘက် |
+| southwest | အနောက်တောင်ဘက် |
+| west-southwest | အနောက်-အနောက်တောင်ဘက် |
+| west | အနောက်ဘက် |
+| west-northwest | အနောက်-အနောက်မြောက်ဘက် |
+| northwest | အနောက်မြောက်ဘက် |
+| north-northwest | မြောက်-အနောက်မြောက်ဘက် |
+
+## Months on the timeline
+
+| English | Burmese |
+| --- | --- |
+| Jan | ဇန် |
+| Feb | ဖေ |
+| Mar | မတ် |
+| Apr | ဧ |
+| May | မေ |
+| Jun | ဇွန် |
+| Jul | ဇူ |
+| Aug | ဩ |
+| Sep | စက် |
+| Oct | အောက် |
+| Nov | နို |
+| Dec | ဒီ |
+
+## Towns
+
+| English | Burmese |
+| --- | --- |
+| Bago | ပဲခူး |
+| Bhamo | ဗန်းမော် |
+| Bogale | ဘိုကလေး |
+| Chauk | ချောက် |
+| Chattogram | စစ်တကောင်း |
+| Cox's Bazar | ကော့စ်ဘဇား |
+| Dawei | ထားဝယ် |
+| Falam | ဖလမ်း |
+| Hakha | ဟားခါး |
+| Hinthada | ဟင်္သာတ |
+| Jinghong | ကျိုင်းဟုံ |
+| Kayan | ခရမ်း |
+| Kengtung | ကျိုင်းတုံ |
+| Kyaiklat | ကျိုက်လတ် |
+| Kyaikkami | ကျိုက္ခမီ |
+| Kyaikto | ကျိုက်ထို |
+| Kyaukse | ကျောက်ဆည် |
+| Lashio | လားရှိုး |
+| Letpandan | လက်ပံတန်း |
+| Loikaw | လွိုင်ကော် |
+| Mae Hong Son | မယ်ဟောင်ဆောင် |
+| Mae Sai | မယ်ဆိုင် |
+| Magway | မကွေး |
+| Mandalay | မန္တလေး |
+| Maubin | မအူပင် |
+| Mawlaik | မော်လိုက် |
+| Mawlamyine | မော်လမြိုင် |
+| Mawlamyinegyunn | မော်လမြိုင်ကျွန်း |
+| Meiktila | မိတ္ထီလာ |
+| Minbu | မင်းဘူး |
+| Mogok | မိုးကုတ် |
+| Monywa | မုံရွာ |
+| Myanaung | မြန်အောင် |
+| Myaydo | အောင်လံ |
+| Myingyan | မြင်းခြံ |
+| Myitkyina | မြစ်ကြီးနား |
+| Naypyidaw | နေပြည်တော် |
+| Nyaungdon | ညောင်တုန်း |
+| Nyaunglebin | ညောင်လေးပင် |
+| Nyaungshwe | ညောင်ရွှေ |
+| Pakokku | ပခုက္ကူ |
+| Pathein | ပုသိမ် |
+| Paungde | ပေါင်းတည် |
+| Pyapon | ဖျာပုံ |
+| Pyay | ပြည် |
+| Pyin Oo Lwin | ပြင်ဦးလွင် |
+| Pyinmana | ပျဉ်းမနား |
+| Pyu | ဖြူး |
+| Sagaing | စစ်ကိုင်း |
+| Shwebo | ရွှေဘို |
+| Sittwe | စစ်တွေ |
+| Syriam | သန်လျင် |
+| Tachilek | တာချီလိတ် |
+| Taungdwingyi | တောင်တွင်းကြီး |
+| Taunggyi | တောင်ကြီး |
+| Taungoo | တောင်ငူ |
+| Tharyarwady | သာယာဝတီ |
+| Thayetmyo | သရက် |
+| Thongwa | သုံးခွ |
+| Twante | တွံတေး |
+| Wakema | ဝါးခယ်မ |
+| Yamethin | ရမည်းသင်း |
+| Yangon | ရန်ကုန် |
+| Yenangyaung | ရေနံချောင်း |

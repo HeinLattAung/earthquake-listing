@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chosen design: main screen</title>
+<link rel="stylesheet" href="common.css">
+<style>
+:root { --page: #fff; --land: #dde7df; --ink: #17262e; --soft: #53636b; --line: #c5d0d0; --control: #7c8b91; --hover: #f1f5f3; --alarm: #b3263a; --shallow: #b3263a; --middle: #a86a00; --deep: #1f6f78; --focus: #17262e; }
+.under { --page: #123c46; --land: #7f9f94; --ink: #f1f6f3; --soft: #b5cbca; --line: #3b626a; --shallow: #ff9276; --middle: #f3c65a; --deep: #79dcd3; --focus: #fff; background: var(--page); color: var(--ink); }
+body { background: var(--page); color: var(--ink); font: 400 1rem/1.5 Archivo, "Noto Sans Myanmar", sans-serif; }
+.wrap { max-width: 86rem; margin: 0 auto; padding: 0 2.5rem; }
+header { display: flex; align-items: center; gap: 2rem; min-height: 4.5rem; }
+.name { font-weight: 650; font-stretch: 112%; text-decoration: none; margin-right: auto; padding: .7rem 0; }
+nav { display: flex; gap: 1.75rem; } nav a { text-decoration: none; padding: .7rem 0; } nav a[aria-current] { box-shadow: inset 0 -2px currentColor; }
+.lang { padding: .7rem 0; }
+.now { display: grid; grid-template-columns: 1fr auto; gap: 1rem 3rem; align-items: end; padding: 1.5rem 0 1.75rem; }
+h1 { font-size: 3rem; line-height: 1.06; font-weight: 640; font-stretch: 108%; letter-spacing: -.015em; max-width: 21ch; }
+.now p { margin-top: .85rem; font-size: 1.125rem; color: var(--soft); max-width: 62ch; }
+.city { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; justify-content: flex-end; } .city label { font-weight: 600; }
+.city select { min-height: 2.75rem; padding: 0 .6rem; background: transparent; border: 1px solid var(--control); border-radius: 4px; } .city option { color: #17262e; }
+.city output { flex-basis: 100%; text-align: right; font-size: 1.125rem; }
+body[data-strong] .top { --ink: #fff; --soft: #fff; --control: #fff; --focus: #fff; background: var(--alarm); color: #fff; }
+body[data-strong] h1 { font-size: 5rem; line-height: .98; max-width: 13ch; } body[data-strong] .now { padding: 2.5rem 0; } body[data-strong] .now p { font-size: 1.375rem; line-height: 1.4; }
+.tools { display: flex; justify-content: space-between; align-items: center; gap: 1rem 2rem; flex-wrap: wrap; padding: 1.25rem 0; } .tools h2 { font-size: 1.25rem; font-weight: 620; }
+.period { display: flex; border: 1px solid var(--control); border-radius: 4px; }
+.period button { min-height: 2.75rem; padding: 0 1.1rem; white-space: nowrap; } .period button + button { border-left: 1px solid var(--control); }
+.period [aria-pressed=true] { background: var(--ink); color: #fff; }
+.figure { position: relative; } svg.plot { width: 100%; touch-action: pan-y; cursor: crosshair; }
+svg text { font: 400 14px Archivo, sans-serif; font-stretch: 88%; fill: var(--ink); } svg text.s { fill: var(--soft); } svg text.me { font-weight: 700; }
+.halo { stroke: var(--page); stroke-width: 4; paint-order: stroke; }
+.shallow { fill: var(--shallow); stroke: var(--shallow); } .middle { fill: var(--middle); stroke: var(--middle); } .deep { fill: var(--deep); stroke: var(--deep); }
+.dots circle { fill-opacity: .5; stroke-width: .75; } .under .dots circle { fill-opacity: .72; stroke: none; }
+.pick { fill: none; stroke: var(--ink); stroke-width: 2; }
+.detail { position: absolute; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem 4rem; }
+.detail h3.t { font-size: 1.5rem; line-height: 1.2; font-weight: 620; font-stretch: 104%; } #picked { min-height: 6.6rem; }
+.detail p { margin-top: .4rem; color: var(--soft); max-width: 46ch; }
+.acts { display: flex; gap: 1.5rem; } .acts a, .acts button { padding: .65rem 0; text-decoration: underline; text-underline-offset: .2em; } .acts button:disabled { color: var(--soft); text-decoration: none; cursor: default; }
+.legend { display: grid; gap: .3rem; align-content: start; font-size: .9375rem; } .legend h3 { font-size: 1rem; font-weight: 600; margin: 0 0 .15rem; }
+.legend span { display: flex; align-items: center; gap: .6rem; } .legend i { width: .8rem; height: .8rem; border-radius: 50%; }
+.under { margin-top: 3rem; padding: 2.5rem 0 2rem; } .say { max-width: 25rem; } .under h2 { font-size: 1.75rem; line-height: 1.15; font-weight: 620; font-stretch: 104%; } .say p { margin-top: .6rem; color: var(--soft); }
+.stage { position: relative; } .stage .say { position: absolute; left: 0; top: 0; } .note { color: var(--soft); font-size: .9375rem; max-width: 80ch; margin-top: 1rem; }
+.lists { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; padding: 3rem 0 3.5rem; }
+.lists h2 { font-size: 1.25rem; font-weight: 620; margin-bottom: .5rem; }
+.row { display: grid; grid-template-columns: 3.25rem 1fr auto; gap: .75rem; align-items: baseline; width: calc(100% + 1rem); padding: .6rem .5rem; margin: 0 -.5rem; border-top: 1px solid var(--line); }
+.row b { font-size: 1.25rem; font-weight: 640; } .row small { display: block; font-size: .9375rem; color: var(--soft); } .row > span:last-child { color: var(--soft); }
+.row:hover { background: var(--hover); } .row[aria-pressed=true] { background: var(--land); } .row[aria-pressed=true] :is(small, span:last-child) { color: #43525a; }
+footer { border-top: 1px solid var(--line); padding: 1.5rem 0 3rem; color: var(--soft); font-size: .9375rem; } footer p { max-width: 80ch; }
+.demo { background: #e8e8e8; color: #222; padding: .3rem 2.5rem; display: flex; flex-wrap: wrap; gap: 0 1.25rem; align-items: center; font-size: .9375rem; } .demo button { padding: .4rem 0; text-decoration: underline; text-underline-offset: .25em; } .demo [aria-pressed=true] { text-decoration: none; font-weight: 700; }
+@media (max-width: 48rem) {
+  .wrap { padding: 0 1rem; } header { gap: 1rem; min-height: 3.5rem; } nav a:first-child, nav a:last-child { display: none; }
+  .now { grid-template-columns: 1fr; padding: .75rem 0 1rem; } h1 { font-size: 2rem; } .now p { font-size: 1rem; }
+  body[data-strong] h1 { font-size: 3.25rem; } body[data-strong] .now { padding: 1rem 0 1.5rem; } body[data-strong] .now p { font-size: 1.125rem; }
+  .city { justify-content: flex-start; } .city output { flex-basis: auto; font-size: 1rem; }
+  .tools { padding: 1rem 0; } .tools h2 { display: none; } .period { width: 100%; } .period button { flex: 1; text-align: center; padding: 0 .5rem; }
+  svg text { font-size: 12px; } .detail { position: static; grid-template-columns: 1fr; padding-top: 1rem; } #picked { min-height: 0; }
+  .legend { grid-template-columns: repeat(3, auto); justify-content: space-between; } .legend h3 { grid-column: 1 / -1; }
+  .under { margin-top: 2rem; padding: 2rem 0 1.5rem; } .stage .say { position: static; padding-bottom: 1rem; }
+  .lists { grid-template-columns: 1fr; gap: 2.25rem; padding-top: 2rem; } .row { grid-template-columns: 2.5rem 1fr auto; } .demo { padding: .3rem 1rem; }
+}
+</style>
+</head>
+<body>
+<div class="demo" role="group" aria-label="Prototype preview"><span>Prototype. Show the page:</span><button data-when="now">today</button><button data-when="big">8 minutes after the 2025 earthquake</button><button data-when="next">one day after</button></div>
+<div class="top"><div class="wrap">
+  <header>
+    <a class="name" href="#">Myanmar earthquakes</a>
+    <nav aria-label="Main"><a href="#" aria-current="page">Now</a><a href="#">History</a><a href="#">About the data</a></nav>
+    <button class="lang" lang="my">မြန်မာ</button>
+  </header>
+  <section class="now">
+    <div><h1 id="head"></h1><p id="sub"></p></div>
+    <div class="city"><label for="city">Your city</label><select id="city"></select><output id="far" for="city"></output></div>
+  </section>
+</div></div>
+<main>
+  <div class="wrap">
+    <div class="tools"><h2 id="count"></h2><div class="period" role="group" aria-label="Period shown" id="period"></div></div>
+    <figure class="figure" id="figure">
+      <svg id="plot" class="plot" role="img" aria-label="Map of Myanmar beside a timeline. Both share the north to south axis. The lists below hold the same earthquakes."></svg>
+      <div class="detail" id="detail">
+        <div><div aria-live="polite" id="picked"></div><div class="acts"><a href="#">Open this earthquake</a><button id="earlier">Earlier</button><button id="later">Later</button></div></div>
+        <div class="legend"><h3>Depth</h3><span><i style="background:var(--shallow)"></i>Under 30 km</span><span><i style="background:var(--middle)"></i>30 to 70 km</span><span><i style="background:var(--deep)"></i>Over 70 km</span></div>
+      </div>
+    </figure>
+  </div>
+  <section class="under"><div class="wrap">
+    <div class="stage"><div class="say"><h2>Under the surface</h2><p>The country seen from the east, with north to the right. Shallow earthquakes follow the Sagaing fault. The deep ones are where the Indian plate sinks below Myanmar.</p></div>
+      <svg id="block" class="plot" role="img" aria-label="Myanmar lying flat, with each earthquake drawn below the surface at its depth."></svg></div>
+    <p class="note">Depth is stretched so it can be seen. When USGS cannot measure a depth it often writes 10 or 35 km, so some earthquakes form flat layers.</p>
+  </div></section>
+  <div class="wrap"><section class="lists">
+    <div><h2>Latest</h2><ol id="latest"></ol></div>
+    <div><h2 id="strongHead"></h2><ol id="strong"></ol></div>
+  </section></div>
+</main>
+<div class="wrap"><footer><p>Earthquakes from the US Geological Survey, which lists few below magnitude 4 in Myanmar. You can feel shaking that never appears here. This is not a warning service.</p></footer></div>
+<script src="data.js"></script><script src="common.js"></script>
+<script>
+const MAIN = BY_ID.get('us7000pn9s'), WEEK = 7 * DAY, WHEN = { now: NOW, big: MAIN.time + 480, next: MAIN.time + DAY };
+let when = WHEN[location.hash.slice(1)] ? location.hash.slice(1) : 'now', now, all, lead, picked, hover = null, list = [];
+let period = innerWidth < 768 ? '1y' : '10y', city = CITIES.find((c) => c.name === 'Yangon');
+const plots = [];
+
+$('#period').innerHTML = PERIODS.map(([k, l]) => `<button data-p="${k}">${l}</button>`).join('');
+$('#city').innerHTML = '<option value="">Choose</option>' + [...CITIES].sort((a, b) => a.name.localeCompare(b.name)).map((c) => `<option${c === city ? ' selected' : ''}>${c.name}</option>`).join('');
+const lower = (s) => s.replace(/^Near/, 'near');
+const away = (q) => (city ? `${Math.round(km(city, q)).toLocaleString('en')} km from ${city.name}` : '');
+
+function setTime() {
+  now = WHEN[when]; all = after(-1e12, now);
+  // A strong earthquake keeps the headline for a week, even when smaller ones follow.
+  const recent = all.filter((q) => q.time > now - WEEK), big = strongest(recent.filter((q) => q.mag >= 6), 1)[0];
+  lead = big || all[0]; picked = lead; hover = null;
+  document.body.toggleAttribute('data-strong', !!big);
+  $('#head').textContent = `Magnitude ${lead.mag.toFixed(1)}${big && /^Near/.test(where(lead)) ? '' : ','} ${lower(where(lead))}`;
+  const later = all.filter((q) => q.time > lead.time);
+  $('#sub').textContent = big
+    ? `${ago(lead.time, now)}, at ${clock(lead.time)} Myanmar time. ${lead.depth} km deep. ${later.length ? `${later.length} more ${later.length === 1 ? 'earthquake' : 'earthquakes'} since, the strongest ${strongest(later, 1)[0].mag.toFixed(1)}.` : 'More earthquakes can follow.'}`
+    : `The latest earthquake was ${ago(lead.time, now)}, on ${dateOf(lead.time, 1)} at ${clock(lead.time)} Myanmar time.`;
+  draw();
+}
+const spanOf = () => PERIODS.find((p) => p[0] === period)[2];
+function draw() {
+  const span = spanOf(), t0 = span === Infinity ? Date.UTC(1900, 0, 1) / 1000 : now - span;
+  list = after(t0, now); plots.length = 0;
+  if (!list.includes(picked)) picked = list[0];
+  drawAxis(t0); drawUnder();
+  const words = { '1y': 'in the last year', '10y': 'in the last 10 years', all: 'since 1900' }[period];
+  $('#count').textContent = `${list.length.toLocaleString('en')} earthquakes ${words}`;
+  $('#strongHead').textContent = `Strongest ${words}`;
+  $('#far').textContent = away(lead);
+  $('#latest').innerHTML = all.slice(0, 6).map(row).join(''); $('#strong').innerHTML = strongest(list, 6).map(row).join('');
+  document.querySelectorAll('#period button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.p === period));
+  document.querySelectorAll('.demo button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.when === when));
+  mark();
+}
+const row = (q) => `<li><button class="row" data-id="${q.id}"><b>${q.mag.toFixed(1)}</b><span>${where(q)}<small>${away(q)}</small></span><span>${dateOf(q.time)}</span></button></li>`;
+
+function drawAxis(t0) {
+  const svg = $('#plot'), W = $('#figure').clientWidth, small = W < 700, N = 28.7, S = 9.5;
+  const H = small ? 440 : Math.min(800, Math.max(640, W * .58)), top = 10, ky = (H - top - 10) / (N - S), kx = ky * .945;
+  const y = (la) => top + (N - la) * ky, mx = (lo) => (lo - 92.15) * kx, mapW = 9.1 * kx;
+  const tl = small ? mapW * .93 : mapW + 60, tr = W - (small ? 18 : 96), tx = (t) => tl + ((t - t0) / (now - t0)) * (tr - tl), floor = y(15.1);
+  const r = (m) => (small ? .8 : 1.25) * 1.72 ** (m - 3.6) + .4;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('height', H);
+  svg.replaceChildren(el('path', { d: landPath(mx, (a, b) => y(b)), fill: 'var(--land)' }));
+  const labels = el('g'), base = ['Myitkyina', 'Mandalay', 'Naypyidaw', 'Yangon'];
+  // Your city always has a line. A usual city gives way when it is too close to it.
+  const shown = CITIES.filter((c) => c === city || (base.includes(c.name) && !(city && Math.abs(y(city.lat) - y(c.lat)) < 18)));
+  for (const c of shown) {
+    const me = c === city;
+    svg.append(el('line', { x1: mx(c.lon), x2: tr, y1: y(c.lat), y2: y(c.lat), stroke: me ? 'var(--control)' : 'var(--line)' }));
+    if (me) labels.append(el('rect', { x: mx(c.lon) - 4, y: y(c.lat) - 4, width: 8, height: 8, fill: 'var(--ink)', stroke: 'var(--page)', 'stroke-width': 1.5 }));
+    labels.append(el('text', { x: W, y: y(c.lat) + (small ? 14 : 5), 'text-anchor': 'end', class: me ? 'halo me' : 'halo' }, c.name));
+  }
+  if (period === '1y') { const d = new Date(now * 1000); for (let i = small ? 9 : 11; i >= 0; i -= small ? 3 : 1) { const t = Date.UTC(d.getUTCFullYear(), d.getUTCMonth() - i, 1) / 1000; if (t > t0) svg.append(el('text', { x: tx(t), y: floor + 16, class: 's' }, part(t + DAY, { month: 'short' }))); } }
+  else {
+    const step = period === 'all' ? (small ? 50 : 20) : small ? 3 : 1, end = new Date(now * 1000).getUTCFullYear();
+    for (let v = period === 'all' ? 1900 : new Date(t0 * 1000).getUTCFullYear() + 1; v <= end; v += step) { const x = tx(Date.UTC(v, 0, 1) / 1000); svg.append(el('line', { x1: x, x2: x, y1: floor - 6, y2: floor, stroke: 'var(--control)' }), el('text', { x, y: floor + 16, class: 's', 'text-anchor': 'middle' }, v)); }
+  }
+  const dots = el('g', { class: 'dots' }), pts = [];
+  for (const q of [...list].sort((a, b) => b.mag - a.mag)) for (const x of [mx(q.lon), tx(q.time)]) { dots.append(el('circle', { cx: x.toFixed(1), cy: y(q.lat).toFixed(1), r: r(q.mag).toFixed(1), class: depthKind(q.depth) })); pts.push([x, y(q.lat), q]); }
+  svg.append(dots, labels);
+  if (period === '10y' && !small && when === 'now') svg.append(el('text', { x: tx(MAIN.time), y: y(18.35), 'text-anchor': 'middle', class: 'halo' }, '2025 Mandalay earthquake'));
+  const g = svg.appendChild(el('g')), d = $('#detail').style;
+  d.left = small ? '' : tl + 'px'; d.right = small ? '' : '96px'; d.top = small ? '' : floor + 48 + 'px';
+  plots.push({ svg, pts, mark(q) {
+    const a = mx(q.lon), b = tx(q.time), Y = y(q.lat), R = r(q.mag) + 4;
+    g.replaceChildren(el('circle', { cx: a, cy: Y, r: R, class: 'pick' }), el('circle', { cx: b, cy: Y, r: R, class: 'pick' }));
+    if (b - a > 2 * R) g.append(el('line', { x1: a + R, x2: b - R, y1: Y, y2: Y, class: 'pick' }));
+  } });
+}
+function drawUnder() {
+  const svg = $('#block'), W = svg.clientWidth, small = W < 700, lat0 = small ? 15.2 : 9.6, lat1 = 28.8, E = 101.3, west = 94.8;
+  const sx = small ? 6 : 24, sy = small ? 7 : 15, kx = (W - 9.2 * sx) / (lat1 - lat0), kz = small ? 1.5 : 2.4, y0 = small ? 75 : 245;
+  // Seen from the east: north is to the right, west is further away and higher on the page.
+  const P = (lon, lat, z = 0) => [(lat - lat0) * kx + (E - lon) * sx, y0 - (E - lon) * sy + z * kz], R = (m) => (small ? .8 : 1.3) * 1.7 ** (m - 3.6) + .5, H = P(west, lat0, 185)[1];
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('height', H); svg.replaceChildren();
+  // Depth lines are set for the deep western band.
+  for (const z of [50, 100, 150]) { const Y = P(west, lat0, z)[1]; svg.append(el('line', { x1: 0, x2: W, y1: Y, y2: Y, stroke: 'var(--line)' }), el('text', { x: 0, y: Y - 6, class: 's' }, `${z} km deep`)); }
+  const clip = LAND.map((ring) => ring.filter(([, la]) => la >= lat0)).filter((ring) => ring.length > 2);
+  svg.append(el('path', { d: clip.map((ring) => 'M' + ring.map(([lo, la]) => P(lo, la).map((v) => v.toFixed(1)).join()).join('L') + 'Z').join(''), fill: 'var(--land)', 'fill-opacity': .42, stroke: 'var(--land)' }));
+  const dots = el('g', { class: 'dots' }), pts = [];
+  for (const q of [...list].sort((a, b) => a.lon - b.lon)) { if (q.lat < lat0) continue; const [x, y] = P(q.lon, q.lat, q.depth); dots.append(el('circle', { cx: x.toFixed(1), cy: y.toFixed(1), r: R(q.mag).toFixed(1), class: depthKind(q.depth) })); pts.push([x, y, q]); }
+  svg.append(dots);
+  const base = small ? ['Yangon', 'Mandalay', 'Myitkyina'] : ['Dawei', 'Yangon', 'Naypyidaw', 'Mandalay', 'Myitkyina'], used = [];
+  for (const c of [...CITIES].sort((a, b) => (b === city) - (a === city))) { if (c !== city && !base.includes(c.name)) continue; if (c.lat < lat0) continue; const [x, y] = P(c.lon, c.lat); if (used.some((u) => Math.abs(u[0] - x) < 60 && Math.abs(u[1] - y) < 18)) continue; used.push([x, y]); svg.append(el('rect', { x: x - 3, y: y - 3, width: 6, height: 6, fill: 'var(--ink)' }), el('text', { x, y: y - 13, 'text-anchor': 'middle', class: c === city ? 'halo me' : 'halo' }, c.name)); }
+  const g = svg.appendChild(el('g'));
+  plots.push({ svg, pts, mark(q) { const s = P(q.lon, q.lat), d = P(q.lon, q.lat, q.depth); g.replaceChildren(el('ellipse', { cx: s[0], cy: s[1], rx: 9, ry: 4, class: 'pick' }), el('line', { x1: s[0], y1: s[1], x2: d[0], y2: d[1], class: 'pick' }), el('circle', { cx: d[0], cy: d[1], r: R(q.mag) + 4, class: 'pick' })); } });
+}
+function mark() {
+  const q = hover || picked, i = list.indexOf(picked); plots.forEach((p) => p.mark(q));
+  $('#picked').innerHTML = `<h3 class="t">${q === lead ? (q === all[0] ? 'The latest earthquake' : 'The strongest this week') : `Magnitude ${q.mag.toFixed(1)}, ${lower(where(q))}`}</h3><p>${dateOf(q.time, 1)} at ${clock(q.time)}, ${q.depth} km deep${city ? `, ${away(q)}` : ''}. ${feltText(q.felt)}</p>`;
+  $('#earlier').disabled = i >= list.length - 1; $('#later').disabled = i <= 0;
+  document.querySelectorAll('.row').forEach((b) => b.setAttribute('aria-pressed', b.dataset.id === picked.id));
+}
+function near(e, svg) {
+  const b = svg.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top; let best = 24, q = null;
+  for (const p of plots.find((p) => p.svg === svg).pts) { const d = Math.hypot(p[0] - x, p[1] - y); if (d < best) { best = d; q = p[2]; } }
+  return q;
+}
+for (const svg of [$('#plot'), $('#block')]) {
+  svg.onpointermove = (e) => { if (e.pointerType === 'mouse') { const q = near(e, svg); if (q !== hover) { hover = q; mark(); } } };
+  svg.onpointerleave = () => { hover = null; mark(); };
+  svg.onclick = (e) => { const q = near(e, svg); if (q) { picked = q; mark(); } };
+}
+$('.lists').onclick = (e) => { const b = e.target.closest('.row'); if (!b) return; picked = BY_ID.get(b.dataset.id); hover = null; if (!list.includes(picked)) { period = 'all'; draw(); } else mark(); };
+$('#earlier').onclick = () => { picked = list[list.indexOf(picked) + 1]; mark(); };
+$('#later').onclick = () => { picked = list[list.indexOf(picked) - 1]; mark(); };
+$('#period').onclick = (e) => { if (e.target.dataset.p) { period = e.target.dataset.p; draw(); } };
+$('#city').onchange = (e) => { city = CITIES.find((c) => c.name === e.target.value) || null; draw(); };
+$('.demo').onclick = (e) => { if (e.target.dataset.when) { when = e.target.dataset.when; setTime(); } };
+addEventListener('resize', draw); setTime(); document.fonts.ready.then(draw);
+</script>
+</body>
+</html>

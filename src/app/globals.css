@@ -1,0 +1,345 @@
+@import "tailwindcss";
+
+/* DESIGN.md explains every value. Tailwind's own colours, sizes and shadows are switched off, so only ours can be used. */
+@theme {
+  --color-*: initial;
+  --shadow-*: initial;
+  --drop-shadow-*: initial;
+  --radius-*: initial;
+  --text-*: initial;
+  --font-*: initial;
+  --font-weight-*: initial;
+  --breakpoint-*: initial;
+
+  --radius-control: 0.25rem;
+  --font-weight-text: 400;
+  --font-weight-strong: 640;
+  /* 768 and 1024 pixels */
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --default-transition-duration: 120ms;
+  --default-transition-timing-function: ease-out;
+}
+
+@theme inline {
+  --font-sans: var(--font-archivo), "Noto Sans Myanmar", sans-serif;
+  --color-page: var(--page);
+  --color-land: var(--land);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-control: var(--control);
+  --color-hover: var(--hover);
+  --color-press: var(--press);
+  --color-selected: var(--selected);
+  --color-selected-soft: var(--selected-soft);
+  --color-shallow: var(--shallow);
+  --color-middle: var(--middle);
+  --color-deep: var(--deep);
+}
+
+/* layout.tsx loads it early on Burmese pages. Give a changed file a new number, because browsers keep it for a year. */
+@font-face {
+  font-family: "Noto Sans Myanmar";
+  src: url("/fonts/noto-sans-myanmar-1.woff2") format("woff2");
+  font-weight: 400 600;
+  font-display: swap;
+  unicode-range: U+1000-104F, U+200B-200D, U+25CC;
+}
+
+/* Only the word "မြန်မာ", for the language link on English pages. Not every device can draw it. */
+@font-face {
+  font-family: "Burmese Word";
+  src: url("/fonts/burmese-word-1.woff2") format("woff2");
+  font-display: swap;
+}
+
+/* A section can change its surface. Everything inside follows. */
+:root {
+  --page: #ffffff;
+  --land: #dde7df;
+  --ink: #17262e;
+  --soft: #53636b;
+  --line: #c5d0d0;
+  --control: #7c8b91;
+  --hover: #f1f5f3;
+  --press: #e4ebe7;
+  --selected: #dde7df;
+  --selected-soft: #43525a;
+  --shallow: #b3263a;
+  --middle: #a86a00;
+  --deep: #1f6f78;
+}
+.surface-underground {
+  --page: #123c46;
+  --land: #7f9f94;
+  --ink: #f1f6f3;
+  --soft: #b5cbca;
+  --line: #3b626a;
+  --control: #7fa0a4;
+  --hover: #1a4954;
+  --press: #225561;
+  --selected: #2a5d69;
+  --selected-soft: #d3e2e0;
+  --shallow: #ff9276;
+  --middle: #f3c65a;
+  --deep: #79dcd3;
+}
+.surface-alarm {
+  --page: #b3263a;
+  --ink: #ffffff;
+  --soft: #ffffff;
+  --line: #d9808c;
+  --control: #ffffff;
+  --hover: #9f2033;
+  --press: #8c1b2c;
+  --selected-soft: #5c0f1c;
+}
+.surface-underground,
+.surface-alarm {
+  background: var(--page);
+  color: var(--ink);
+}
+
+/* Lets the /design page show a state without a pointer. */
+@custom-variant hover {
+  @media (hover: hover) {
+    &:hover {
+      @slot;
+    }
+  }
+  &[data-show="hover"] {
+    @slot;
+  }
+}
+@custom-variant active {
+  &:active,
+  &[data-show="active"] {
+    @slot;
+  }
+}
+
+@layer base {
+  /* High contrast mode replaces our colours. Keep the two that carry meaning. */
+  @media (forced-colors: active) {
+    label:has(:checked),
+    button[aria-pressed="true"] {
+      background: Highlight !important;
+      color: HighlightText !important;
+      forced-color-adjust: none;
+    }
+    .depth-dot {
+      forced-color-adjust: none;
+    }
+  }
+  html {
+    /* Colour means depth, so phones must not make their own dark version. */
+    color-scheme: only light;
+    overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--page);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.5;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+  button,
+  select,
+  input,
+  label,
+  a {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button:not(:disabled),
+  select:not(:disabled) {
+    cursor: pointer;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :is(button, a, input, select):focus-visible,
+  label:has(:focus-visible),
+  [data-show="focus"] {
+    outline: 3px solid var(--ink);
+    outline-offset: 2px;
+  }
+  /* Burmese stacks marks above and below its letters. */
+  body:lang(my) {
+    line-height: 1.8;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}
+
+@utility type-headline-strong {
+  font-size: 3.25rem;
+  &:lang(my) {
+    /* Burmese words are wider. */
+    font-size: 2.5rem;
+  }
+  font-stretch: 108%;
+  font-weight: 640;
+  letter-spacing: -0.015em;
+  line-height: 0.98;
+  text-wrap: balance;
+  &:lang(my) {
+    letter-spacing: 0;
+    line-height: 1.5;
+  }
+  @variant md {
+    font-size: 5rem;
+    &:lang(my) {
+      font-size: 4.25rem;
+    }
+  }
+}
+/* Give headlines a width in em. A ch changes when our letters arrive, and then the page jumps. */
+@utility type-headline {
+  font-size: 2rem;
+  &:lang(my) {
+    font-size: 1.75rem;
+  }
+  font-stretch: 108%;
+  font-weight: 640;
+  letter-spacing: -0.015em;
+  line-height: 1.06;
+  text-wrap: balance;
+  &:lang(my) {
+    letter-spacing: 0;
+    line-height: 1.5;
+  }
+  @variant md {
+    font-size: 3rem;
+    &:lang(my) {
+      font-size: 2.75rem;
+    }
+  }
+}
+@utility type-section {
+  font-size: 1.75rem;
+  font-stretch: 104%;
+  font-weight: 620;
+  line-height: 1.15;
+  text-wrap: balance;
+  &:lang(my) {
+    line-height: 1.6;
+  }
+}
+@utility type-title {
+  font-size: 1.5rem;
+  font-stretch: 104%;
+  font-weight: 620;
+  line-height: 1.2;
+  text-wrap: balance;
+  &:lang(my) {
+    line-height: 1.6;
+  }
+}
+@utility type-list {
+  font-size: 1.25rem;
+  font-weight: 640;
+  line-height: 1.3;
+  &:lang(my) {
+    line-height: 1.7;
+  }
+}
+@utility type-lead {
+  font-size: 1rem;
+  @variant md {
+    font-size: 1.125rem;
+  }
+}
+@utility type-lead-strong {
+  font-size: 1.125rem;
+  line-height: 1.4;
+  &:lang(my) {
+    line-height: 1.7;
+  }
+  @variant md {
+    font-size: 1.375rem;
+  }
+}
+@utility type-small {
+  font-size: 0.9375rem;
+}
+@utility type-plot {
+  font-size: 0.75rem;
+  font-stretch: 88%;
+  @variant md {
+    font-size: 0.875rem;
+  }
+}
+
+/* The page width and its sides, clear of a phone's notch. */
+@utility wrap {
+  margin-inline: auto;
+  max-width: 86rem;
+  padding-inline: max(1rem, env(safe-area-inset-left)) max(1rem, env(safe-area-inset-right));
+  @variant md {
+    padding-inline: 2.5rem;
+  }
+}
+
+/* Text and marks drawn over a plot. The halo keeps text readable on top of dots. */
+@utility plot-label {
+  fill: var(--ink);
+  paint-order: stroke;
+  stroke: var(--page);
+  stroke-width: 4px;
+}
+@utility plot-mark {
+  & :is(circle, ellipse) {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 2px;
+  }
+  & rect {
+    fill: var(--ink);
+  }
+  & > * {
+    transition-duration: 200ms;
+    transition-property: cx, cy, r, x, y, width, height;
+    transition-timing-function: ease-out;
+  }
+}
+@utility animate-appear {
+  animation: appear 200ms ease-out;
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+/* Ends invisible, so with reduced motion it must start there too. */
+@utility animate-arrive {
+  animation: arrive 1.2s ease-out;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes arrive {
+  from {
+    opacity: 1;
+    transform: scale(0.1);
+  }
+}
+
+@utility animate-waiting {
+  animation: waiting 1.6s ease-in-out infinite;
+}
+@keyframes waiting {
+  50% {
+    opacity: 0.45;
+  }
+}
