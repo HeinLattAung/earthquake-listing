@@ -1,6 +1,6 @@
 # Redesign roadmap
 
-**Status: steps 1 to 8 are done, step 9 is next.** The rules are in [DESIGN.md](../DESIGN.md) and the chosen main screen is in [design/step1](design/step1/README.md). One step at a time: build, check in a browser, show the result, get approval, continue. Everything stays free to run.
+**Status: all nine steps are done. The site went live on 2026-12-27.** The rules are in [DESIGN.md](../DESIGN.md) and the chosen main screen is in [design/step1](design/step1/README.md). One step at a time: build, check in a browser, show the result, get approval, continue. Everything stays free to run.
 
 ## Who it is for
 
@@ -204,10 +204,11 @@ Done. Checked at phone, tablet and desktop sizes in Chrome, and in Safari on the
 
 ### 9. Release
 
-Ready to publish: the README, checks on GitHub for every pull request, and `vercel.json`.
+Done. README, checks on GitHub for every pull request, `vercel.json`, and the live site.
 
 - The Vercel project was set to "Other", for a site without a build step. `vercel.json` changes it to Next.js. Without it, the live site would have been empty.
 - The site runs in Singapore, the Vercel region closest to Myanmar on the free plan.
+- GitHub's machine has no Burmese letters. That showed that the language link could cut off the site name on such a device, so the word now has its own 1.5 KB font.
 - `/design` stays online. Search engines are told to ignore it.
 
 ## How the ten references are used
