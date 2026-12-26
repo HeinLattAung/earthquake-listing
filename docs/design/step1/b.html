@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direction B: the notice</title>
+<link rel="stylesheet" href="common.css">
+<style>
+:root { --ink: #1b1a17; --page: #f7f8f6; --land: #fff; --sea: #dfe5e4; --soft: #56584f; --line: #ccd1cc; --notice: #bcd9bf; --on: #1b1a17; --focus: #1b1a17; }
+body[data-state=strong] { --notice: #c4242b; --on: #fff; } body[data-state=light] { --notice: #f4cf45; }
+body { background: var(--page); color: var(--ink); font: 400 1.0625rem/1.5 Overpass, "Noto Sans Myanmar", sans-serif; }
+.top { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); min-height: 44rem; }
+.notice { background: var(--notice); color: var(--on); display: flex; flex-direction: column; padding: 1.5rem 3rem 2.5rem max(2.5rem, calc((100vw - 86rem) / 2 + 2.5rem)); --focus: var(--on); }
+.bar { display: flex; gap: 1.75rem; align-items: center; } .bar a { text-decoration: none; padding: .6rem 0; } .bar a:first-child { font-weight: 750; margin-right: auto; }
+h1 { font-size: 4.75rem; line-height: 1; font-weight: 800; letter-spacing: -.01em; font-kerning: none; margin-top: auto; padding-top: 3rem; max-width: 12ch; }
+.lead { font-size: 1.375rem; line-height: 1.4; margin-top: 1.25rem; max-width: 36ch; }
+.reach { margin-top: auto; padding-top: 2.5rem; font-size: 1.125rem; }
+.reach label { font-weight: 700; } .reach select { display: inline-block; min-height: 2.75rem; padding: 0 .6rem; margin-left: .5rem; background: transparent; border: 2px solid currentColor; border-radius: 3px; } .reach option { color: #1b1a17; }
+.reach p { margin-top: .75rem; max-width: 44ch; }
+.map { position: relative; background: var(--sea); overflow: hidden; } .map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.map text { font: 600 15px Overpass, sans-serif; font-kerning: none; fill: var(--ink); } .map text.km { font-weight: 400; fill: var(--soft); }
+.ledger { max-width: 86rem; margin: 0 auto; padding: 3.5rem 2.5rem; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 12fr); gap: 1rem 4rem; }
+.ledger h2 { font-size: 1.75rem; line-height: 1.15; font-weight: 750; } .ledger > div p { margin-top: .75rem; color: var(--soft); max-width: 32ch; }
+.month { display: grid; grid-template-columns: 10rem 1fr; border-top: 2px solid var(--ink); padding: .4rem 0 1.5rem; } .month h3 { font-size: 1.0625rem; font-weight: 700; padding-top: .7rem; }
+.month li { display: grid; grid-template-columns: 3.5rem 1fr 11rem 4rem; gap: 1rem; padding: .7rem 0; border-top: 1px solid var(--line); align-items: baseline; } .month li:first-child { border: 0; }
+.month b { font-size: 1.25rem; } .month .d, .month time { color: var(--soft); } .month time { text-align: right; }
+footer { max-width: 86rem; margin: 0 auto; padding: 0 2.5rem 3rem; color: var(--soft); } footer p { max-width: 75ch; }
+.demo { background: var(--ink); color: #fff; padding: .4rem 2.5rem; display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; align-items: center; font-size: .9375rem; --focus: #fff; } .demo button { padding: .5rem 0; text-decoration: underline; text-underline-offset: .25em; } .demo [aria-pressed=true] { text-decoration: none; font-weight: 750; }
+@media (max-width: 56rem) {
+  .top { grid-template-columns: 1fr; min-height: 0; } .notice { padding: .75rem 1.25rem 1.75rem; } .bar { gap: 1rem; } .bar .x { display: none; }
+  h1 { font-size: 3rem; margin: 0; padding-top: 2.25rem; } .lead { font-size: 1.1875rem; } .reach { padding-top: 1.75rem; } .map { height: 24rem; }
+  .ledger { grid-template-columns: 1fr; padding: 2.25rem 1.25rem; gap: 1.75rem; } .month { grid-template-columns: 1fr; } .month li { grid-template-columns: 2.75rem 1fr auto; } .month .d { grid-column: 2; grid-row: 2; margin-top: -.75rem; }
+  footer { padding: 0 1.25rem 2rem; } .demo { padding: .4rem 1.25rem; }
+}
+</style>
+</head>
+<body>
+<div class="demo" role="group" aria-label="Prototype preview"><span>Prototype: show the page on</span><button data-when="now">26 December 2026</button><button data-when="big">28 March 2025, 12:58</button></div>
+<main>
+  <div class="top">
+    <section class="notice">
+      <div class="bar"><a href="#">Myanmar earthquakes</a><a class="x" href="#">History</a><a class="x" href="#">About the data</a><button lang="my" style="padding:.6rem 0">မြန်မာ</button></div>
+      <h1 id="head"></h1><p class="lead" id="lead"></p>
+      <div class="reach"><label for="city">Your city</label><select id="city"></select><p id="far" aria-live="polite"></p></div>
+    </section>
+    <div class="map"><svg id="map" role="img" aria-label="Map around the latest earthquake with distance rings"></svg></div>
+  </div>
+  <section class="ledger"><div><h2>Before that</h2><p id="note"></p></div><div id="months"></div></section>
+</main>
+<footer><p>Earthquakes from the US Geological Survey, which lists few below magnitude 4 in Myanmar. You can feel shaking that never appears here. This is not a warning service.</p></footer>
+<script src="data.js"></script><script src="common.js"></script>
+<script>
+const main = BY_ID.get('us7000pn9s');
+let when = location.hash === '#big' ? 'big' : 'now', city = CITIES.find((c) => c.name === 'Yangon');
+$('#city').innerHTML = [...CITIES].sort((a, b) => a.name.localeCompare(b.name)).map((c) => `<option${c === city ? ' selected' : ''}>${c.name}</option>`).join('');
+$('#city').onchange = (e) => { city = CITIES.find((c) => c.name === e.target.value); draw(); };
+$('.demo').onclick = (e) => { if (e.target.dataset.when) { when = e.target.dataset.when; draw(); } };
+function draw() {
+  const now = when === 'big' ? main.time + 8 * 60 : NOW, list = after(now - 365 * DAY, now), q = list[0], old = now - q.time > 7 * DAY;
+  document.body.dataset.state = old ? 'calm' : q.mag >= 6 ? 'strong' : 'light';
+  $('#head').textContent = old ? 'No earthquakes listed in the last 7 days' : `Magnitude ${q.mag.toFixed(1)} ${where(q).replace('Near', 'near')}`;
+  $('#lead').textContent = old ? `The latest was magnitude ${q.mag.toFixed(1)}, ${where(q)}, on ${part(q.time, { day: 'numeric', month: 'long' })} at ${clock(q.time)}.` : `${ago(q.time, now)}, at ${clock(q.time)} Myanmar time. ${q.depth} km deep.`;
+  $('#lead').textContent = $('#lead').textContent.replace(/^./, (c) => c.toUpperCase());
+  $('#far').textContent = `It was ${Math.round(km(city, q))} km from ${city.name}.`;
+  $('#note').textContent = `${list.length - 1} more in the year before. Distances are from ${city.name}.`;
+  document.querySelectorAll('.demo button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.when === when));
+  const months = new Map(); for (const e of list.slice(1, 13)) { const m = part(e.time, { month: 'long', year: 'numeric' }); months.set(m, [...(months.get(m) || []), e]); }
+  $('#months').innerHTML = [...months].map(([m, es]) => `<div class="month"><h3>${m}</h3><ol>${es.map((e) => `<li><b>${e.mag.toFixed(1)}</b><span>${where(e)}</span><span class="d">${Math.round(km(city, e))} km away</span><time>${part(e.time, { day: 'numeric', month: 'short' })}</time></li>`).join('')}</ol></div>`).join('');
+  map(q);
+}
+function map(q) {
+  const svg = $('#map'), W = svg.clientWidth, H = svg.clientHeight, dist = km(city, q), reach = Math.max(170, dist * 1.25);
+  const k = Math.min(W, H) / 2 / reach, x = (lo) => W / 2 + (lo - q.lon) * 111.2 * Math.cos((q.lat * Math.PI) / 180) * k, y = (la) => H / 2 - (la - q.lat) * 111.2 * k;
+  svg.replaceChildren(el('path', { d: landPath(x, (a, b) => y(b)), fill: 'var(--land)' }));
+  const step = reach > 500 ? 200 : reach > 250 ? 100 : 50;
+  for (let d = step; d <= reach * 1.3; d += step) { svg.append(el('circle', { cx: W / 2, cy: H / 2, r: d * k, fill: 'none', stroke: 'var(--ink)', 'stroke-opacity': .35 })); svg.append(el('text', { x: W / 2, y: H / 2 - d * k - 6, class: 'km', 'text-anchor': 'middle' }, `${d} km`)); }
+  svg.append(el('line', { x1: W / 2, y1: H / 2, x2: x(city.lon), y2: y(city.lat), stroke: 'var(--ink)', 'stroke-width': 2.5 }));
+  const taken = [[W / 2 - 26, H / 2 - 26, W / 2 + 26, H / 2 + 26]];
+  for (const c of [city, ...CITIES.filter((c) => c !== city)]) { const X = x(c.lon), Y = y(c.lat); if (X < 0 || X > W || Y < 0 || Y > H) continue; const end = X > W - 110, w = c.name.length * (c === city ? 10 : 8.5) + 12, box = [end ? X - w : X - 5, Y - 10, end ? X + 5 : X + w, Y + 10]; if (c !== city && taken.some((t) => box[0] < t[2] && box[2] > t[0] && box[1] < t[3] && box[3] > t[1])) continue; taken.push(box); svg.append(el('rect', { x: X - 4, y: Y - 4, width: 8, height: 8, fill: 'var(--ink)' }), el('text', { x: end ? X - 10 : X + 10, y: Y + 5, 'text-anchor': end ? 'end' : 'start', stroke: 'var(--land)', 'stroke-width': 4, 'paint-order': 'stroke', style: c === city ? 'font-weight:800;font-size:18px' : '' }, c.name)); }
+  svg.append(el('circle', { cx: W / 2, cy: H / 2, r: 6 + q.mag * 2.2, fill: q.mag >= 6 ? '#c4242b' : '#f4cf45', stroke: 'var(--ink)', 'stroke-width': 2.5 }));
+  svg.append(el('text', { x: W / 2, y: H / 2 + 5, 'text-anchor': 'middle', style: `font-weight:800;fill:${q.mag >= 6 ? '#fff' : 'var(--ink)'}` }, q.mag.toFixed(1)));
+}
+addEventListener('resize', draw); draw(); document.fonts.ready.then(draw);
+</script>
+</body>
+</html>

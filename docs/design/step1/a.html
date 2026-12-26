@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direction A: one axis</title>
+<link rel="stylesheet" href="common.css">
+<style>
+:root { --page: #fff; --land: #dde7df; --ink: #17262e; --soft: #53636b; --line: #c5d0d0; --control: #7c8b91; --shallow: #b3263a; --middle: #a86a00; --deep: #1f6f78; --focus: #17262e; }
+body { background: var(--page); color: var(--ink); font: 400 1rem/1.5 Archivo, "Noto Sans Myanmar", sans-serif; }
+.wrap { max-width: 86rem; margin: 0 auto; padding: 0 2.5rem; }
+header { display: flex; align-items: center; gap: 2rem; min-height: 4.5rem; }
+.name { font-weight: 650; font-stretch: 112%; text-decoration: none; margin-right: auto; }
+nav { display: flex; gap: 1.75rem; } nav a { text-decoration: none; padding: .7rem 0; } nav a[aria-current] { box-shadow: inset 0 -2px var(--ink); }
+.lang { padding: .7rem 0; }
+.now { display: grid; grid-template-columns: 1fr auto; gap: 1rem 3rem; align-items: end; padding: 1.5rem 0 1.75rem; }
+h1 { font-size: 3rem; line-height: 1.06; font-weight: 640; font-stretch: 108%; letter-spacing: -.015em; max-width: 21ch; }
+.now p { margin-top: .85rem; font-size: 1.125rem; color: var(--soft); max-width: 62ch; }
+.period { display: flex; border: 1px solid var(--control); border-radius: 4px; }
+.period button { min-height: 2.75rem; padding: 0 1.1rem; white-space: nowrap; } .period button + button { border-left: 1px solid var(--control); }
+.period [aria-pressed=true] { background: var(--ink); color: #fff; }
+.figure { position: relative; } .figure svg { width: 100%; touch-action: pan-y; cursor: crosshair; }
+.figure text { font-family: Archivo, sans-serif; fill: var(--ink); font-size: 14px; font-stretch: 88%; }
+.figure text.year, .figure text.note { fill: var(--soft); }
+.shallow { fill: var(--shallow); stroke: var(--shallow); } .middle { fill: var(--middle); stroke: var(--middle); } .deep { fill: var(--deep); stroke: var(--deep); }
+.dots circle { fill-opacity: .5; stroke-width: .75; }
+.pick { fill: none; stroke: var(--ink); stroke-width: 2; }
+.detail { position: absolute; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem 4rem; }
+.detail h2 { font-size: 1.5rem; line-height: 1.2; font-weight: 620; font-stretch: 104%; }
+.detail p { margin-top: .4rem; color: var(--soft); max-width: 46ch; } .detail a { display: inline-block; padding: .6rem 0; }
+.legend { display: grid; gap: .3rem; align-content: start; font-size: .9375rem; } .legend h3 { font-size: 1rem; font-weight: 600; margin: 0 0 .15rem; }
+.legend span { display: flex; align-items: center; gap: .6rem; } .legend i { width: .8rem; height: .8rem; border-radius: 50%; }
+.lists { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; padding: 3rem 0 3.5rem; }
+.lists h2 { font-size: 1.25rem; font-weight: 620; margin-bottom: .5rem; }
+.row { display: grid; grid-template-columns: 3.25rem 1fr auto; gap: .75rem; align-items: baseline; width: calc(100% + 1rem); padding: .7rem .5rem; margin: 0 -.5rem; border-top: 1px solid var(--line); }
+.row b { font-size: 1.25rem; font-weight: 640; } .row span:last-child { color: var(--soft); }
+.row:hover { background: #f1f5f3; } .row[aria-pressed=true] { background: var(--land); }
+footer { border-top: 1px solid var(--line); padding: 1.5rem 0 3rem; color: var(--soft); font-size: .9375rem; } footer p { max-width: 80ch; }
+@media (max-width: 48rem) {
+  .wrap { padding: 0 1rem; } header { gap: 1rem; min-height: 3.5rem; } nav { gap: 1rem; } nav a:first-child, nav a:last-child { display: none; }
+  .now { grid-template-columns: 1fr; padding: .75rem 0 1rem; } h1 { font-size: 2rem; } .now p { font-size: 1rem; }
+  .period button { flex: 1; text-align: center; padding: 0 .5rem; }
+  .figure text { font-size: 12px; }
+  .detail { position: static; grid-template-columns: 1fr; padding-top: 1rem; } .legend { grid-template-columns: repeat(3, auto); justify-content: space-between; } .legend h3 { grid-column: 1 / -1; }
+  .lists { grid-template-columns: 1fr; gap: 2.25rem; padding-top: 2rem; } .row { grid-template-columns: 2.5rem 1fr auto; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="name" href="#">Myanmar earthquakes</a>
+    <nav aria-label="Main"><a href="#" aria-current="page">Now</a><a href="#">History</a><a href="#">About the data</a></nav>
+    <button class="lang" lang="my">မြန်မာ</button>
+  </header>
+  <main>
+    <section class="now">
+      <div><h1 id="head"></h1><p id="sub"></p></div>
+      <div class="period" role="group" aria-label="Period shown" id="period"></div>
+    </section>
+    <figure class="figure" id="figure">
+      <svg id="plot" role="img" aria-label="Map of Myanmar beside a timeline. Both share the north to south axis. The lists below hold the same earthquakes."></svg>
+      <div class="detail" id="detail">
+        <div aria-live="polite" id="picked"></div>
+        <div class="legend"><h3>Depth</h3><span><i style="background:var(--shallow)"></i>Under 30 km</span><span><i style="background:var(--middle)"></i>30 to 70 km</span><span><i style="background:var(--deep)"></i>Over 70 km</span></div>
+      </div>
+    </figure>
+    <section class="lists">
+      <div><h2>Latest</h2><ol id="latest"></ol></div>
+      <div><h2 id="strongHead"></h2><ol id="strong"></ol></div>
+    </section>
+  </main>
+  <footer><p>Earthquakes from the US Geological Survey, which lists few below magnitude 4 in Myanmar. You can feel shaking that never appears here. This is not a warning service.</p></footer>
+</div>
+<script src="data.js"></script><script src="common.js"></script>
+<script>
+let period = innerWidth < 768 ? '1y' : '10y', picked = Q[0], hover = null, pts = [], G = {};
+const N = 28.7, S = 9.5;
+$('#head').textContent = `Magnitude ${Q[0].mag.toFixed(1)}, ${Q[0].place}`;
+$('#sub').textContent = `The latest earthquake was ${ago(Q[0].time)}, on ${dateOf(Q[0].time, 1)} at ${clock(Q[0].time)} Myanmar time.`;
+$('#period').innerHTML = PERIODS.map(([k, l]) => `<button data-p="${k}">${l}</button>`).join('');
+$('#period').onclick = (e) => { const p = e.target.dataset.p; if (p) { period = p; draw(); } };
+
+function draw() {
+  const svg = $('#plot'), W = $('#figure').clientWidth, small = W < 700;
+  const H = small ? 440 : Math.min(800, Math.max(640, W * .58)), top = 10;
+  const ky = (H - top - 10) / (N - S), kx = ky * .945;
+  const y = (la) => top + (N - la) * ky, mx = (lo) => (lo - 92.15) * kx;
+  const mapW = 9.1 * kx, tl = small ? mapW * .93 : mapW + 60, tr = W - (small ? 8 : 96);
+  const span = PERIODS.find((p) => p[0] === period)[2], t0 = span === Infinity ? Date.UTC(1900, 0, 1) / 1000 : NOW - span;
+  const tx = (t) => tl + ((t - t0) / (NOW - t0)) * (tr - tl);
+  const list = after(t0), floor = y(15.1), r = (m) => (small ? .8 : 1.25) * 1.72 ** (m - 3.6) + .4;
+  G = { y, mx, tx, r, W, tl };
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('height', H); svg.replaceChildren();
+  svg.append(el('path', { d: landPath(mx, (a, b) => y(b)), fill: 'var(--land)' }));
+  const names = small ? ['Myitkyina', 'Mandalay', 'Naypyidaw', 'Yangon'] : ['Myitkyina', 'Mandalay', 'Naypyidaw', 'Yangon'];
+  const labels = el('g');
+  for (const c of CITIES.filter((c) => names.includes(c.name))) {
+    svg.append(el('line', { x1: mx(c.lon), x2: tr, y1: y(c.lat), y2: y(c.lat), stroke: 'var(--line)' }));
+    labels.append(el('text', { x: small ? tr : W, y: y(c.lat) + (small ? 14 : 5), 'text-anchor': 'end', stroke: '#fff', 'stroke-width': 4, 'paint-order': 'stroke' }, c.name));
+  }
+  // years under the plot
+  const y0 = new Date(t0 * 1000).getUTCFullYear(), y1 = 2026;
+  if (period === '1y') { for (let m = 0; m < 12; m += small ? 3 : 1) { const t = Date.UTC(2026, m, 1) / 1000; svg.append(el('text', { x: tx(t), y: floor + 16, class: 'year' }, part(t + DAY, { month: 'short' }))); } }
+  else { const step = period === 'all' ? (small ? 50 : 20) : small ? 3 : 1; for (let v = Math.ceil((y0 + (period === 'all' ? 0 : 1)) / (period === 'all' ? step : 1)) * (period === 'all' ? step : 1); v <= y1; v += step) { const x = tx(Date.UTC(v, 0, 1) / 1000); svg.append(el('line', { x1: x, x2: x, y1: floor - 6, y2: floor, stroke: 'var(--control)' })); svg.append(el('text', { x, y: floor + 16, class: 'year', 'text-anchor': x > tr - 20 ? 'end' : 'middle' }, v)); } }
+  const dots = el('g', { class: 'dots' }); pts = [];
+  for (const q of [...list].sort((a, b) => b.mag - a.mag)) for (const x of [mx(q.lon), tx(q.time)]) {
+    dots.append(el('circle', { cx: x.toFixed(1), cy: y(q.lat).toFixed(1), r: r(q.mag).toFixed(1), class: depthKind(q.depth) }));
+    pts.push([x, y(q.lat), q]);
+  }
+  svg.append(dots, labels);
+  const big = BY_ID.get('us7000pn9s');
+  if (period === '10y' && !small) svg.append(el('text', { x: tx(big.time), y: y(18.35), 'text-anchor': 'middle', stroke: '#fff', 'stroke-width': 5, 'paint-order': 'stroke' }, '2025 Mandalay earthquake'));
+  svg.append(el('g', { id: 'mark' }));
+  const d = $('#detail').style; d.left = small ? '' : tl + 'px'; d.right = small ? '' : '96px'; d.top = small ? '' : floor + 52 + 'px';
+  document.querySelectorAll('#period button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.p === period));
+  $('#latest').innerHTML = Q.slice(0, 7).map(row).join('');
+  $('#strongHead').textContent = `Strongest ${period === 'all' ? 'since 1900' : period === '1y' ? 'in the last year' : 'in the last 10 years'}`;
+  $('#strong').innerHTML = strongest(list, 7).map(row).join('');
+  if (picked.time < t0) picked = list[0];
+  mark();
+}
+const row = (q) => `<li><button class="row" data-id="${q.id}"><b>${q.mag.toFixed(1)}</b><span>${where(q)}</span><span>${dateOf(q.time)}</span></button></li>`;
+function mark() {
+  const q = hover || picked, g = $('#mark'); g.replaceChildren();
+  const a = G.mx(q.lon), b = G.tx(q.time), y = G.y(q.lat), r = G.r(q.mag) + 4;
+  if (b - a > 2 * r) g.append(el('line', { x1: a + r, x2: b - r, y1: y, y2: y, class: 'pick' }));
+  g.append(el('circle', { cx: a, cy: y, r, class: 'pick' }), el('circle', { cx: b, cy: y, r, class: 'pick' }));
+  $('#picked').innerHTML = `<h2>${q === Q[0] ? 'The latest earthquake' : `Magnitude ${q.mag.toFixed(1)}, ${where(q)}`}</h2><p>${dateOf(q.time, 1)} at ${clock(q.time)}, ${q.depth} km deep. ${feltText(q.felt)}</p><a href="#">Open this earthquake</a>`;
+  document.querySelectorAll('.row').forEach((b) => b.setAttribute('aria-pressed', b.dataset.id === picked.id));
+}
+function near(e) {
+  const b = $('#plot').getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top; let best = 24, q = null;
+  for (const p of pts) { const d = Math.hypot(p[0] - x, p[1] - y) - G.r(p[2].mag); if (d < best) { best = d; q = p[2]; } }
+  return q;
+}
+$('#plot').onpointermove = (e) => { if (e.pointerType === 'mouse') { const q = near(e); if (q !== hover) { hover = q; mark(); } } };
+$('#plot').onpointerleave = () => { hover = null; mark(); };
+$('#plot').onclick = (e) => { const q = near(e); if (q) { picked = q; mark(); } };
+document.querySelector('.lists').onclick = (e) => { const b = e.target.closest('.row'); if (b) { picked = BY_ID.get(b.dataset.id); hover = null; const s = NOW - picked.time; if (s > PERIODS.find((p) => p[0] === period)[2]) { period = 'all'; draw(); } mark(); } };
+addEventListener('resize', draw); draw(); document.fonts.ready.then(draw);
+</script>
+</body>
+</html>
