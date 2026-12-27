@@ -1,4 +1,3 @@
-import type { CSSProperties } from "react";
 import type { Words } from "../../words/en.ts";
 import type { City } from "../../core/cities.ts";
 import type { Catalogue } from "../../core/catalogue.ts";
@@ -24,7 +23,7 @@ const isAcross = (region: Region, narrow: boolean) =>
   shapeOf(region) > (narrow ? (region.around === undefined ? 0.65 : 0.5) : 1.2);
 
 /** For the element around a plot. Its class names choose between the narrow and the wide height. */
-export function plotStyle(region: Region): CSSProperties {
+export function plotStyle(region: Region): Record<`--${string}`, string> {
   const shape = shapeOf(region);
   const across = ({ map, time }: { map: number; time: number }) =>
     `calc(min(${map}px, (100cqw - ${GUTTER}px) / ${shape.toFixed(4)}) + ${PADDING + BETWEEN + time + FOOT}px)`;
@@ -35,7 +34,7 @@ export function plotStyle(region: Region): CSSProperties {
     "--wide": wide ? across(ACROSS.wide) : `min(clamp(37.5rem, 52cqw, 45rem), ${(52 / shape).toFixed(2)}cqw)`,
     // Where the timeline starts, for text that lines up with it.
     "--timeline": wide ? "0px" : `calc((var(--plot) - ${2 * PADDING}px) * ${shape.toFixed(4)} + 48px)`,
-  } as CSSProperties;
+  };
 }
 /** The same height for the app, which knows its width. */
 export function plotHeight(region: Region, width: number): number {

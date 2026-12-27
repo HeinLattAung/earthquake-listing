@@ -108,7 +108,7 @@ Done. You chose the **bar at the bottom** for phones. [How to open the prototype
 
 - **Near me leads with the latest earthquake, not the nearest.** The nearest one to Mandalay in 10 years is a magnitude 3.5 from April 2025. Someone who just felt shaking wants to know what happened now. The nearest is the second sentence.
 - **The motorbike is missing from the safety page.** None of the sources says what to do on one, so it is a question for the native reader.
-- The safety text for the native reader is [burmese-safety.md](burmese-safety.md).
+- The safety text for the native reader is `docs/burmese-safety.md`. It is not in the repository until it is approved.
 
 ### 2. Near me
 

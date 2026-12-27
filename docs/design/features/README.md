@@ -17,7 +17,7 @@ The earthquakes, towns and existing sentences are the real ones from `src`. **Th
 
 ## Files
 
-- `safety-text.js`: the safety advice in both languages, with the source of every line. `write-reader-list.mjs` makes [burmese-safety.md](../../burmese-safety.md) from it.
+- `safety-text.js` has the safety advice in both languages, with the source of every line, and `write-reader-list.mjs` makes the list for the native reader from it. Both and the list are not in the repository until a native reader has approved the Burmese, so the prototype only runs on the computer that has them.
 - `words.js`: new sentences for the other two screens.
 - `app.js`, `style.css`: the prototype. The real pages are built with the site's own components in steps 2 to 4.
 

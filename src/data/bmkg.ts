@@ -4,7 +4,7 @@ import { askJson, placeReports, type Report, toNumber } from "./official.ts";
 import type { Answer } from "./source.ts";
 
 /** Its two lists: the 15 latest that people felt, and the 15 latest of magnitude 5 and above. It allows 60 requests a minute. */
-const LISTS = (
+const LISTS: string[] = (
   process.env.BMKG_URLS ?? "https://www.bmkg.go.id/publik/gempa/dirasakan https://www.bmkg.go.id/publik/gempa/m5"
 ).split(" ");
 

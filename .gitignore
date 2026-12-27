@@ -10,3 +10,8 @@ next-env.d.ts
 google-services.json
 .vercel/
 .DS_Store
+
+# The Burmese safety advice stays private until a native reader has approved every line.
+/docs/burmese-safety.md
+/docs/design/features/safety-text.js
+/docs/design/features/write-reader-list.mjs
