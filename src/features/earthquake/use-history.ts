@@ -1,12 +1,14 @@
 import { useEffect, useMemo, useState } from "react";
 import { between, type Catalogue } from "../../core/catalogue.ts";
+import { useWords } from "../../components/words.tsx";
+import { pathIn } from "../../words/langs.ts";
 import { fromRow, type HistoryRow } from "../../data/history.ts";
 
-/** Kept while the visitor goes to other pages and back. */
-let loaded: Catalogue | null = null;
+/** By address. Kept while the visitor goes to other pages and back. */
+const loaded = new Map<string, Catalogue>();
 
-async function loadHistory(): Promise<Catalogue> {
-  const response = await fetch("/history.json");
+async function loadHistory(address: string): Promise<Catalogue> {
+  const response = await fetch(address);
   if (!response.ok) throw new Error(`History answered ${response.status}`);
   return ((await response.json()) as HistoryRow[]).map(fromRow);
 }
@@ -21,16 +23,17 @@ type HistoryInput = {
 
 /** Every earthquake since 1900, or null while it is not there. */
 export function useHistory({ isWanted, recent, recentFrom }: HistoryInput) {
-  const [history, setHistory] = useState(loaded);
+  const address = pathIn(useWords(), "/history.json");
+  const [history, setHistory] = useState(loaded.get(address) ?? null);
   const [hasFailed, setHasFailed] = useState(false);
   const isLoading = isWanted && !history && !hasFailed;
 
   useEffect(() => {
     if (!isLoading) return;
     let isCurrent = true;
-    loadHistory().then(
+    loadHistory(address).then(
       (rows) => {
-        loaded = rows;
+        loaded.set(address, rows);
         setHistory(rows);
       },
       () => isCurrent && setHasFailed(true),
@@ -38,7 +41,7 @@ export function useHistory({ isWanted, recent, recentFrom }: HistoryInput) {
     return () => {
       isCurrent = false;
     };
-  }, [isLoading]);
+  }, [isLoading, address]);
 
   const all = useMemo(
     () => history && [...recent, ...between(history, -Infinity, recentFrom)],

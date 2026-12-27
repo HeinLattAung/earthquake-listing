@@ -1,21 +1,21 @@
-import { useWords } from "../../components/words.tsx";
+import { useRegion, useWords } from "../../components/words.tsx";
 import { SearchField } from "../../components/ui/search-field.tsx";
 import { SelectField } from "../../components/ui/field.tsx";
 import { DEPTHS } from "../../core/depth.ts";
 import { type Filters, FIRST_YEAR, MAGNITUDES } from "../../core/filters.ts";
 import { findTowns } from "../../core/find-towns.ts";
-import { TOWNS } from "../../data/towns.ts";
 
 type FilterBarProps = { filters: Filters; thisYear: number; onChange: (changes: Partial<Filters>) => void };
 
 export function FilterBar({ filters, thisYear, onChange }: FilterBarProps) {
   const t = useWords();
+  const { towns } = useRegion();
   const { from, to, magnitude, depth, near } = filters;
-  const suggest = (text: string) => findTowns(TOWNS, text, 6, t.town).map(({ name }) => t.town(name));
+  const suggest = (text: string) => [...new Set(findTowns(towns, text, 6, t.town).map(({ name }) => t.town(name)))];
   const years = Array.from({ length: thisYear - FIRST_YEAR + 1 }, (_, i) => thisYear - i);
   const yearOptions = years.map((year) => (
     <option key={year} value={year}>
-      {t.plain(year)}
+      {t.year(year)}
     </option>
   ));
 
@@ -33,7 +33,7 @@ export function FilterBar({ filters, thisYear, onChange }: FilterBarProps) {
         value={near ? t.town(near.name) : ""}
         suggest={suggest}
         noMatch={t.history.noTown}
-        onChoose={(name) => onChange({ near: TOWNS.find((town) => t.town(town.name) === name) ?? null })}
+        onChoose={(name) => onChange({ near: towns.find((town) => t.town(town.name) === name) ?? null })}
       />
       <SelectField
         label={t.history.from}

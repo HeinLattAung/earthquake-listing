@@ -1,15 +1,18 @@
 import { describe, expect, it } from "vitest";
-import { CITIES } from "../core/cities.ts";
 import { DAY, type Earthquake } from "../core/earthquake.ts";
 import { readFilters } from "../core/filters.ts";
 import { findTowns } from "../core/find-towns.ts";
+import { PERIODS } from "../core/period.ts";
 import { DIRECTION_NAMES } from "../core/place.ts";
 import { howUsual, type Group } from "../core/surroundings.ts";
-import { saved } from "../data/load-earthquakes.ts";
-import { TOWNS } from "../data/towns.ts";
-import { en } from "./en.ts";
-import { my } from "./my.ts";
-import { alternatesOf, pathIn } from "./words.ts";
+import { wordsFor } from "./words.ts";
+import { alternatesOf, pathIn } from "./langs.ts";
+import { MYANMAR_LIST } from "../regions/myanmar/list.ts";
+import { MYANMAR } from "../regions/myanmar/region.ts";
+
+const { saved } = MYANMAR_LIST;
+const en = wordsFor("en", MYANMAR);
+const my = wordsFor("my", MYANMAR);
 
 const quake: Earthquake = {
   id: "a",
@@ -24,7 +27,7 @@ const quake: Earthquake = {
   nearBorder: false,
 };
 const now = 10_000 * DAY;
-const yangon = CITIES.find(({ name }) => name === "Yangon")!;
+const yangon = MYANMAR.cities.find(({ name }) => name === "Yangon")!;
 const at = (id: string, days: number, magnitude: number) => ({
   ...quake,
   id,
@@ -36,7 +39,7 @@ const group: Group = {
   before: [at("early", -3, 4.2)],
   after: [at("late", 0.5, 5.1), at("b", 0.1, 4)],
 };
-const filters = (query: string) => readFilters(new URLSearchParams(query), TOWNS, 2026);
+const filters = (query: string) => readFilters(new URLSearchParams(query), MYANMAR.towns, 2026);
 
 describe("English", () => {
   it("writes the time in Myanmar", () =>
@@ -78,8 +81,8 @@ describe("English", () => {
 
 describe("both languages", () => {
   it.each([en, my])("only doubt the depths USGS assumes, $lang", ({ describeDepth }) => {
-    expect(describeDepth(10)).toMatch(/USGS/);
-    expect(describeDepth(107)).not.toMatch(/USGS/);
+    expect(describeDepth({ ...saved[0]!, depth: 10 })).toMatch(/USGS/);
+    expect(describeDepth({ ...saved[0]!, depth: 107 })).not.toMatch(/USGS/);
   });
   it.each([en, my])("do not say nobody felt it before people could report it, $lang", ({ describeReports }) => {
     expect(describeReports({ ...quake, felt: 0 })).not.toBe("");
@@ -106,7 +109,7 @@ describe("Burmese", () => {
     for (const name of DIRECTION_NAMES) expect(my.place(`5 km ${name} of Bago`)).not.toMatch(/[a-z]/i);
   });
   it("finds a town by its Burmese and its English name", () => {
-    const find = (text: string) => findTowns(TOWNS, text, 6, my.town).map(({ name }) => name);
+    const find = (text: string) => findTowns(MYANMAR.towns, text, 6, my.town).map(({ name }) => name);
     expect(find("မန္တ")).toEqual(["Mandalay"]);
     expect(find("manda")).toEqual(["Mandalay"]);
     // Two letters that only differ in their marks.
@@ -117,7 +120,7 @@ describe("Burmese", () => {
   const sentences = (quake: Earthquake) => [
     my.describeDetails(quake, yangon),
     my.describeNote(quake, yangon),
-    my.describeDepth(quake.depth),
+    my.describeDepth(quake),
     my.formatDay(quake.time),
     my.describeHowUsual(howUsual(quake, saved)),
     my.now.latest(quake.time, now),
@@ -125,6 +128,20 @@ describe("Burmese", () => {
   ];
   it("leaves no English digits or words behind", () => {
     const everything = saved.filter((_, i) => i % 40 === 0).flatMap(sentences);
+    for (const period of PERIODS)
+      everything.push(
+        my.near.nearest(quake, my.page.km(12), period),
+        my.near.alsoNearest(period),
+        my.near.onlyOne(period),
+        my.near.none("", 100, period),
+        my.near.count(12, 100, period),
+      );
+    everything.push(
+      my.near.latest("", my.page.km(12)),
+      my.near.what(quake, now),
+      my.near.wider(200),
+      my.near.rough(30),
+    );
     everything.push(my.describeWhatFollowed(group), my.describeLink(group.after[0]!, group).before);
     for (const query of ["", "near=Pyay&from=1950&to=1980&depth=deep&magnitude=6", "from=2025&to=2025"])
       everything.push(my.describeResult(12, filters(query), 2026), my.describeResult(0, filters(query), 2026));
@@ -137,15 +154,15 @@ describe("Burmese", () => {
         : value && typeof value === "object"
           ? Object.values(value).flatMap(texts)
           : [];
-    const { site, common, now, plots, page, history, missing } = my;
-    const all = texts({ site, common, now, plots, page, history, missing });
+    const { site, common, now, plots, page, near, history, missing } = my;
+    const all = texts({ site, common, now, plots, page, near, history, missing });
     expect(all.length).toBeGreaterThan(90);
     expect(all.filter((text) => /[0-9]|[A-Za-z]/.test(text.replace(/USGS|%s/g, "")))).toEqual([]);
   });
   // Kanbe waits for somebody who knows how it is written. See docs/burmese.md.
   it("knows the towns inside Myanmar", () => {
     const names = new Set([
-      ...TOWNS.map(({ name }) => name),
+      ...MYANMAR.towns.map(({ name }) => name),
       ...saved.map(({ place }) => place.replace(/^(Near|\d+ km \S+ of) /, "")),
     ]);
     expect([...names].filter((name) => !name.includes(",") && /[a-z]/i.test(my.town(name))).sort()).toEqual(["Kanbe"]);
@@ -153,8 +170,8 @@ describe("Burmese", () => {
 });
 
 it("keeps the page when the language changes", () => {
-  expect([pathIn("en", "/"), pathIn("my", "/"), pathIn("my", "/history")]).toEqual(["/", "/my", "/my/history"]);
-  expect(alternatesOf("my", "/history")).toEqual({
+  expect([pathIn(en, "/"), pathIn(my, "/"), pathIn(my, "/history")]).toEqual(["/", "/my", "/my/history"]);
+  expect(alternatesOf({ lang: "my", region: MYANMAR }, "/history")).toEqual({
     canonical: "/my/history",
     languages: { en: "/history", my: "/my/history" },
   });

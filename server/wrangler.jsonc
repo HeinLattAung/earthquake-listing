@@ -1,0 +1,23 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "myanmarquakes",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "preview_urls": false,
+  // Every minute.
+  "triggers": { "crons": ["* * * * *"] },
+  // `wrangler d1 create myanmarquakes` gives the real id.
+  "d1_databases": [
+    { "binding": "DB", "database_name": "myanmarquakes", "database_id": "b5933eff-f17e-40a4-ac73-c3351ffdae37" },
+  ],
+  "queues": {
+    "producers": [{ "binding": "QUEUE", "queue": "myanmarquakes" }],
+    // One message is one small group of people, because a free invocation may only contact 50 addresses.
+    "consumers": [{ "queue": "myanmarquakes", "max_batch_size": 1, "max_batch_timeout": 0, "max_retries": 2 }],
+  },
+  "ratelimits": [{ "name": "LIMIT", "namespace_id": "5101", "simple": { "limit": 10, "period": 60 } }],
+  // Secrets: VAPID_PUBLIC, VAPID_PRIVATE and FIREBASE (the service account file). README.md says how to set them.
+  "vars": { "SITE": "https://quakesbycountry.vercel.app" },
+}

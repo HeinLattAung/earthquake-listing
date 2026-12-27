@@ -1,4 +1,6 @@
 import type { Earthquake } from "../../core/earthquake.ts";
-import { type Lang, pathIn } from "../../words/words.ts";
+import { pathIn } from "../../words/langs.ts";
+import type { Words } from "../../words/en.ts";
 
-export const quakePath = (lang: Lang, { id }: Pick<Earthquake, "id">) => pathIn(lang, `/earthquake/${id}`);
+export const quakePath = (t: Pick<Words, "lang" | "region">, { id }: Pick<Earthquake, "id">) =>
+  pathIn(t, `/earthquake/${id}`);

@@ -1,17 +1,25 @@
+import type { Region } from "../core/region.ts";
 import { en, type Words } from "./en.ts";
+import type { Lang } from "./langs.ts";
 import { my } from "./my.ts";
+import { th } from "./th.ts";
 
 export type { Words };
-export const LANGS = ["en", "my"] as const;
-export type Lang = (typeof LANGS)[number];
 
-export const wordsFor = (lang: Lang): Words => (lang === "my" ? my : en);
+/**
+ * For the app and the server, which bring every language at once.
+ * The website uses load-words.ts, so that a page only brings its own.
+ */
+const LANGUAGES: Record<Lang, (region: Region) => Words> = { en, my, th };
 
-/** English pages have the short addresses, Burmese pages begin with /my. */
-export const pathIn = (lang: Lang, path: string) => (lang === "en" ? path : path === "/" ? "/my" : `/my${path}`);
-
-/** Every language of a page, for search engines. */
-export const alternatesOf = (lang: Lang, path: string) => ({
-  canonical: pathIn(lang, path),
-  languages: Object.fromEntries(LANGS.map((other) => [other, pathIn(other, path)])),
-});
+const made = new Map<string, Words>();
+/** The same object each time, because React compares it. */
+export function wordsFor(lang: Lang, region: Region): Words {
+  const key = `${lang} ${region.id}`;
+  let words = made.get(key);
+  if (!words) {
+    words = LANGUAGES[lang](region);
+    made.set(key, words);
+  }
+  return words;
+}

@@ -1,14 +1,22 @@
 import { DAY } from "./earthquake.ts";
 
-/** Myanmar time, whatever clock the visitor or the server has. */
-const inMyanmar = new Intl.DateTimeFormat("en-GB", {
-  timeZone: "Asia/Yangon",
-  day: "numeric",
-  month: "numeric",
-  year: "numeric",
-  hour: "2-digit",
-  minute: "2-digit",
-});
+/** Making one is slow, so each is made once. */
+const formats = new Map<string, Intl.DateTimeFormat>();
+function formatFor(timeZone: string): Intl.DateTimeFormat {
+  let format = formats.get(timeZone);
+  if (!format) {
+    format = new Intl.DateTimeFormat("en-GB", {
+      timeZone,
+      day: "numeric",
+      month: "numeric",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+    formats.set(timeZone, format);
+  }
+  return format;
+}
 
 export type Moment = {
   year: number;
@@ -19,8 +27,13 @@ export type Moment = {
   clock: string;
 };
 
-export function momentOf(time: number): Moment {
-  const parts = Object.fromEntries(inMyanmar.formatToParts(time * 1000).map(({ type, value }) => [type, value]));
+/** In the time of the region, whatever clock the visitor or the server has. */
+export function momentOf(time: number, timeZone: string): Moment {
+  const parts = Object.fromEntries(
+    formatFor(timeZone)
+      .formatToParts(time * 1000)
+      .map(({ type, value }) => [type, value]),
+  );
   return {
     year: Number(parts.year),
     month: Number(parts.month) - 1,

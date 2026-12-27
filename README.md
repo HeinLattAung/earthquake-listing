@@ -1,8 +1,8 @@
-# Myanmar earthquakes
+# Quakes by Country
 
-**Was that an earthquake, where, and how strong?** The latest earthquakes in and near Myanmar, and every one listed since 1900, in Burmese and English.
+**Was that an earthquake, where, and how strong?** The latest earthquakes in and near any country, and those since 1900. It began with Myanmar, in Burmese and English.
 
-[Open the site](https://myanmarquakes.vercel.app) · [Burmese](https://myanmarquakes.vercel.app/my)
+[Open the site](https://quakesbycountry.vercel.app) · [Burmese](https://quakesbycountry.vercel.app/my)
 
 ![The main screen: the latest earthquake in one sentence, then a map of Myanmar beside a timeline of ten years](docs/images/main.webp)
 
@@ -37,7 +37,8 @@ Next.js, React, TypeScript and Tailwind CSS. The plots are our own SVG.
 ```text
 src/
   core/        Plain TypeScript, no React: border check, filters, algorithms
-  data/        USGS, the saved history, towns
+  data/        USGS, the services of four countries, and the list of earthquakes
+  regions/     Border, map, towns and saved history of every country
   features/    Main screen, earthquake page, history, plots
   components/  Shared interface parts
   words/       All text, in English and Burmese
@@ -74,6 +75,7 @@ GitHub runs the tests and code checks on every pull request. `/design` shows eve
 
 ## Sources
 
-- Earthquakes: [USGS Earthquake Hazards Program](https://earthquake.usgs.gov)
+- Earthquakes: [USGS Earthquake Hazards Program](https://earthquake.usgs.gov), and for their countries [TMD](https://earthquake.tmd.go.th) (Thailand), [JMA](https://www.jma.go.jp) (Japan, edited), [GeoNet](https://www.geonet.org.nz) (New Zealand, CC BY 3.0 NZ) and [BMKG](https://www.bmkg.go.id) (Indonesia)
+- Towns: [GeoNames](https://www.geonames.org), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - Borders: [Natural Earth](https://www.naturalearthdata.com), public domain
 - Fonts: Archivo and Noto Sans Myanmar, under the [Open Font License](src/data/fonts/LICENSE.txt)

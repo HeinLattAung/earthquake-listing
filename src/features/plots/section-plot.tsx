@@ -1,4 +1,4 @@
-import { useWords } from "../../components/words.tsx";
+import { useRegion, useWords } from "../../components/words.tsx";
 import { useMemo, useRef } from "react";
 import type { Catalogue } from "../../core/catalogue.ts";
 import type { City } from "../../core/cities.ts";
@@ -21,11 +21,12 @@ type SectionPlotProps = PlotEvents & {
 
 export function SectionPlot({ centre, quakes, city, marked, view, fades, ...events }: SectionPlotProps) {
   const t = useWords();
+  const region = useRegion();
   const frame = useRef<HTMLDivElement>(null);
   const size = useSize(frame);
   const layout = useMemo(
-    () => size && layoutSection({ size, centre, quakes, city, t }),
-    [size, centre, quakes, city, t],
+    () => size && layoutSection({ size, centre, quakes, city, region, t }),
+    [size, centre, quakes, city, region, t],
   );
 
   return (

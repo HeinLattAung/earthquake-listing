@@ -5,7 +5,14 @@ const STRONG = "http://localhost:5212";
 const h1 = "h1";
 
 test("says everything in Burmese, with Burmese digits", async ({ page }) => {
-  for (const path of ["/my", "/my/history", "/my/earthquake/us7000pn9s", "/my/nothing"]) {
+  for (const path of [
+    "/my",
+    "/my/near",
+    "/my/history",
+    "/my/notifications",
+    "/my/earthquake/us7000pn9s",
+    "/my/nothing",
+  ]) {
     await page.goto(QUIET + path);
     await expect(page.locator("html")).toHaveAttribute("lang", "my");
     await expect(page.locator(h1)).toHaveText(/[က-႟]/);

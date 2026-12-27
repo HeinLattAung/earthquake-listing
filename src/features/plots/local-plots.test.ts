@@ -1,10 +1,14 @@
-import { en } from "../../words/en.ts";
+import { wordsFor } from "../../words/words.ts";
 import { describe, expect, it } from "vitest";
 import { FOLLOWED_FOR, nearby } from "../../core/surroundings.ts";
 import { DAY } from "../../core/earthquake.ts";
-import { saved } from "../../data/load-earthquakes.ts";
 import { layoutLocal, ticksAfter } from "./local-layout.ts";
 import { deepestLine, layoutSection } from "./section-layout.ts";
+import { MYANMAR_LIST } from "../../regions/myanmar/list.ts";
+import { MYANMAR } from "../../regions/myanmar/region.ts";
+
+const { saved } = MYANMAR_LIST;
+const en = wordsFor("en", MYANMAR);
 
 const centre = saved.find((quake) => quake.id === "us7000pn9s")!;
 const quakes = nearby(saved, centre);
@@ -15,7 +19,7 @@ describe.each([
   { width: 358, height: 240 },
   { width: 288, height: 199 },
 ])("around one earthquake, $width wide", (size) => {
-  const layout = layoutLocal({ size, centre, quakes, span: { from: "1900" }, now, city: null, t: en });
+  const layout = layoutLocal({ size, centre, quakes, span: { from: "1900" }, now, city: null, region: MYANMAR, t: en });
   const { width: side } = layout.mapWindow!;
 
   it("puts the earthquake in the middle of its map", () => {
@@ -38,6 +42,7 @@ describe.each([
       span: { from: "quake", until: centre.time + FOLLOWED_FOR },
       now,
       city: null,
+      region: MYANMAR,
       t: en,
     });
     for (const { ticks } of [layout, after]) {
@@ -59,6 +64,7 @@ describe("the cut through the ground", () => {
       centre: { ...centre, depth: 100 },
       quakes,
       city: null,
+      region: MYANMAR,
       t: en,
     });
     const { x, y, ground } = layout.place({ ...centre, depth: 100 });

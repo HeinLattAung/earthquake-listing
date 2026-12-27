@@ -1,0 +1,23 @@
+{"savedAt":1798330548,"earthquakes":[
+["us6000rebf",4.1,1757438592,39.078,18.832,10,"149 km east-northeast of Tokar",0,0,0],
+["us7000nvy5",4,1732055003,38.147,20.757,10,"135 km southwest of Jeddah, Saudi Arabia",0,0,0],
+["us6000kacz",4.4,1683545788,35.985,11.696,10,"173 km east of Ash Shallal",0,2,0],
+["us7000gwp0",4.3,1647625070,38.205,20.777,10,"128 km southwest of Jeddah, Saudi Arabia",0,0,0],
+["us6000d2qn",4.4,1608848566,37.508,16.262,10,"88 km north-northwest of Ak’ordat, Eritrea",0,2,0],
+["us70006xnf",4,1577474593,38.167,20.76,10,"133 km southwest of Jeddah, Saudi Arabia",0,0,0],
+["usc000rms3",4.6,1402898169,38.797,16.826,15,"121 km north-northeast of Keren, Eritrea",0,2,0],
+["usp000d848",4.4,1100138637,24.01,13.873,10,"79 km west-southwest of Kutum",0,1,0],
+["usp000aecv",4.4,988917344,39.139,18.486,10,"149 km east of Tokar",0,0,0],
+["usp0009h34",4.2,941730723,37.181,19.901,10,"31 km north of Port Sudan",0,1,0],
+["usp0008j3n",4.5,890965022,38.227,21.023,10,"112 km west-southwest of Jeddah, Saudi Arabia",0,0,0],
+["usp0005xsu",4.8,744206693,31.804,15.698,17,"72 km west of Omdurman",0,1,0],
+["usp0005xrw",5.5,744164441,31.69,15.385,13,"89 km west-southwest of Omdurman",0,1,0],
+["usp0005ppy",4.2,732403169,38.702,19.033,10,"122 km east-northeast of Tokar",0,0,0],
+["usp0005pd6",4.3,731947419,38.202,19.906,10,"108 km east-northeast of Port Sudan",0,0,0],
+["usp0003p6z",4,596519512,31.375,21.958,33,"49 km south-southwest of Abu Simbel, Egypt",0,1,1],
+["usp0000nwd",4.3,232517878,36.841,17.852,33,"113 km southwest of Tokar",0,1,0],
+["usp00005nb",4.2,132737485,30.761,13.284,33,"60 km east of El Obeid",0,1,0],
+["iscgem842327",5.9,-101927477,30.808,12.633,13,"19 km east-southeast of Ar Rahad",0,1,0],
+["iscgem902482",6,-998447305,37.597,17.8,15,"70 km south-southwest of Tokar",0,1,0],
+["iscgem906753",5.7,-1220364725,38.667,17.999,15,"109 km east-southeast of Tokar",0,0,0]
+]}

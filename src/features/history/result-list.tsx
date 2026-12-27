@@ -19,7 +19,7 @@ export function ResultList({ quakes, near }: { quakes: readonly Earthquake[]; ne
         return (
           <li key={quake.id}>
             <Link
-              href={quakePath(t.lang, quake)}
+              href={quakePath(t, quake)}
               // Hundreds of rows would each ask the server for their page.
               prefetch={false}
               className={cn(

@@ -1,7 +1,12 @@
 export type Point = { longitude: number; latitude: number };
 
-/** Inside the border, or in the sea close to the coast. */
-export type Zone = "inside" | "offshore";
+/** Inside the border, in the sea close to the coast, or on land close behind the border. */
+export type Zone = "inside" | "offshore" | "abroad";
+
+/** Official services of countries: Thailand, Japan, New Zealand and Indonesia. */
+export type Service = "tmd" | "jma" | "geonet" | "bmkg";
+/** The US Geological Survey lists the whole world. */
+export type Source = "usgs" | Service;
 
 export type Earthquake = Point & {
   id: string;
@@ -16,8 +21,10 @@ export type Earthquake = Point & {
   zone: Zone;
   /** So close to a land border that it may have been on the other side. */
   nearBorder: boolean;
+  /** Who listed it. USGS, unless it is there. */
+  source?: Service;
 };
 
 export const DAY = 86_400;
 
-export const newestFirst = (a: Earthquake, b: Earthquake) => b.time - a.time;
+export const newestFirst = (a: Pick<Earthquake, "time">, b: Pick<Earthquake, "time">) => b.time - a.time;

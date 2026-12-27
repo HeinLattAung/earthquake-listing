@@ -1,15 +1,18 @@
-import { en } from "../../words/en.ts";
+import { wordsFor } from "../../words/words.ts";
 import { describe, expect, it } from "vitest";
-import { CITIES } from "../../core/cities.ts";
 import { inPeriod, type Period } from "../../core/period.ts";
-import { saved } from "../../data/load-earthquakes.ts";
 import { layoutAxis, yearTicks } from "./axis-layout.ts";
 import { layoutDepth } from "./depth-layout.ts";
 import { nearestQuake } from "./plot.ts";
+import { MYANMAR_LIST } from "../../regions/myanmar/list.ts";
+import { MYANMAR } from "../../regions/myanmar/region.ts";
+
+const { saved } = MYANMAR_LIST;
+const en = wordsFor("en", MYANMAR);
 
 const now = saved[0]!.time + 86_400;
-const yangon = CITIES.find((city) => city.name === "Yangon")!;
-const pathein = CITIES.find((city) => city.name === "Pathein")!;
+const yangon = MYANMAR.cities.find((city) => city.name === "Yangon")!;
+const pathein = MYANMAR.cities.find((city) => city.name === "Pathein")!;
 
 // The sizes that the CSS gives: phone, tablet, desktop.
 const sizes = [
@@ -22,8 +25,8 @@ const cases = sizes.flatMap((size) => (["1y", "10y", "all"] as Period[]).map((pe
 
 describe.each(cases)("plots of $period at $width pixels", ({ width, height, depth, period }) => {
   const quakes = inPeriod(saved, period, now);
-  const axis = layoutAxis({ size: { width, height }, quakes, period, now, city: yangon, t: en });
-  const under = layoutDepth({ size: { width, height: depth }, quakes, city: yangon, t: en });
+  const axis = layoutAxis({ size: { width, height }, quakes, period, now, city: yangon, region: MYANMAR, t: en });
+  const under = layoutDepth({ size: { width, height: depth }, quakes, city: yangon, region: MYANMAR, t: en });
 
   it("keeps every dot inside the plot", () => {
     const outside = (x: number, y: number, bottom: number) => x < 0 || x > width || y < 0 || y > bottom;
@@ -46,7 +49,15 @@ describe.each(cases)("plots of $period at $width pixels", ({ width, height, dept
 
 it("gives way to your city when names would collide", () => {
   const size = { width: 1296, height: 674 };
-  const labels = layoutAxis({ size, quakes: saved, period: "all", now, city: pathein, t: en }).cityLabels;
+  const labels = layoutAxis({
+    size,
+    quakes: saved,
+    period: "all",
+    now,
+    city: pathein,
+    region: MYANMAR,
+    t: en,
+  }).cityLabels;
   expect(labels.map(({ text }) => text).sort()).toEqual(["Mandalay", "Myitkyina", "Naypyidaw", "Pathein"]);
 });
 

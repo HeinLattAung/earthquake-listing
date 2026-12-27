@@ -98,7 +98,7 @@ export function SurroundingsView({ id, rows, followers, now }: SurroundingsViewP
                 title={marked.id === id ? t.page.thisOne : undefined}
                 city={city}
                 isPreview={preview !== null}
-                href={marked.id === id ? undefined : quakePath(t.lang, marked)}
+                href={marked.id === id ? undefined : quakePath(t, marked)}
                 onEarlier={step(1)}
                 onLater={step(-1)}
               />

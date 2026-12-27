@@ -8,18 +8,36 @@ import { describePlace, readPlace } from "./place.ts";
 import { findSequences, reach } from "./sequences.ts";
 import { momentOf, spanOf } from "./time.ts";
 import { type Borders, findZone } from "./zone.ts";
+import { MYANMAR } from "../regions/myanmar/region.ts";
 
 const YANGON = { latitude: 16.8, longitude: 96.16 };
 const MANDALAY = { latitude: 21.96, longitude: 96.09 };
 
 function quake(id: string, time: number, more: Partial<Earthquake> = {}): Earthquake {
-  return { id, time, magnitude: 4.5, ...MANDALAY, depth: 10, place: id, felt: 0, zone: "inside", nearBorder: false, ...more };
+  return {
+    id,
+    time,
+    magnitude: 4.5,
+    ...MANDALAY,
+    depth: 10,
+    place: id,
+    felt: 0,
+    zone: "inside",
+    nearBorder: false,
+    ...more,
+  };
 }
 const ids = (quakes: readonly Earthquake[]) => quakes.map((q) => q.id);
 
 describe("geometry", () => {
   // One degree wide, on the equator, so one degree is about 111 km each way.
-  const square: Ring = [[0, 0], [1, 0], [1, 1], [0, 1], [0, 0]];
+  const square: Ring = [
+    [0, 0],
+    [1, 0],
+    [1, 1],
+    [0, 1],
+    [0, 0],
+  ];
   it("measures between cities", () => expect(distanceKm(YANGON, MANDALAY)).toBeCloseTo(574, 0));
   it("knows inside from outside", () => {
     expect(isInRing({ longitude: 0.5, latitude: 0.5 }, square)).toBe(true);
@@ -36,8 +54,24 @@ describe("geometry", () => {
 describe("zone", () => {
   // Myanmar is a square with a neighbour on its left and the sea on its right.
   const borders: Borders = {
-    myanmar: [[[0, 0], [1, 0], [1, 1], [0, 1], [0, 0]]],
-    neighbours: [[[-1, 0], [0, 0], [0, 1], [-1, 1], [-1, 0]]],
+    country: [
+      [
+        [0, 0],
+        [1, 0],
+        [1, 1],
+        [0, 1],
+        [0, 0],
+      ],
+    ],
+    neighbours: [
+      [
+        [-1, 0],
+        [0, 0],
+        [0, 1],
+        [-1, 1],
+        [-1, 0],
+      ],
+    ],
   };
   const at = (longitude: number) => findZone({ longitude, latitude: 0.5 }, borders);
   it("accepts the inside", () => expect(at(0.5)).toEqual({ zone: "inside", nearBorder: false }));
@@ -50,23 +84,29 @@ describe("zone", () => {
 
 describe("place", () => {
   it("writes directions as words and leaves out the country", () => {
-    expect(describePlace("16 km S of Nyaungdon, Burma (Myanmar)", YANGON)).toBe("16 km south of Nyaungdon");
-    expect(describePlace("40 km WSW of Pyu, Myanmar", YANGON)).toBe("40 km west-southwest of Pyu");
+    expect(describePlace("16 km S of Nyaungdon, Burma (Myanmar)", YANGON, MYANMAR)).toBe("16 km south of Nyaungdon");
+    expect(describePlace("40 km WSW of Pyu, Myanmar", YANGON, MYANMAR)).toBe("40 km west-southwest of Pyu");
   });
   it("keeps the name of another country", () =>
-    expect(describePlace("79 km SE of Phek, India", YANGON)).toBe("79 km southeast of Phek, India"));
+    expect(describePlace("79 km SE of Phek, India", YANGON, MYANMAR)).toBe("79 km southeast of Phek, India"));
   it("repairs a broken name", () =>
-    expect(describePlace("53 km S of K?ng Tung, Myanmar", YANGON)).toBe("53 km south of Kengtung"));
+    expect(describePlace("53 km S of K?ng Tung, Myanmar", YANGON, MYANMAR)).toBe("53 km south of Kengtung"));
   it.each([
     ["40 km E of W?ngjing, India", "40 km east of Wangjing, India"],
     ["40 km E of Wāngjing, India", "40 km east of Wangjing, India"],
     ["9 km N of Chur?ch?ndpur, India", "9 km north of Churachandpur, India"],
     ["76 km SW of Kēng Tung, Myanmar", "76 km southwest of Kengtung"],
-  ])("writes %s with plain letters", (from, to) => expect(describePlace(from, YANGON)).toBe(to));
+  ])("writes %s with plain letters", (from, to) => expect(describePlace(from, YANGON, MYANMAR)).toBe(to));
   it("describes a record without a town from the nearest city", () => {
-    expect(describePlace("Burma (Myanmar)", { latitude: 21.7, longitude: 95.9 })).toBe("35 km southwest of Mandalay");
-    expect(describePlace("2025 Mandalay, Burma (Myanmar) Earthquake", { latitude: 22.01, longitude: 95.94 })).toBe("Near Mandalay");
-    expect(describePlace(null, { latitude: 17.7, longitude: 96.16 })).toMatch(/km north(west)? of (Bago|Yangon)/);
+    expect(describePlace("Burma (Myanmar)", { latitude: 21.7, longitude: 95.9 }, MYANMAR)).toBe(
+      "35 km southwest of Mandalay",
+    );
+    expect(
+      describePlace("2025 Mandalay, Burma (Myanmar) Earthquake", { latitude: 22.01, longitude: 95.94 }, MYANMAR),
+    ).toBe("Near Mandalay");
+    expect(describePlace(null, { latitude: 17.7, longitude: 96.16 }, MYANMAR)).toMatch(
+      /km north(west)? of (Bago|Yangon)/,
+    );
   });
 });
 
@@ -125,20 +165,39 @@ describe("sequences", () => {
     const [group, ...rest] = findSequences([others[2]!, others[1]!, others[0]!, second, first, main]);
     expect(rest).toEqual([]);
     expect(group!.main.id).toBe("main");
-    expect(group!.others.map(({ quake, steps }) => [quake.id, steps])).toEqual([["first", 1], ["second", 2]]);
+    expect(group!.others.map(({ quake, steps }) => [quake.id, steps])).toEqual([
+      ["first", 1],
+      ["second", 2],
+    ]);
   });
   it("can have smaller earthquakes before the main one", () => {
     const before = quake("before", 99.9 * DAY);
-    expect(findSequences([first, main, before])[0]!.others.map((o) => o.quake.id).sort()).toEqual(["before", "first"]);
+    expect(
+      findSequences([first, main, before])[0]!
+        .others.map((o) => o.quake.id)
+        .sort(),
+    ).toEqual(["before", "first"]);
   });
 });
 
 describe("time", () => {
   it("is Myanmar time, 6 hours 30 minutes ahead of UTC", () =>
-    expect(momentOf(Date.UTC(2025, 2, 28, 18, 20, 53) / 1000)).toEqual({ year: 2025, month: 2, day: 29, clock: "00:50" }));
+    expect(momentOf(Date.UTC(2025, 2, 28, 18, 20, 53) / 1000, "Asia/Yangon")).toEqual({
+      year: 2025,
+      month: 2,
+      day: 29,
+      clock: "00:50",
+    }));
   it.each([
-    [-5, 0, "minute"], [30, 0, "minute"], [60, 1, "minute"], [3599, 59, "minute"], [7200, 2, "hour"], [DAY, 1, "day"],
-    [59 * DAY, 59, "day"], [90 * DAY, 2, "month"], [800 * DAY, 2, "year"],
+    [-5, 0, "minute"],
+    [30, 0, "minute"],
+    [60, 1, "minute"],
+    [3599, 59, "minute"],
+    [7200, 2, "hour"],
+    [DAY, 1, "day"],
+    [59 * DAY, 59, "day"],
+    [90 * DAY, 2, "month"],
+    [800 * DAY, 2, "year"],
   ])("%i seconds is %i %s", (seconds, count, unit) => expect(spanOf(seconds)).toEqual({ count, unit }));
 });
 

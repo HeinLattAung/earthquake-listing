@@ -1,36 +1,57 @@
-import type { Words } from "../../words/words.ts";
-import { type City, CITIES } from "../../core/cities.ts";
+import type { Words } from "../../words/en.ts";
+import { citiesNear, type City } from "../../core/cities.ts";
 import type { Catalogue } from "../../core/catalogue.ts";
-import { DAY, type Earthquake } from "../../core/earthquake.ts";
+import { DAY, type Earthquake, type Point } from "../../core/earthquake.ts";
 import { distanceKm, KM_PER_DEGREE } from "../../core/geo.ts";
-import { periodStart } from "../../core/period.ts";
+import { type Period, periodStart } from "../../core/period.ts";
+import type { Region } from "../../core/region.ts";
 import { NEARBY_KM } from "../../core/surroundings.ts";
-import { type AxisLayout, firstRoomyStep, ticksFor } from "./axis-layout.ts";
-import { colourOf, type Dot, isNarrow, type Label, type Size } from "./plot.ts";
+import { type AxisLayout, dotsOf, firstRoomyStep, ticksFor } from "./axis-layout.ts";
+import { isNarrow, type Label, type Size } from "./plot.ts";
 
 /** Below the map, for the dates. */
 const TICKS = 32;
 const GAP = 48;
 export const LOCAL_TIMELINE_LEFT = `calc(var(--plot) + ${GAP - TICKS}px)`;
 
-/** Either since 1900, or the time from an earthquake until `until`. */
-export type Span = { from: "1900" } | { from: "quake"; until: number };
+/** Since 1900, another period, or the time from an earthquake until `until`. */
+export type Span = { from: "1900" } | { from: "period"; period: Period } | { from: "quake"; until: number };
 
 type LocalInput = {
   size: Size;
-  centre: Earthquake;
+  /** An earthquake when the span begins with it. */
+  centre: Point & { time?: number };
+  /** From the middle of the map to its edge, in kilometres. */
+  reach?: number;
+  /** Kilometres around the middle, drawn as a circle. */
+  around?: number;
+  /** Instead of the name of the city. */
+  cityLabel?: string;
   quakes: Catalogue;
   span: Span;
   now: number;
   city: City | null;
+  region: Region;
   t: Words;
 };
 
-/** Like the main plot, but only the country around one earthquake. */
-export function layoutLocal({ size, centre, quakes, span, now, city, t }: LocalInput): AxisLayout {
+/** Like the main plot, but only the country around one place. */
+export function layoutLocal({
+  size,
+  centre,
+  reach = NEARBY_KM,
+  around,
+  quakes,
+  span,
+  now,
+  city,
+  cityLabel,
+  region,
+  t,
+}: LocalInput): AxisLayout {
   const narrow = isNarrow(size);
   const side = size.height - TICKS;
-  const perKm = side / (2 * NEARBY_KM);
+  const perKm = side / (2 * reach);
   const perLatitude = perKm * KM_PER_DEGREE;
   const perLongitude = perLatitude * Math.cos((centre.latitude * Math.PI) / 180);
   const y = (latitude: number) => side / 2 - (latitude - centre.latitude) * perLatitude;
@@ -39,49 +60,40 @@ export function layoutLocal({ size, centre, quakes, span, now, city, t }: LocalI
   const left = side + (narrow ? 14 : GAP);
   const right = size.width - (narrow ? 22 : 96);
   const width = right - left;
-  const [start, end] = span.from === "1900" ? [periodStart("all", now), now] : [centre.time, span.until];
+  const period = span.from === "1900" ? "all" : span.from === "period" ? span.period : null;
+  const [start, end] = span.from === "quake" ? [centre.time ?? now, span.until] : [periodStart(period!, now), now];
   const timeX = (time: number) => left + ((time - start) / Math.max(1, end - start)) * width;
 
   const place = (quake: Earthquake) => ({
     mapX: mapX(quake.longitude),
     timeX: timeX(quake.time),
     y: y(quake.latitude),
+    timeY: y(quake.latitude),
     r: (narrow ? 1 : 1.8) * 1.65 ** (quake.magnitude - 3.6) + 0.4,
   });
-  const dots = quakes
-    .toSorted((a, b) => b.magnitude - a.magnitude)
-    .flatMap((quake): Dot[] => {
-      const { mapX, timeX, y, r } = place(quake);
-      const kind = colourOf(quake);
-      return [
-        { quake, x: mapX, y, r, kind },
-        { quake, x: timeX, y, r, kind },
-      ];
-    });
-
   const cities: City[] = [];
-  for (const c of [...(city ? [city] : []), ...CITIES.filter((c) => c !== city)]) {
-    const isInside = distanceKm(c, centre) < NEARBY_KM * 0.97;
+  for (const c of [...(city ? [city] : []), ...citiesNear(region, centre).filter((c) => c !== city)]) {
+    const isInside = distanceKm(c, centre) < reach * 0.97;
     if (isInside && cities.every((other) => Math.abs(y(other.latitude) - y(c.latitude)) >= 18)) cities.push(c);
   }
 
   return {
     land: `matrix(${perLongitude} 0 0 ${-perLatitude} ${mapX(0)} ${y(0)})`,
     place,
-    dots,
+    dots: dotsOf(quakes, place),
     cityLines: cities.map((c) => ({ x1: mapX(c.longitude), x2: right, y: y(c.latitude), isYourCity: c === city })),
     cityLabels: cities.map((c): Label => ({
-      text: t.town(c.name),
+      text: c === city && cityLabel ? cityLabel : t.town(c.name),
       x: narrow ? left : size.width,
       y: y(c.latitude) + (narrow ? -5 : 5),
       isYourCity: c === city,
     })),
-    ticks:
-      span.from === "1900"
-        ? ticksFor("all", start, now, width, t).map(({ time, text }) => ({ x: timeX(time), text }))
-        : ticksAfter(end - start, width, t).map(({ seconds, text }) => ({ x: timeX(start + seconds), text })),
+    ticks: period
+      ? ticksFor(period, start, now, width, t).map(({ time, text }) => ({ x: timeX(time), text }))
+      : ticksAfter(end - start, width, t).map(({ seconds, text }) => ({ x: timeX(start + seconds), text })),
     floor: side,
-    mapWindow: { width: side, height: side },
+    mapWindow: { x: 0, y: 0, width: side, height: side },
+    circle: around ? { cx: side / 2, cy: side / 2, rx: around * perKm, ry: around * perKm } : undefined,
   };
 }
 

@@ -3,6 +3,7 @@ import type { City } from "./cities.ts";
 import { type DepthKind, depthKind } from "./depth.ts";
 import type { Earthquake } from "./earthquake.ts";
 import { distanceKm } from "./geo.ts";
+import type { Region } from "./region.ts";
 
 export const FIRST_YEAR = 1900;
 /** "Near" a town on the history page. */
@@ -59,17 +60,21 @@ export function writeFilters({ from, to, magnitude, depth, near, sort }: Filters
   return params.toString();
 }
 
-/** Myanmar is six and a half hours ahead, and there the year begins earlier. */
-const yearStart = (year: number) => Date.UTC(year, 0, 1) / 1000 - 6.5 * 3600;
+type Clock = Pick<Region, "hoursAhead">;
+const yearStart = (year: number, { hoursAhead }: Clock) => Date.UTC(year, 0, 1) / 1000 - hoursAhead * 3600;
 
 /** The first and the last second of the chosen years, up to now. */
-export function yearRange({ from, to }: Pick<Filters, "from" | "to">, now: number): { start: number; end: number } {
-  return { start: yearStart(from), end: Math.min(now, yearStart(to + 1) - 1) };
+export function yearRange(
+  { from, to }: Pick<Filters, "from" | "to">,
+  now: number,
+  clock: Clock,
+): { start: number; end: number } {
+  return { start: yearStart(from, clock), end: Math.min(now, yearStart(to + 1, clock) - 1) };
 }
 
 /** Newest first, whatever the chosen order. */
-export function applyFilters(catalogue: Catalogue, filters: Filters, now: number): Catalogue {
-  const { start, end } = yearRange(filters, now);
+export function applyFilters(catalogue: Catalogue, filters: Filters, now: number, clock: Clock): Catalogue {
+  const { start, end } = yearRange(filters, now, clock);
   const { magnitude, depth, near } = filters;
   return between(catalogue, start - 1, end).filter(
     (quake) =>
@@ -86,10 +91,10 @@ export function firstOf(found: Catalogue, sort: Sort, count: number): Earthquake
 export type Decade = { from: number; all: number; strong: number };
 
 /** Shows that the list grew, not the number of earthquakes. */
-export function countByDecade(catalogue: Catalogue, thisYear: number): Decade[] {
+export function countByDecade(catalogue: Catalogue, thisYear: number, clock: Clock): Decade[] {
   const decades: Decade[] = [];
   for (let from = FIRST_YEAR; from <= thisYear; from += 10) {
-    const found = between(catalogue, yearStart(from) - 1, yearStart(from + 10) - 1);
+    const found = between(catalogue, yearStart(from, clock) - 1, yearStart(from + 10, clock) - 1);
     decades.push({ from, all: found.length, strong: found.filter(({ magnitude }) => magnitude >= 6).length });
   }
   return decades;

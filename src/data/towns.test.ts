@@ -1,12 +1,14 @@
 import { expect, it } from "vitest";
 import { distanceKm } from "../core/geo.ts";
 import { median } from "../core/algorithms/quick-select.ts";
-import { saved } from "./load-earthquakes.ts";
-import { TOWNS } from "./towns.ts";
+import { MYANMAR_LIST } from "../regions/myanmar/list.ts";
+import { MYANMAR } from "../regions/myanmar/region.ts";
 
-it("has each town once", () => expect(new Set(TOWNS.map(({ name }) => name)).size).toBe(TOWNS.length));
+const { saved } = MYANMAR_LIST;
 
-it.each(TOWNS.map((town) => [town.name, town] as const))("%s is where USGS says", (name, town) => {
+it("has each town once", () => expect(new Set(MYANMAR.towns.map(({ name }) => name)).size).toBe(MYANMAR.towns.length));
+
+it.each(MYANMAR.towns.map((town) => [town.name, town] as const))("%s is where USGS says", (name, town) => {
   const differences = saved.flatMap((quake) => {
     const match = /^(\d+) km \S+ of (.+)$/.exec(quake.place);
     return match?.[2] === name ? Math.abs(distanceKm(quake, town) - Number(match[1])) : [];

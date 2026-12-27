@@ -18,9 +18,11 @@ test("keeps the keyboard focus at both ends of the list", async ({ page }) => {
 
 test("moves the focus to the result when the filters are cleared", async ({ page }) => {
   await page.goto(`${QUIET}/history?magnitude=5`);
-  await page.getByRole("button", { name: "Clear filters" }).focus();
-  await page.keyboard.press("Enter");
-  await expect(page.getByRole("heading", { level: 1 })).toBeFocused();
+  // A key that is pressed before the scripts have started is lost.
+  await expect(async () => {
+    await page.getByRole("button", { name: "Clear filters" }).press("Enter", { timeout: 1000 });
+    await expect(page.getByRole("heading", { level: 1 })).toBeFocused({ timeout: 1000 });
+  }).toPass();
 });
 
 test("says when the older earthquakes have loaded", async ({ page }) => {
@@ -65,11 +67,15 @@ test("draws the Burmese language link with our own letters", async ({ page }) =>
 
 test("shows the country before any script has run", async ({ browser }) => {
   const page = await browser.newPage({ javaScriptEnabled: false });
-  await page.goto(QUIET);
-  const map = await page
-    .getByRole("img", { name: /^Map of Myanmar/ })
-    .locator("path")
-    .boundingBox();
-  expect(map!.height).toBeGreaterThan(300);
+  for (const [path, name] of [
+    ["", /^Map of Myanmar/],
+    ["/id", /^Map of Indonesia/],
+  ] as const) {
+    await page.goto(QUIET + path);
+    // The narrow and the wide one are both there, and one is hidden.
+    const map = page.getByRole("img", { name }).locator("svg").filter({ visible: true });
+    await expect(map).toHaveCount(1);
+    expect((await map.boundingBox())!.height).toBeGreaterThan(path ? 100 : 300);
+  }
   await page.close();
 });

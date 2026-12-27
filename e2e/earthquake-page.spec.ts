@@ -60,11 +60,13 @@ test("copies the link, or opens the share menu on a phone", async ({ page, conte
     navigator.share = async (data) => void Object.assign(window, { shared: data?.url });
   });
   await page.goto(`${QUIET}${MANDALAY}?from=elsewhere`);
-  await page.getByRole("button", { name: "Share" }).click();
-  if (isMobile) {
-    await expect.poll(() => page.evaluate(() => (window as { shared?: string }).shared)).toBe(QUIET + MANDALAY);
-  } else {
-    await expect(page.getByText("Link copied")).toBeVisible();
+  // A click before the page has its script does nothing.
+  await expect(async () => {
+    await page.getByRole("button", { name: "Share" }).click();
+    if (isMobile) expect(await page.evaluate(() => (window as { shared?: string }).shared)).toBe(QUIET + MANDALAY);
+    else await expect(page.getByText("Link copied")).toBeVisible({ timeout: 1000 });
+  }).toPass();
+  if (!isMobile) {
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(QUIET + MANDALAY);
   }
 });

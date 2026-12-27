@@ -1,10 +1,9 @@
-import { useWords } from "../../components/words.tsx";
+import { useRegion, useWords } from "../../components/words.tsx";
 import { useMemo, useRef } from "react";
 import type { City } from "../../core/cities.ts";
 import type { Catalogue } from "../../core/catalogue.ts";
 import type { Earthquake } from "../../core/earthquake.ts";
 import type { Period } from "../../core/period.ts";
-import land from "../../data/land.json" with { type: "json" };
 import { layoutDepth } from "./depth-layout.ts";
 import { DepthMark } from "./depth-mark.tsx";
 import { Dots } from "./dots.tsx";
@@ -21,9 +20,10 @@ type DepthPlotProps = PlotEvents & {
 
 export function DepthPlot({ quakes, period, city, marked, fades, ...events }: DepthPlotProps) {
   const t = useWords();
+  const region = useRegion();
   const frame = useRef<HTMLDivElement>(null);
   const size = useSize(frame);
-  const layout = useMemo(() => size && layoutDepth({ size, quakes, city, t }), [size, quakes, city, t]);
+  const layout = useMemo(() => size && layoutDepth({ size, quakes, city, region, t }), [size, quakes, city, region, t]);
 
   return (
     <PlotFrame
@@ -41,7 +41,7 @@ export function DepthPlot({ quakes, period, city, marked, fades, ...events }: De
               <line key={text} x1={0} x2={size.width} y1={y} y2={y} className="stroke-line" />
             ))}
             <path
-              d={land.path}
+              d={region.land}
               transform={layout.land}
               vectorEffect="non-scaling-stroke"
               fillOpacity={0.25}

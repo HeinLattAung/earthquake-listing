@@ -1,19 +1,19 @@
 /**
  * Works out where the towns are from the places USGS writes: "16 km south of Nyaungdon".
  * Many earthquakes name the same town, so their distances meet in one point.
- * For the cities in cities.ts the result is less than 5 km from the real position.
+ * For the cities of the region the result is less than 5 km from the real position.
  */
 import { writeFile } from "node:fs/promises";
-import { CITIES } from "../src/core/cities.ts";
 import type { Point } from "../src/core/earthquake.ts";
 import { distanceKm, KM_PER_DEGREE } from "../src/core/geo.ts";
 import { DIRECTION_NAMES } from "../src/core/place.ts";
-import { saved } from "../src/data/load-earthquakes.ts";
+import { MYANMAR_LIST } from "../src/regions/myanmar/list.ts";
+import { MYANMAR } from "../src/regions/myanmar/region.ts";
 
 type Clue = { from: Point; km: number; direction: string };
 
 const clues = new Map<string, Clue[]>();
-for (const quake of saved) {
+for (const quake of MYANMAR_LIST.saved) {
   const match = /^(\d+) km (\S+) of (.+)$/.exec(quake.place);
   if (!match) continue;
   const [, km, direction, town] = match as unknown as [string, string, string, string];
@@ -73,15 +73,15 @@ const towns = [...clues]
   })
   .sort((a, b) => a.name.localeCompare(b.name));
 
-for (const city of CITIES) {
+for (const city of MYANMAR.cities) {
   const found = towns.find(({ name }) => name === city.name);
   if (found) console.log(`${city.name}: ${distanceKm(city, found).toFixed(1)} km away from its real position`);
 }
 
 const rows = towns
-  .filter(({ name }) => !CITIES.some((city) => city.name === name))
+  .filter(({ name }) => !MYANMAR.cities.some((city) => city.name === name))
   .map(({ name, latitude, longitude }) =>
     JSON.stringify({ name, latitude: +latitude.toFixed(2), longitude: +longitude.toFixed(2) }),
   );
-await writeFile(new URL("../src/data/towns.json", import.meta.url), `[\n${rows.join(",\n")}\n]\n`);
+await writeFile(new URL("../src/regions/myanmar/towns.json", import.meta.url), `[\n${rows.join(",\n")}\n]\n`);
 console.log(`Saved ${rows.length} towns`);

@@ -15,7 +15,11 @@ export function mergeCatalogues(saved: Catalogue, live: Catalogue, liveFrom: num
   const older = saved.slice(countWhile(saved, (quake) => quake.time >= liveFrom));
   const seen = new Set(live.map((quake) => quake.id));
   // A corrected time can move an earthquake across the edge. Its id still gives it away.
-  return mergeSorted(live, older.filter((quake) => !seen.has(quake.id)), newestFirst);
+  return mergeSorted(
+    live,
+    older.filter((quake) => !seen.has(quake.id)),
+    newestFirst,
+  );
 }
 
 /** Earthquakes after `from`, up to and including `until`. */
