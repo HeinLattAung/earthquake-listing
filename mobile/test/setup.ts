@@ -1,5 +1,8 @@
 import "../src/setup.ts";
 
+/** The tests check Thai too, although it is not in the app yet. */
+process.env.NEXT_PUBLIC_THAI = "on";
+
 jest.mock("@react-native-async-storage/async-storage", () =>
   require("@react-native-async-storage/async-storage/jest/async-storage-mock"),
 );

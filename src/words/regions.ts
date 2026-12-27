@@ -48,7 +48,8 @@ const notNow = (service: string) => () => `${service} does not answer now. ${STI
 const TMD_WORDS: ServiceWords = {
   name: "the Thai service",
   more: "Latest at the Thai service (in Thai)",
-  gapSince: (time) => `The Thai service has not answered since ${time}. ${STILL_HERE}`,
+  // It may answer: without the key, it only gives its ten newest.
+  gapSince: (time) => `Some that only the Thai service lists are missing since ${time}. ${STILL_HERE}`,
 };
 
 type OfficialWords = ServiceWords & {

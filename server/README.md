@@ -25,13 +25,7 @@ It runs at `https://myanmarquakes.heinlattaung-dev.workers.dev` since 2026-12-27
 
 The keys for browsers are secrets at Cloudflare, which never shows them again. The only copy is `.dev.vars.online` on the computer that made them, and git ignores it. **Keep it:** with new keys, every browser has to subscribe again.
 
-**The version online is still the one for Myanmar only.** Its table has no country, so before the next `npm run deploy` it has to be made again. That deletes everybody in it, so look first (it was empty on 2026-12-27):
-
-```sh
-npx wrangler d1 execute myanmarquakes --remote --command "SELECT COUNT(*) FROM subscribers"
-npx wrangler d1 execute myanmarquakes --remote --command "DROP TABLE subscribers"
-npx wrangler d1 execute myanmarquakes --remote --file schema.sql
-```
+The version for all countries is online since 2026-12-27. Its table was made again on that day, when it was empty. It only accepts subscriptions from the pages of `SITE` in `wrangler.jsonc`. For some seconds after a deploy, the version before can still answer.
 
 ## The first time on Cloudflare
 

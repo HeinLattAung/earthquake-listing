@@ -113,7 +113,7 @@ Both need a folder with three files: `countries.json` (Natural Earth, 1:10m), `c
 - **Search engines and the previews of chat apps** always get Myanmar at the first address.
 - **On the home screen** the app of Myanmar opens Myanmar, wherever the phone is.
 
-To see when it is online: whether Vercel's free plan sends the country. If not, everybody starts with Myanmar, and the switch works anyway. Thai visitors would now start at `/th`, so the permission from TMD is needed before this goes live, or `/th` goes live with USGS only.
+**Vercel's free plan sends the country.** Seen on 2026-12-27: the preview opened Thailand for a visitor in Thailand. Visitors in Thailand start at `/th`.
 
 ## Step 5: what was done
 
@@ -125,7 +125,7 @@ To see when it is online: whether Vercel's free plan sends the country. If not, 
 - **One file for each language.** Before, every page carried Burmese. Now a page only loads the words and letters of its own language, so more languages do not make it slower.
 - **Not in Thai:** the list of countries, as in Burmese, and the safety advice, which does not exist for Thailand.
 
-**A native reader has to check it before it goes live.** Everything is in [thai.md](thai.md), with the questions first. To go live without Thai, take the line `th` out of `OWN_LANGS` in `src/words/langs.ts`.
+**A native reader has to check it before it goes live.** Everything is in [thai.md](thai.md), with the questions first. Until then it is switched off in the site and the app. `NEXT_PUBLIC_THAI=on` in Vercel's settings and a new build switch it on.
 
 To add a language: a file like `src/words/th.ts` (TypeScript lists what is missing), a line in `src/words/langs.ts` and `src/words/load-words.ts`, and its letters in `layout.tsx`, `globals.css` and `draw-letters.ts`.
 
@@ -148,8 +148,8 @@ To add a language: a file like `src/words/th.ts` (TypeScript lists what is missi
 ### Going live, in this order
 
 0. ~~Add quakesbycountry.vercel.app to the Vercel project.~~ Done on 2026-12-27. It shows the live site, and the code of the server and the app uses it. **On the day the website goes live,** let myanmarquakes.vercel.app and the oldest address lead there: the new server only accepts sign-ups for notifications from the new address.
-1. The table of the online server has no country yet. It was empty on 2026-12-27, so it can be made again. See the [server](../server/README.md).
-2. Then the server, and then the website. The app comes last, because it loads its countries from the website.
+1. ~~Make the table of the online server again, with the country, and deploy the server.~~ Done on 2026-12-27.
+2. Then the website. The app comes last, because it loads its countries from the website.
 
 After `node scripts/update-world.ts`, also run `node scripts/update-areas.ts`. It writes the outlines for the server.
 
@@ -184,10 +184,9 @@ Each of the three countries now asks its own service next to USGS, once a minute
 
 ## Open
 
-- **Permission from TMD.** The list was made with the shared example key from TMD's documents. Before going live we need a key of our own, which you register for, and to read or ask what is allowed.
+- **Permission from TMD.** On 2026-12-27 the site goes live with both services for Thailand, without a permission from TMD. Still to do: register for a key of our own (`TMD_UID` and `TMD_KEY` in Vercel's settings), and ask what is allowed. Without the key only its ten newest arrive, so after some days the page says that some weak ones are missing. To stop using TMD, take `"tmd"` out of `src/regions/thailand/region.ts` and its rows out of `history.json`.
 - **Thai needs a native reader,** like Burmese. The list is [thai.md](thai.md).
 - The free limits of the notification server allow about 26,000 messages a day for **all** countries together.
-- Whether a country header is part of Vercel's free plan is not written on its page. We see it when we try.
 
 ## Sources
 

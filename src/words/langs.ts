@@ -2,13 +2,16 @@ import type { Region, RegionId } from "../core/region.ts";
 
 export type Lang = "en" | "my" | "th";
 
+/** Until a native reader has checked the Thai, the site and the app are without it. The tests switch it on. */
+export const HAS_THAI = process.env.NEXT_PUBLIC_THAI === "on";
+
 /**
  * Countries that have a language of their own besides English, and its address.
  * Take a line out and that language is gone from the site, but its words stay.
  */
 const OWN_LANGS: Partial<Record<RegionId, { lang: Lang; site: string }>> = {
   myanmar: { lang: "my", site: "my" },
-  th: { lang: "th", site: "thai" },
+  ...(HAS_THAI && { th: { lang: "th" as const, site: "thai" } }),
 };
 export const ownLangs = Object.entries(OWN_LANGS).map(([region, own]) => ({ region, ...own! }));
 

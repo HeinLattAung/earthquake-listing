@@ -27,6 +27,13 @@ test("stays in Thailand, in English", async ({ page }) => {
   }
 });
 
+test("has no Thai until it is switched on", async ({ page }) => {
+  test.skip(process.env.NEXT_PUBLIC_THAI === "on", "Thai is switched on");
+  await page.goto(`${QUIET}/th`);
+  await expect(page.locator('a[lang="th"], link[hreflang="th"]')).toHaveCount(0);
+  expect((await page.request.get(`${QUIET}/thai`)).status()).toBe(404);
+});
+
 test("opens an earthquake that only the Thai service lists", async ({ page }) => {
   await page.goto(`${QUIET}/th`);
   await page.getByRole("link", { name: "Open this earthquake" }).first().click();
@@ -49,7 +56,7 @@ test("says since when weak ones are missing", async ({ page }) => {
   test.skip(Date.now() / 1000 - history.savedAt < 3600, "The saved list is new, so nothing is missing yet");
   await page.goto(`${STRONG}/th`);
   await expect(page.getByText("Some weak earthquakes are missing")).toBeVisible();
-  await expect(page.getByText(/The Thai service has not answered since/)).toBeVisible();
+  await expect(page.getByText(/Some that only the Thai service lists are missing since/)).toBeVisible();
 });
 
 test("shows the saved list when nobody answers", async ({ page }) => {

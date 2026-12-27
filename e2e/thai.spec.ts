@@ -5,6 +5,9 @@ const STRONG = "http://localhost:5212";
 const DOWN = "http://localhost:5213";
 const h1 = "h1";
 
+// The site is still without Thai. Run them with NEXT_PUBLIC_THAI=on npm run test:browser
+test.skip(process.env.NEXT_PUBLIC_THAI !== "on", "Thai is switched off");
+
 test("says everything in Thai, with Thai years", async ({ page }) => {
   await page.goto(`${QUIET}/thai`);
   const quake = await page.getByRole("link", { name: "เปิดแผ่นดินไหวครั้งนี้" }).first().getAttribute("href");

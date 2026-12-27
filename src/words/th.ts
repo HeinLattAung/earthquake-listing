@@ -268,7 +268,8 @@ export function th({ id, timeZone }: Region): Words {
       notLive: "ไม่มีข้อมูลสดในขณะนี้",
       listSavedOn: (time) => `ติดต่อ USGS ไม่ได้ รายการนี้บันทึกไว้เมื่อ ${formatTime(time)} จึงยังไม่มีแผ่นดินไหวที่ใหม่กว่านั้น`,
       gap: "แผ่นดินไหวเบาบางครั้งหายไป",
-      gapSince: (time) => `กรมอุตุนิยมวิทยาไม่ตอบกลับตั้งแต่ ${formatTime(time)} รายการจาก USGS ยังอยู่ครบ`,
+      gapSince: (time) =>
+        `ตั้งแต่ ${formatTime(time)} บางครั้งที่มีเฉพาะในรายการของกรมอุตุนิยมวิทยาอาจหายไป รายการจาก USGS ยังอยู่ครบ`,
       earthquakes: "แผ่นดินไหว",
     },
 

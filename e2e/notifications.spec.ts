@@ -87,6 +87,7 @@ test("turns notifications on, changes them and turns them off", async ({ page })
 });
 
 test("works for every country, one at a time", async ({ page }) => {
+  test.skip(process.env.NEXT_PUBLIC_THAI !== "on", "Thai is switched off");
   const { sent } = await pretend(page);
   await page.goto(`${QUIET}/thai/notifications`);
   await expect(page.getByRole("button", { name: "เปิดการแจ้งเตือน" })).toHaveAttribute("aria-disabled", "true");
