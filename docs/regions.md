@@ -191,3 +191,7 @@ Each of the three countries now asks its own service next to USGS, once a minute
 ## Sources
 
 Read or tried on 2026-12-27: [TMD earthquakes](https://earthquake.tmd.go.th/), [TMD data](https://data.tmd.go.th/api/index1.php), [JMA terms](https://www.jma.go.jp/jma/en/copyright.html), [GeoNet policy](https://www.geonet.org.nz/policy), [GeoNet search](https://quakesearch.geonet.org.nz/), [BMKG](https://www.bmkg.go.id/data/gempabumi), [Vercel request headers](https://vercel.com/docs/headers/request-headers)
+
+## Known faults
+
+- **Going back at once, on a slow connection, can fail.** The address changes, but the page of the earthquake stays until the next click or a reload. With answers 1.2 seconds late and a browser 4 times slower, this happened in 2 of 36 tries, and with faster answers in none of 72. It looks like a fault of Next.js 16.5.3 when "back" comes while a page still loads. Look again after an update of Next.js.

@@ -79,6 +79,8 @@ test("shows more, and going back finds the same list", async ({ page }) => {
   await link.click();
   await expect(page).toHaveURL(/\/earthquake\//);
   await expect(page.getByText("Who felt it")).toBeVisible();
+  // Going back while the page still loads can fail in Next.js: "Known faults" in docs/regions.md.
+  await page.waitForLoadState("networkidle");
   await page.goBack();
   await expect(rows(page)).toHaveCount(100);
   await expect(link).toBeInViewport();
