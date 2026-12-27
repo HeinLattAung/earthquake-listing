@@ -1,8 +1,9 @@
-import type { Words } from "../../words/words.ts";
+import type { Words } from "../../words/en.ts";
 import type { Catalogue } from "../../core/catalogue.ts";
-import { CITIES, type City } from "../../core/cities.ts";
+import { citiesNear, type City } from "../../core/cities.ts";
 import type { Earthquake, Point } from "../../core/earthquake.ts";
 import { distanceKm, KM_PER_DEGREE } from "../../core/geo.ts";
+import type { Region } from "../../core/region.ts";
 import { NEARBY_KM } from "../../core/surroundings.ts";
 import { colourOf, type Dot, isNarrow, type Label, type Size } from "./plot.ts";
 
@@ -14,6 +15,10 @@ const FLOOR = 12;
 /** The deepest line: enough for all, so shallow earthquakes do not leave an empty picture. */
 export const deepestLine = (quakes: Catalogue) =>
   Math.max(50, Math.ceil(Math.max(0, ...quakes.map(({ depth }) => depth ?? 0)) / 50) * 50);
+
+/** For the phone app, which has no CSS. */
+export const sectionPixels = (quakes: Catalogue, width: number) =>
+  (deepestLine(quakes) / (2 * NEARBY_KM)) * width + SKY + FLOOR;
 
 /** `100cqw` is the width of the plot. */
 export const sectionHeight = (quakes: Catalogue) =>
@@ -27,10 +32,10 @@ export type SectionLayout = {
   cities: Label[];
 };
 
-type SectionInput = { size: Size; centre: Earthquake; quakes: Catalogue; city: City | null; t: Words };
+type SectionInput = { size: Size; centre: Earthquake; quakes: Catalogue; city: City | null; region: Region; t: Words };
 
 /** A cut through the ground from west to east. Depth and distance have the same scale. */
-export function layoutSection({ size, centre, quakes, city, t }: SectionInput): SectionLayout {
+export function layoutSection({ size, centre, quakes, city, region, t }: SectionInput): SectionLayout {
   const narrow = isNarrow(size);
   const perKm = size.width / (2 * NEARBY_KM);
   const perLongitude = KM_PER_DEGREE * Math.cos((centre.latitude * Math.PI) / 180) * perKm;
@@ -44,7 +49,7 @@ export function layoutSection({ size, centre, quakes, city, t }: SectionInput): 
   });
 
   const cities: Label[] = [];
-  for (const c of [...(city ? [city] : []), ...CITIES.filter((c) => c !== city)]) {
+  for (const c of [...(city ? [city] : []), ...citiesNear(region, centre).filter((c) => c !== city)]) {
     if (distanceKm(c, centre) > NEARBY_KM * 0.85) continue;
     if (cities.every((label) => Math.abs(label.x - x(c)) >= 76))
       cities.push({ text: t.town(c.name), x: x(c), y: SKY, isYourCity: c === city });

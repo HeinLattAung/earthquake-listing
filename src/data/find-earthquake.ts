@@ -1,27 +1,17 @@
+import type { Catalogue } from "../core/catalogue.ts";
 import type { Earthquake } from "../core/earthquake.ts";
-import { type Loaded, loadEarthquakes } from "./load-earthquakes.ts";
-import { usgsEventUrl } from "./usgs.ts";
+import type { Region } from "../core/region.ts";
+import { listOf } from "../regions/lists.ts";
+import type { Loaded } from "./earthquake-list.ts";
+import { askNewId } from "./new-id.ts";
 
-/** USGS ids are short: "us7000pn9s", "iscgem907777". */
-const ID = /^[a-z0-9_]{4,40}$/i;
-
-export async function findEarthquake(id: string): Promise<Loaded & { quake: Earthquake | null }> {
-  const loaded = await loadEarthquakes();
+export async function findEarthquake(id: string, region: Region): Promise<Loaded & { quake: Earthquake | null }> {
+  const loaded = await (await listOf(region)).load();
   return { ...loaded, quake: loaded.catalogue.find((quake) => quake.id === id) ?? null };
 }
 
-/**
- * An earthquake can get a new id when another network measures it better. USGS still knows the old one,
- * so a link that someone shared in the first minutes keeps working.
- */
-export async function findNewId(id: string): Promise<string | null> {
-  if (!ID.test(id)) return null;
-  try {
-    const response = await fetch(usgsEventUrl(id), { next: { revalidate: 3600 }, signal: AbortSignal.timeout(5000) });
-    if (!response.ok) return null;
-    const answer = (await response.json()) as { id?: unknown };
-    return typeof answer.id === "string" && answer.id !== id ? answer.id : null;
-  } catch {
-    return null;
-  }
-}
+export const findNewId = (id: string) => askNewId(id, { next: { revalidate: 3600 } });
+
+/** The earthquake of an old link, under the id it has now. */
+export const findRenamed = async (catalogue: Catalogue, id: string, region: Region): Promise<Earthquake | undefined> =>
+  (await listOf(region)).findRenamed(catalogue, id);

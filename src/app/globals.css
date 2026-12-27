@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* The phone app has its own styles. */
+@source not "../../mobile";
 
 /* DESIGN.md explains every value. Tailwind's own colours, sizes and shadows are switched off, so only ours can be used. */
 @theme {
@@ -22,7 +24,7 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-archivo), "Noto Sans Myanmar", sans-serif;
+  --font-sans: var(--font-archivo), "Noto Sans Myanmar", "Noto Sans Thai", sans-serif;
   --color-page: var(--page);
   --color-land: var(--land);
   --color-ink: var(--ink);
@@ -38,7 +40,7 @@
   --color-deep: var(--deep);
 }
 
-/* layout.tsx loads it early on Burmese pages. Give a changed file a new number, because browsers keep it for a year. */
+/* layout.tsx loads the one of the page early. Give a changed file a new number, because browsers keep it for a year. */
 @font-face {
   font-family: "Noto Sans Myanmar";
   src: url("/fonts/noto-sans-myanmar-1.woff2") format("woff2");
@@ -47,6 +49,13 @@
   unicode-range: U+1000-104F, U+200B-200D, U+25CC;
 }
 
+@font-face {
+  font-family: "Noto Sans Thai";
+  src: url("/fonts/noto-sans-thai-1.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0E01-0E5B;
+}
 /* Only the word "မြန်မာ", for the language link on English pages. Not every device can draw it. */
 @font-face {
   font-family: "Burmese Word";
@@ -137,6 +146,10 @@
     color-scheme: only light;
     overflow-x: clip;
     -webkit-text-size-adjust: 100%;
+    /* The keyboard focus must not end up under the bar at the bottom of a phone. */
+    @variant max-md {
+      scroll-padding-bottom: 5rem;
+    }
   }
   body {
     background: var(--page);
@@ -172,6 +185,10 @@
   body:lang(my) {
     line-height: 1.8;
   }
+  /* Thai too, but fewer. */
+  body:lang(th) {
+    line-height: 1.7;
+  }
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
@@ -188,6 +205,9 @@
     /* Burmese words are wider. */
     font-size: 2.5rem;
   }
+  &:lang(th) {
+    font-size: 2.5rem;
+  }
   font-stretch: 108%;
   font-weight: 640;
   letter-spacing: -0.015em;
@@ -197,9 +217,16 @@
     letter-spacing: 0;
     line-height: 1.5;
   }
+  &:lang(th) {
+    letter-spacing: 0;
+    line-height: 1.3;
+  }
   @variant md {
     font-size: 5rem;
     &:lang(my) {
+      font-size: 4.25rem;
+    }
+    &:lang(th) {
       font-size: 4.25rem;
     }
   }
@@ -208,6 +235,9 @@
 @utility type-headline {
   font-size: 2rem;
   &:lang(my) {
+    font-size: 1.75rem;
+  }
+  &:lang(th) {
     font-size: 1.75rem;
   }
   font-stretch: 108%;
@@ -219,9 +249,16 @@
     letter-spacing: 0;
     line-height: 1.5;
   }
+  &:lang(th) {
+    letter-spacing: 0;
+    line-height: 1.35;
+  }
   @variant md {
     font-size: 3rem;
     &:lang(my) {
+      font-size: 2.75rem;
+    }
+    &:lang(th) {
       font-size: 2.75rem;
     }
   }
@@ -235,6 +272,9 @@
   &:lang(my) {
     line-height: 1.6;
   }
+  &:lang(th) {
+    line-height: 1.45;
+  }
 }
 @utility type-title {
   font-size: 1.5rem;
@@ -245,6 +285,9 @@
   &:lang(my) {
     line-height: 1.6;
   }
+  &:lang(th) {
+    line-height: 1.45;
+  }
 }
 @utility type-list {
   font-size: 1.25rem;
@@ -252,6 +295,9 @@
   line-height: 1.3;
   &:lang(my) {
     line-height: 1.7;
+  }
+  &:lang(th) {
+    line-height: 1.5;
   }
 }
 @utility type-lead {
@@ -266,12 +312,26 @@
   &:lang(my) {
     line-height: 1.7;
   }
+  &:lang(th) {
+    line-height: 1.6;
+  }
   @variant md {
     font-size: 1.375rem;
   }
 }
 @utility type-small {
   font-size: 0.9375rem;
+}
+/* Under the icons at the bottom of a phone. */
+@utility type-bar {
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  &:lang(my) {
+    line-height: 1.6;
+  }
+  &:lang(th) {
+    line-height: 1.5;
+  }
 }
 @utility type-plot {
   font-size: 0.75rem;

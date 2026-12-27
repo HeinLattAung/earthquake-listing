@@ -8,8 +8,12 @@ const rows = (page: Page) => page.getByRole("listitem").filter({ has: page.getBy
 test("filters together, and keeps them in the link", async ({ page }) => {
   await page.goto(`${QUIET}history`);
   await expect(title(page)).toHaveText(/^3,\d{3} earthquakes since 1900$/);
-  await page.getByLabel("Near").fill("mandal");
-  await page.getByRole("option", { name: "Mandalay" }).click();
+  // What is typed before the scripts have started is lost.
+  await expect(async () => {
+    await page.getByLabel("Near").fill("");
+    await page.getByLabel("Near").fill("mandal");
+    await page.getByRole("option", { name: "Mandalay" }).click({ timeout: 1000 });
+  }).toPass();
   await page.getByLabel("From").selectOption("1950");
   await page.getByLabel("Magnitude").selectOption("5");
   await expect(title(page)).toHaveText(/^\d+ earthquakes of magnitude 5 or more within 100 km of Mandalay since 1950$/);
@@ -34,8 +38,12 @@ test("answers a link before any script has run", async ({ request }) => {
 test("finds a town with the keyboard and by its old name", async ({ page }) => {
   await page.goto(`${QUIET}history`);
   const near = page.getByLabel("Near");
-  await near.fill("ma");
-  await expect(near).toHaveAttribute("aria-expanded", "true");
+  // What is typed before the scripts have started is lost.
+  await expect(async () => {
+    await near.fill("");
+    await near.fill("ma");
+    await expect(near).toHaveAttribute("aria-expanded", "true", { timeout: 500 });
+  }).toPass();
   await near.press("ArrowDown");
   await near.press("Enter");
   await expect(near).toHaveValue("Mandalay");

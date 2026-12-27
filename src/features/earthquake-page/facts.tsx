@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import type { Catalogue } from "../../core/catalogue.ts";
 import type { Earthquake } from "../../core/earthquake.ts";
 import { type Group, howUsual } from "../../core/surroundings.ts";
-import type { Words } from "../../words/words.ts";
+import type { Words } from "../../words/en.ts";
 import { Depth } from "../earthquake/depth.tsx";
 import { quakePath } from "../earthquake/quake-path.ts";
 
@@ -13,9 +13,9 @@ type FactsProps = { quake: Earthquake; around: Catalogue; group: Group | null; t
 export function Facts({ quake, around, group, t }: FactsProps) {
   return (
     <dl className="grid gap-x-10 gap-y-6 md:grid-cols-2 lg:grid-cols-4">
-      <Fact name={<Depth depth={quake.depth} />}>{t.describeDepth(quake.depth)}</Fact>
+      <Fact name={<Depth depth={quake.depth} />}>{t.describeDepth(quake)}</Fact>
       <Fact name={t.page.whoFelt}>
-        {t.describeReports(quake) || t.page.noReports} {t.page.manyDoNot}
+        {t.describeReports(quake) || (quake.source ? t.page.onlyService : t.page.noReports)} {t.page.manyDoNot}
       </Fact>
       <Fact name={t.page.howUsual}>{t.describeHowUsual(howUsual(quake, around))}</Fact>
       <Fact name={t.page.beforeAfter}>
@@ -32,7 +32,7 @@ function BeforeAndAfter({ quake, group, t }: Omit<FactsProps, "around">) {
   return (
     <>
       {before}
-      <Link href={quakePath(t.lang, group.main)} className="text-ink underline underline-offset-4 hover:decoration-2">
+      <Link href={quakePath(t, group.main)} className="text-ink underline underline-offset-4 hover:decoration-2">
         {name}
       </Link>
       {after}

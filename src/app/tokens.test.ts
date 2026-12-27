@@ -7,7 +7,9 @@ function tokens(selector: string): Record<string, string> {
   const start = css.indexOf(`\n${selector} {`);
   if (start < 0) throw new Error(`No ${selector} in globals.css`);
   const block = css.slice(start, css.indexOf("}", start));
-  return Object.fromEntries([...block.matchAll(/--([\w-]+): (#[0-9a-f]{6});/g)].map(([, name, value]) => [name, value]));
+  return Object.fromEntries(
+    [...block.matchAll(/--([\w-]+): (#[0-9a-f]{6});/g)].map(([, name, value]) => [name, value]),
+  );
 }
 
 /** Contrast as WCAG 2 defines it. */
@@ -26,14 +28,22 @@ function contrast(a: string, b: string): number {
 const TEXT = 4.5;
 const SHAPE = 3;
 const onEverySurface = [
-  ["ink", "page", TEXT], ["soft", "page", TEXT], ["ink", "hover", TEXT], ["soft", "hover", TEXT],
-  ["ink", "press", TEXT], ["soft", "press", TEXT], ["control", "page", SHAPE],
+  ["ink", "page", TEXT],
+  ["soft", "page", TEXT],
+  ["ink", "hover", TEXT],
+  ["soft", "hover", TEXT],
+  ["ink", "press", TEXT],
+  ["soft", "press", TEXT],
+  ["control", "page", SHAPE],
   // A main button that is off.
   ["selected-soft", "line", TEXT],
 ] as const;
 const withPlots = [
-  ["ink", "selected", TEXT], ["selected-soft", "selected", TEXT],
-  ["shallow", "page", SHAPE], ["middle", "page", SHAPE], ["deep", "page", SHAPE],
+  ["ink", "selected", TEXT],
+  ["selected-soft", "selected", TEXT],
+  ["shallow", "page", SHAPE],
+  ["middle", "page", SHAPE],
+  ["deep", "page", SHAPE],
 ] as const;
 const surfaces = [
   [":root", [...onEverySurface, ...withPlots]],

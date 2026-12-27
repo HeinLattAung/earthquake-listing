@@ -42,3 +42,63 @@ export function distanceToRingKm({ longitude, latitude }: Point, ring: Ring): nu
   }
   return nearest;
 }
+
+type Box = { west: number; east: number; south: number; north: number };
+const boxes = new WeakMap<Ring, Box>();
+
+function boxOf(ring: Ring): Box {
+  let box = boxes.get(ring);
+  if (!box) {
+    box = { west: Infinity, east: -Infinity, south: Infinity, north: -Infinity };
+    for (const [x, y] of ring) {
+      box.west = Math.min(box.west, x);
+      box.east = Math.max(box.east, x);
+      box.south = Math.min(box.south, y);
+      box.north = Math.max(box.north, y);
+    }
+    boxes.set(ring, box);
+  }
+  return box;
+}
+
+/** Never more than the distance to the ring, and 0 inside of its box. Quick, so most of a thousand islands can be left out. */
+export function boxDistanceKm({ longitude, latitude }: Point, ring: Ring): number {
+  const { west, east, south, north } = boxOf(ring);
+  const x = Math.max(west - longitude, 0, longitude - east) * Math.cos(latitude * RADIANS);
+  const y = Math.max(south - latitude, 0, latitude - north);
+  return Math.hypot(x, y) * KM_PER_DEGREE;
+}
+
+/** Longitudes that go on beyond 180 for a country that begins at `west`, so the date line does not cut it in two. */
+export const turn = (longitude: number, west: number) => (longitude < west ? longitude + 360 : longitude);
+
+/** Natural Earth cuts every shape at the date line, so all points of a ring are on one side. */
+export function turnRing(ring: Ring, west: number): Ring {
+  return ring.every(([x]) => x < west) ? ring.map(([x, y]) => [x + 360, y]) : ring;
+}
+
+/** Sutherland-Hodgman: the part of a ring inside a box. */
+export function clip(ring: Ring, box: Box): Ring {
+  const cut = (
+    points: Ring,
+    isIn: (p: Ring[number]) => boolean,
+    cross: (a: Ring[number], b: Ring[number]) => Ring[number],
+  ) =>
+    points.flatMap((point, i) => {
+      const before = points.at(i - 1)!;
+      const crossing = isIn(point) === isIn(before) ? [] : [cross(before, point)];
+      return isIn(point) ? [...crossing, point] : crossing;
+    });
+  const atX =
+    (x: number) =>
+    (a: Ring[number], b: Ring[number]): Ring[number] => [x, a[1] + ((b[1] - a[1]) * (x - a[0])) / (b[0] - a[0])];
+  const atY =
+    (y: number) =>
+    (a: Ring[number], b: Ring[number]): Ring[number] => [a[0] + ((b[0] - a[0]) * (y - a[1])) / (b[1] - a[1]), y];
+  let points = ring.slice(0, -1);
+  points = cut(points, ([x]) => x >= box.west, atX(box.west));
+  points = cut(points, ([x]) => x <= box.east, atX(box.east));
+  points = cut(points, ([, y]) => y >= box.south, atY(box.south));
+  points = cut(points, ([, y]) => y <= box.north, atY(box.north));
+  return points.length > 0 ? [...points, points[0]!] : [];
+}

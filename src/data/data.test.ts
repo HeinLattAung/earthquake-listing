@@ -2,10 +2,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { between, mergeCatalogues } from "../core/catalogue.ts";
 import { findSequences } from "../core/sequences.ts";
 import type { Borders } from "../core/zone.ts";
-import bordersFile from "./borders.json" with { type: "json" };
-import historyFile from "./history.json" with { type: "json" };
+import bordersFile from "../regions/myanmar/borders.json" with { type: "json" };
+import historyFile from "../regions/myanmar/history.json" with { type: "json" };
 import { fromRow, type HistoryFile, toRow } from "./history.ts";
+import type { Loaded } from "./earthquake-list.ts";
 import { readUsgs, usgsUrl } from "./usgs.ts";
+import { MYANMAR } from "../regions/myanmar/region.ts";
 
 const borders = bordersFile as unknown as Borders;
 const history = historyFile as unknown as HistoryFile;
@@ -25,14 +27,14 @@ const nyaungdon = feature("nyaungdon", "16 km S of Nyaungdon, Burma (Myanmar)", 
 
 describe("first bug: today's earthquakes were missing", () => {
   it("asks USGS without an end", () => {
-    const url = new URL(usgsUrl(1_797_000_000));
+    const url = new URL(usgsUrl(MYANMAR, 1_797_000_000));
     expect(url.searchParams.has("endtime")).toBe(false);
     expect(url.searchParams.get("starttime")).toBe("2026-12-11T14:40:00.000Z");
   });
 });
 
 describe("second bug: earthquakes were chosen by name", () => {
-  const read = (...features: unknown[]) => readUsgs(answer(...features), borders).map((q) => [q.id, q.zone]);
+  const read = (...features: unknown[]) => readUsgs(answer(...features), MYANMAR, borders).map((q) => [q.id, q.zone]);
   it("keeps one inside the border that is named after a town in India", () =>
     expect(read(feature("us6000uhau", "79 km SE of Phek, India", 95.1, 25.2))).toEqual([["us6000uhau", "inside"]]));
   it("keeps one at sea near Yangon", () => {
@@ -54,7 +56,7 @@ describe("second bug: earthquakes were chosen by name", () => {
 
 describe("reading USGS", () => {
   it("reads every field", () =>
-    expect(readUsgs(answer(nyaungdon), borders)[0]).toEqual({
+    expect(readUsgs(answer(nyaungdon), MYANMAR, borders)[0]).toEqual({
       id: "nyaungdon",
       magnitude: 4.6,
       time: 1_797_652_836,
@@ -70,13 +72,14 @@ describe("reading USGS", () => {
     expect(
       readUsgs(
         answer({ ...nyaungdon, properties: { ...nyaungdon.properties, mag: null } }, null, { id: 1 }, nyaungdon),
+        MYANMAR,
         borders,
       ),
     ).toHaveLength(1));
-  it("accepts an empty period", () => expect(readUsgs(answer(), borders)).toEqual([]));
+  it("accepts an empty period", () => expect(readUsgs(answer(), MYANMAR, borders)).toEqual([]));
   it.each([null, "error page", {}, { features: "none" }, answer({ changed: true })])(
     "refuses a wrong answer: %j",
-    (wrong) => expect(() => readUsgs(wrong, borders)).toThrow(),
+    (wrong) => expect(() => readUsgs(wrong, MYANMAR, borders)).toThrow(),
   );
 });
 
@@ -96,12 +99,13 @@ describe("saved history", () => {
 });
 
 describe("loading", () => {
-  let loadEarthquakes: typeof import("./load-earthquakes.ts").loadEarthquakes;
+  let loadEarthquakes: () => Promise<Loaded>;
   beforeEach(async () => {
     vi.useFakeTimers({ toFake: ["Date"] });
     // A new copy for each test, because the module remembers the last answer.
     vi.resetModules();
-    ({ loadEarthquakes } = await import("./load-earthquakes.ts"));
+    const { MYANMAR_LIST } = await import("../regions/myanmar/list.ts");
+    loadEarthquakes = MYANMAR_LIST.load;
   });
   afterEach(() => {
     vi.useRealTimers();
@@ -125,7 +129,7 @@ describe("loading", () => {
   ])("shows the saved list when %s", async (_, reply) => {
     vi.spyOn(console, "error").mockImplementation(() => {});
     vi.spyOn(globalThis, "fetch").mockImplementation(reply);
-    expect(await loadEarthquakes()).toEqual({ catalogue: saved, isLive: false, asOf: history.savedAt });
+    expect(await loadEarthquakes()).toEqual({ catalogue: saved, isLive: false, asOf: history.savedAt, gapSince: null });
   });
   it("shares one request for a minute, then waits for new data instead of showing old", async () => {
     const usgs = vi.spyOn(globalThis, "fetch").mockImplementation(async () => Response.json(answer()));

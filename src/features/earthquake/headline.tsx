@@ -29,7 +29,8 @@ export function Banner({ title, isAlarm, children, note, aside }: BannerProps) {
       >
         <div>
           <h1 className={isAlarm ? "type-headline-strong max-w-[8.33em]" : "type-headline max-w-[13.45em]"}>
-            <Phrases>{title}</Phrases>
+            {/* "280 km" stays on one line. */}
+            <Phrases>{title.replace(/(\d) km /g, "$1\u00a0km ")}</Phrases>
           </h1>
           <p className={cn("mt-3.5 max-w-[62ch] text-soft", isAlarm ? "type-lead-strong" : "type-lead")}>{children}</p>
           {note && <p className="type-small mt-1.5 max-w-[80ch] text-soft">{note}</p>}

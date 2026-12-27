@@ -1,8 +1,8 @@
 "use client";
 
 import { Phrases } from "../../components/phrases.tsx";
-import { useWords } from "../../components/words.tsx";
-import { type CSSProperties, useMemo, useRef, useState } from "react";
+import { useRegion, useWords } from "../../components/words.tsx";
+import { useMemo, useRef, useState } from "react";
 import { Button } from "../../components/ui/button.tsx";
 import { Choice } from "../../components/ui/choice.tsx";
 import { Notice } from "../../components/ui/notice.tsx";
@@ -15,7 +15,7 @@ import { QuakeListLoading } from "../earthquake/quake-list.tsx";
 import { quakePath } from "../earthquake/quake-path.ts";
 import { useCity } from "../earthquake/use-city.ts";
 import { useHistory } from "../earthquake/use-history.ts";
-import { TIMELINE_LEFT } from "../plots/axis-layout.ts";
+import { PLOT_HEIGHT, plotStyle } from "../plots/axis-layout.ts";
 import { AxisPlot } from "../plots/axis-plot.tsx";
 import { FilterBar } from "./filter-bar.tsx";
 import { ResultList } from "./result-list.tsx";
@@ -39,6 +39,7 @@ let lastLength = { key: "", length: PAGE };
 
 export function HistoryScreen({ first, recentRows, recentFrom, now, thisYear }: HistoryScreenProps) {
   const t = useWords();
+  const region = useRegion();
   const { filters, key, change } = useFilters(thisYear);
   const yourCity = useCity();
   const recent = useMemo(() => recentRows.map(fromRow), [recentRows]);
@@ -48,7 +49,7 @@ export function HistoryScreen({ first, recentRows, recentFrom, now, thisYear }: 
   const [preview, setPreview] = useState<Earthquake | null>(null);
   const [hasChanged, setHasChanged] = useState(false);
 
-  const found = useMemo(() => all && applyFilters(all, filters, now), [all, filters, now]);
+  const found = useMemo(() => all && applyFilters(all, filters, now, region), [all, filters, now, region]);
   const firstRows = useMemo(() => first.rows.map(fromRow), [first.rows]);
   const isFirst = first.key === key;
   const rows = useMemo(
@@ -56,7 +57,7 @@ export function HistoryScreen({ first, recentRows, recentFrom, now, thisYear }: 
     [found, filters.sort, length, isFirst, firstRows],
   );
   const count = found?.length ?? (isFirst ? first.count : null);
-  const range = useMemo(() => yearRange(filters, now), [filters, now]);
+  const range = useMemo(() => yearRange(filters, now, region), [filters, now, region]);
 
   const showMore = () => {
     lastLength = { key, length: length + PAGE };
@@ -133,16 +134,13 @@ export function HistoryScreen({ first, recentRows, recentFrom, now, thisYear }: 
       )}
 
       {count === 0 ? (
-        <Notice title={t.history.nothing} className="mt-6 mb-14">
-          {t.history.nothingText}
+        <Notice title={isFiltered ? t.history.nothing : t.now.nothingListed} className="mt-6 mb-14">
+          {isFiltered ? t.history.nothingText : t.now.nothingListedText}
         </Notice>
       ) : (
         <>
           <div className="@container pt-4">
-            <div
-              className="[--plot:clamp(24rem,128cqw,28.75rem)] @min-[700px]:[--plot:clamp(37.5rem,52cqw,45rem)]"
-              style={{ "--timeline": TIMELINE_LEFT } as CSSProperties}
-            >
+            <div className={PLOT_HEIGHT} style={plotStyle(region)}>
               {marked ? (
                 <>
                   <AxisPlot
@@ -164,7 +162,7 @@ export function HistoryScreen({ first, recentRows, recentFrom, now, thisYear }: 
                       quake={marked}
                       city={filters.near ?? yourCity}
                       isPreview={preview !== null}
-                      href={quakePath(t.lang, marked)}
+                      href={quakePath(t, marked)}
                       onEarlier={step(1)}
                       onLater={step(-1)}
                     />

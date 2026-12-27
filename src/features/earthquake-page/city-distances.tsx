@@ -1,19 +1,22 @@
 "use client";
 
-import { useWords } from "../../components/words.tsx";
+import { useRegion, useWords } from "../../components/words.tsx";
 import { cn } from "cn";
-import { CITIES } from "../../core/cities.ts";
 import type { Earthquake } from "../../core/earthquake.ts";
+import { citiesNear } from "../../core/cities.ts";
 import { distanceKm } from "../../core/geo.ts";
 import { useCity } from "../earthquake/use-city.ts";
 
 const ROWS = 6;
 
-/** The nearest large cities, and always the visitor's own. */
+/** The nearest large cities, and always the visitor's own town. */
 export function CityDistances({ quake }: { quake: Earthquake }) {
   const t = useWords();
+  const region = useRegion();
   const yours = useCity();
-  const sorted = CITIES.map((city) => ({ city, km: distanceKm(city, quake) })).sort((a, b) => a.km - b.km);
+  const near = citiesNear(region, quake);
+  const cities = yours && !near.includes(yours) ? [...near, yours] : near;
+  const sorted = cities.map((city) => ({ city, km: distanceKm(city, quake) })).sort((a, b) => a.km - b.km);
   const shown = sorted.slice(0, ROWS);
   if (yours && !shown.some(({ city }) => city === yours)) shown[ROWS - 1] = sorted.find(({ city }) => city === yours)!;
 

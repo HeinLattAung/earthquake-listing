@@ -5,5 +5,8 @@ playwright-report/
 next-env.d.ts
 *.tsbuildinfo
 .env*
+.dev.vars*
+.wrangler/
+google-services.json
 .vercel/
 .DS_Store

@@ -1,16 +1,19 @@
 import { useSyncExternalStore } from "react";
-import { CITIES, type City } from "../../core/cities.ts";
+import { useRegion } from "../../components/words.tsx";
+import type { City } from "../../core/cities.ts";
+import type { Region } from "../../core/region.ts";
 
-const KEY = "city";
+/** Each country has its own. */
+const keyOf = ({ id }: Region) => (id === "myanmar" ? "city" : `city ${id}`);
 const listeners = new Set<() => void>();
 /** Some browsers block storage. Then the choice lasts until the page closes. */
-let unsaved: string | null = null;
+const unsaved = new Map<string, string>();
 
-function read(): string | null {
+function read(key: string): string | null {
   try {
-    return localStorage.getItem(KEY) ?? unsaved;
+    return localStorage.getItem(key) ?? unsaved.get(key) ?? null;
   } catch {
-    return unsaved;
+    return unsaved.get(key) ?? null;
   }
 }
 
@@ -24,19 +27,26 @@ function subscribe(listener: () => void) {
   };
 }
 
-export function chooseCity(name: string) {
-  unsaved = name || null;
+export function chooseCity(region: Region, name: string) {
+  const key = keyOf(region);
+  if (name) unsaved.set(key, name);
+  else unsaved.delete(key);
   try {
-    if (name) localStorage.setItem(KEY, name);
-    else localStorage.removeItem(KEY);
+    if (name) localStorage.setItem(key, name);
+    else localStorage.removeItem(key);
   } catch {
     // Kept in `unsaved`.
   }
   listeners.forEach((listener) => listener());
 }
 
-/** The visitor's city. It never leaves the device, so the server does not know it. */
+/** The visitor's city, or a smaller town chosen on "Near me". It never leaves the device, so the server does not know it. */
 export function useCity(): City | null {
-  const name = useSyncExternalStore(subscribe, read, () => null);
-  return CITIES.find((city) => city.name === name) ?? null;
+  const region = useRegion();
+  const name = useSyncExternalStore(
+    subscribe,
+    () => read(keyOf(region)),
+    () => null,
+  );
+  return region.towns.find((city) => city.name === name) ?? null;
 }

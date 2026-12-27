@@ -1,12 +1,25 @@
-import { CITIES } from "./cities.ts";
+import type { City } from "./cities.ts";
 import type { Point } from "./earthquake.ts";
 import { distanceKm } from "./geo.ts";
+import type { Region } from "./region.ts";
 
 const DIRECTIONS: Record<string, string> = {
-  N: "north", NNE: "north-northeast", NE: "northeast", ENE: "east-northeast",
-  E: "east", ESE: "east-southeast", SE: "southeast", SSE: "south-southeast",
-  S: "south", SSW: "south-southwest", SW: "southwest", WSW: "west-southwest",
-  W: "west", WNW: "west-northwest", NW: "northwest", NNW: "north-northwest",
+  N: "north",
+  NNE: "north-northeast",
+  NE: "northeast",
+  ENE: "east-northeast",
+  E: "east",
+  ESE: "east-southeast",
+  SE: "southeast",
+  SSE: "south-southeast",
+  S: "south",
+  SSW: "south-southwest",
+  SW: "southwest",
+  WSW: "west-southwest",
+  W: "west",
+  WNW: "west-northwest",
+  NW: "northwest",
+  NNW: "north-northwest",
 };
 /** Clockwise from north. */
 export const DIRECTION_NAMES = Object.values(DIRECTIONS);
@@ -20,23 +33,29 @@ const SAME_TOWN: Record<string, string> = { "Keng Tung": "Kengtung", "Nay Pyi Ta
  */
 function townName(town: string): string {
   const plain = town.normalize("NFD").replace(/\p{M}/gu, "").replace("K?ng", "Keng").replaceAll("?", "a");
-  return SAME_TOWN[plain] ?? plain;
+  // A town abroad comes with its country, and USGS has two names for this one.
+  const [name = "", ...country] = plain.replace(", Burma (Myanmar)", ", Myanmar").split(", ");
+  return [SAME_TOWN[name] ?? name, ...country].join(", ");
 }
 
 /** "16 km S of Nyaungdon, Burma (Myanmar)" becomes "16 km south of Nyaungdon". */
-export function describePlace(usgsPlace: string | null, point: Point): string {
+export function describePlace(usgsPlace: string | null, point: Point, region: Region): string {
   const match = /^(\d+) km ([NSEW]{1,3}) of (.+)$/.exec(usgsPlace ?? "");
   const direction = match && DIRECTIONS[match[2]!];
-  if (!match || !direction) return fromNearestCity(point);
+  if (!match || !direction) return placeNear(point, region.facts ? region.towns : region.cities);
 
-  const town = match[3]!.replace(/, (Burma \(Myanmar\)|Burma|Myanmar)$/, "");
+  const country = region.usgsNames.find((name) => match[3]!.endsWith(`, ${name}`));
+  const town = country ? match[3]!.slice(0, -country.length - 2) : match[3]!;
   return `${match[1]} km ${direction} of ${townName(town)}`;
 }
 
-/** Many old records, and the first report of some large earthquakes, name only the country. */
-function fromNearestCity(point: Point): string {
-  let nearest = CITIES[0]!;
-  for (const city of CITIES) if (distanceKm(city, point) < distanceKm(nearest, point)) nearest = city;
+/**
+ * Measured from the nearest one. Many old records, and the first report of some large earthquakes,
+ * name only the country, and TMD writes its places in Thai.
+ */
+export function placeNear(point: Point, cities: readonly City[]): string {
+  let nearest = cities[0]!;
+  for (const city of cities) if (distanceKm(city, point) < distanceKm(nearest, point)) nearest = city;
 
   const km = Math.round(distanceKm(nearest, point));
   if (km <= 20) return `Near ${nearest.name}`;

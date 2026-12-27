@@ -41,7 +41,10 @@ export function findSequences(catalogue: Catalogue, smallest = 3): Sequence[] {
     for (const node of group.keys()) done.add(node);
     if (group.size < smallest) continue;
     group.delete(main);
-    sequences.push({ main: quakes[main]!, others: [...group].map(([node, steps]) => ({ quake: quakes[node]!, steps })) });
+    sequences.push({
+      main: quakes[main]!,
+      others: [...group].map(([node, steps]) => ({ quake: quakes[node]!, steps })),
+    });
   }
   return sequences;
 }

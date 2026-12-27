@@ -7,8 +7,8 @@ import type { Decade } from "../../core/filters.ts";
 export function Decades({ decades }: { decades: Decade[] }) {
   const { history, number } = useWords();
   const most = {
-    all: Math.max(...decades.map(({ all }) => all)),
-    strong: Math.max(...decades.map(({ strong }) => strong)),
+    all: Math.max(1, ...decades.map(({ all }) => all)),
+    strong: Math.max(1, ...decades.map(({ strong }) => strong)),
   };
   return (
     <section className="wrap grid gap-x-16 gap-y-6 pt-10 pb-14 md:pt-14 lg:grid-cols-[22rem_1fr]">

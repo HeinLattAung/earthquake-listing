@@ -39,6 +39,54 @@ Say "followed", never "aftershock", and always "at least". The grouping is a rul
 4. **List,** newest or strongest first, 50 at a time. Each row opens the earthquake.
 5. **The list grew, not the earthquakes.** A table by decade. Its bars use `control`, never a depth colour.
 
+## The menu
+
+- **On a computer:** links on one line at the top. **On a phone (under 48rem):** a bar at the bottom. The user chose it on 2026-12-27.
+- The bar is white on every page, also below a red header. Red belongs to the earthquake, not to the menu.
+- Icon and word together, never an icon alone. The current page has a dark line on top and a bold word.
+- It covers 60 pixels and the safe area of the phone. The footer leaves that room, and so does the keyboard focus.
+- Only pages that exist. Four is the most that fits in Burmese.
+
+## The Android and iPhone app
+
+The same rules, sentences, colours and bar as the website on a phone. What is different:
+
+- The city is chosen in a sheet, because phones have no list field of their own that looks the same on both.
+- Letters grow with the setting of the phone. Normal text has no limit. Headlines stop at 1.2 to 1.5 times and the bar at 1.4, or a single word would fill the screen.
+- Above 1.3 times, the date in a list moves below the place.
+- A row in a list opens the page of that earthquake. On the website it selects the earthquake in the pictures first, but on a phone the pictures are out of sight by then.
+- That page has a way back at the top and no bar.
+- Names in the pictures have a light background instead of a halo. The selection is drawn above them.
+- Every Burmese sentence uses `Phrases`, not only headlines: Android breaks lines inside words.
+
+## Near me, top to bottom
+
+Built at `/near`. Only towns that the list covers can be chosen.
+
+1. **The answer as a headline:** "The latest earthquake near Mandalay was 74 km away". Before a choice, the question. Then what it was and when, and the nearest one.
+2. **Town, or "Use my location".** Beside them: the location stays on the device.
+3. **Map and timeline** with a circle. The visitor's place has the line and the bold label. The latest earthquake is marked.
+4. **List,** newest first. The distance is on the right.
+
+## What to do, top to bottom
+
+Designed, not built yet.
+
+1. **"Drop. Cover. Hold on."** at the size of the strong headline, with three pictures. It must work for someone who cannot read.
+2. **Stay inside,** then the one exception between two dark lines. Nothing is hidden behind a click.
+3. **Somewhere else, when it stops, before the next one.** What cannot wait comes first: the coast.
+4. **Sources.** Every sentence can be traced to one.
+
+The page is white, never red. In Burmese, every sentence uses `Phrases`, so that "not" never stands on another line than its verb.
+
+## Did you feel it?
+
+Designed, not built yet. On the earthquake page, after the links and before the facts, for 30 days.
+
+- **Strength is a height, in `ink`:** five steps beside a word, and a bar on the map. Never a circle or a depth colour, because those mean magnitude and depth.
+- Always "visitors reported" and "not checked". Under 3 reports: "Too few to say".
+- Someone who reports damage gets a link to "What to do".
+
 ## Headline states
 
 | State  | When                                                    | Look                     |
@@ -92,9 +140,10 @@ Archivo for Latin, Noto Sans Myanmar for Burmese. Both are served from our own s
 
 - Numbers use equal widths. Check the decimal point at large sizes: in another font, "7.7" looked like "77".
 - Sentence case everywhere. No capitals for labels, no small label above a title.
-- Burmese text needs more line height, at least 1.7, and headlines 1.5. Burmese headlines are a little smaller, because the words are wider. Test every headline in both languages.
-- Use `Phrases` for Burmese headlines and place names, so a line never breaks inside a word. Put `\u00a0` between a number and its unit.
-- Every sentence is in `src/words`, in both languages. Nothing is written in a component.
+- Burmese text needs more line height, at least 1.7, and headlines 1.5. Burmese headlines are a little smaller, because the words are wider. Test every headline in every language.
+- Thai needs less: 1.7 for text, 1.3 to 1.45 for headlines, in the Burmese sizes. Its years are in the Thai calendar.
+- Use `Phrases` for Burmese and Thai headlines and place names, so a line never breaks inside a word. Put `\u00a0` between a number and its unit.
+- Every sentence is in `src/words`, in every language. Nothing is written in a component.
 
 ## Space and shape
 
@@ -133,11 +182,16 @@ Archivo for Latin, Noto Sans Myanmar for Burmese. Both are served from our own s
 
 ## States every part needs
 
-The [design page](src/app/[lang]/design/page.tsx), at `/design`, shows every shared part in every state. Add new parts there first.
+The [design page](src/app/[site]/design/page.tsx), at `/design`, shows every shared part in every state. Add new parts there first.
 
 Default, pointer over, keyboard focus, pressed or selected, waiting, off. Regions with data also need loading, empty and error. Loading keeps the space of what is coming, so nothing jumps.
 
 - Waiting keeps the label, the width and the keyboard focus.
+- An old list is always shown with the time it was saved, never as if it were live.
+- Safety advice in a language appears only after a native reader has approved every line.
+- Notifications say what happened, where and when, with the time of the clock, because they can be read much later. Their page says that they come after the shaking.
+- In the app, "Country" stands at the top of every screen that is not about one earthquake.
+- In the app, a list field opens a sheet from below, at the current choice. With the keyboard open, the first touch already chooses.
 - Off is never shown by colour alone: a dashed edge, no underline, or a flat fill.
 - An error uses an icon and words, never red. Here red means an earthquake.
 - In high contrast mode the selected option uses the system highlight, and depth dots keep their colours.

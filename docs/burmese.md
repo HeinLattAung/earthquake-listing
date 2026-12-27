@@ -4,7 +4,7 @@ This is a first version. **No native reader has checked it yet.** Please read th
 
 Look at these first:
 
-1. **Safety.** The sentence in the footer that this is not a warning service, and "More earthquakes can follow."
+1. **Safety.** The sentence in the footer that this is not a warning service, "More earthquakes can follow", and that notifications come after the shaking.
 2. **Main terms.** ပြင်းအား for magnitude, အနက် for depth, စစ်ကိုင်းပြတ်ရွေ့ for the Sagaing fault, အိန္ဒိယမြေထုချပ် for the Indian plate, နောက်ဆက်တွဲ for "What followed". The English site avoids the word aftershock, because the grouping is not proof. The Burmese should not promise more either.
 3. **Town names.** Kanbe has no Burmese name yet, because the right spelling is not certain. USGS writes Myaydo, an old name. The town there is taken to be Aunglan (အောင်လံ). Most small towns abroad stay in Latin letters.
 4. **Dates in lists** are day, month, year: ၂၈-၃-၂၀၂၅. The names of the months did not fit on a phone.
@@ -63,7 +63,7 @@ The examples use the Mandalay earthquake of 2025. The other numbers are made up.
 | Main | ပင်မ |
 | Now | ယခု |
 | History | မှတ်တမ်း |
-| Earthquakes from the US Geological Survey, which lists few below magnitude 4 in Myanmar. You can feel shaking that never appears here. This is not a warning service. | ငလျင်အချက်အလက်များကို အမေရိကန် ဘူမိဗေဒဌာန (USGS) မှ ရယူထားပါသည်။ မြန်မာနိုင်ငံရှိ ပြင်းအား ၄ အောက် ငလျင်အများစု ဤစာရင်းတွင် မပါပါ။ ဤနေရာတွင် မပေါ်သော လှုပ်ခတ်မှုကိုလည်း ခံစားရနိုင်ပါသည်။ ဤဝဘ်ဆိုက်သည် ကြိုတင်သတိပေးသည့် ဝန်ဆောင်မှု မဟုတ်ပါ။ |
+| Earthquakes from the US Geological Survey, which lists few below magnitude 4 in Myanmar. You can feel shaking that never appears here. This is not a warning service. | ငလျင်အချက်အလက်များကို အမေရိကန် ဘူမိဗေဒဌာန (USGS) မှ ရယူထားပါသည်။ မြန်မာနိုင်ငံရှိ ပြင်းအား ၄ အောက် ငလျင်အများစု ဤစာရင်းတွင် မပါပါ။ ဤနေရာတွင် မပေါ်သော လှုပ်ခတ်မှုကိုလည်း ခံစားရနိုင်ပါသည်။ ဤသည်မှာ ကြိုတင်သတိပေးသည့် ဝန်ဆောင်မှု မဟုတ်ပါ။ |
 
 ## On several pages
 
@@ -151,6 +151,107 @@ The examples use the Mandalay earthquake of 2025. The other numbers are made up.
 | No other earthquake is listed here | ဤနေရာတွင် အခြားငလျင် စာရင်းမရှိပါ |
 | Distance from cities | မြို့များမှ အကွာအဝေး |
 | (your city) | (သင့်မြို့) |
+
+## Only in the app
+
+| English | Burmese |
+| --- | --- |
+| Close | ပိတ်ရန် |
+| Back | နောက်သို့ |
+| No city | မြို့ မရွေးပါ |
+| What to do | ဘာလုပ်ရမလဲ |
+| What to do now | ယခု ဘာလုပ်ရမလဲ |
+| This advice is not available in Burmese yet | ဤအကြံပြုချက်များကို မြန်မာဘာသာဖြင့် မရသေးပါ |
+| Below are the pictures, and the advice in English only. | အောက်တွင် ပုံများနှင့် အင်္ဂလိပ်ဘာသာဖြင့်သာ ပြထားပါသည်။ |
+| UNICEF's advice in Burmese | UNICEF ၏ မြန်မာဘာသာ အကြံပြုချက်များ |
+| The phone did not share it. Choose the nearest town instead. | ဖုန်းက တည်နေရာကို မပေးပါ။ အနီးဆုံးမြို့ကို ရွေးပါ။ |
+| This list only has earthquakes in and around Myanmar. You can choose another country at the top. | ဤစာရင်းတွင် မြန်မာနိုင်ငံနှင့် အနီးတစ်ဝိုက်ရှိ ငလျင်များသာ ပါပါသည်။ အပေါ်တွင် အခြားနိုင်ငံကို ရွေးနိုင်ပါသည်။ |
+| Loading your country | သင့်နိုင်ငံကို ဖွင့်နေပါသည် |
+| Choose your country | သင့်နိုင်ငံကို ရွေးပါ |
+| You can change it later at the top of the screen. | နောက်မှ မျက်နှာပြင်၏ အပေါ်တွင် ပြောင်းနိုင်ပါသည်။ |
+| Your country could not be loaded | သင့်နိုင်ငံကို ဖွင့်၍မရပါ |
+| Loading Japan | Japan ကို ဖွင့်နေပါသည် |
+| Japan could not be loaded | Japan ကို ဖွင့်၍မရပါ |
+
+## Near me
+
+| English | Burmese |
+| --- | --- |
+| Near me | အနီးအနား |
+| Earthquakes near me | အနီးအနားရှိ ငလျင်များ |
+| Choose a town in Myanmar or use your location, and see the earthquakes around it. | မြန်မာနိုင်ငံရှိ မြို့ကို ရွေးပါ သို့မဟုတ် သင့်တည်နေရာကို သုံးပါ။ အနီးတစ်ဝိုက်ရှိ ငလျင်များကို ကြည့်နိုင်ပါသည်။ |
+| How close was it? | ငလျင်က မည်မျှနီးသလဲ |
+| Choose a town or use your location, and see the earthquakes around it. | မြို့ကို ရွေးပါ သို့မဟုတ် သင့်တည်နေရာကို သုံးပါ။ အနီးတစ်ဝိုက်ရှိ ငလျင်များကို ပြပါမည်။ |
+| Town | မြို့ |
+| For example Kyaukse | ဥပမာ ကျောက်ဆည် |
+| Use my location | ကျွန်ုပ်၏ တည်နေရာကို သုံးရန် |
+| Your location stays on this device. It is not sent and not saved. | သင့်တည်နေရာကို ဤစက်ထဲတွင်သာ သုံးပါသည်။ မည်သည့်နေရာသို့မျှ မပို့ပါ။ မသိမ်းပါ။ |
+| you | သင့်နေရာ |
+| You | သင့်နေရာ |
+| The latest earthquake near Mandalay was 74 km away | မန္တလေးအနီး နောက်ဆုံးငလျင်သည် ၇၄ ကီလိုမီတာအကွာတွင် လှုပ်ခဲ့ပါသည် |
+| Magnitude 7.7 near Mandalay. 28 March 2025 at 12:50 Myanmar time, 2 hours ago. | ပြင်းအား ၇.၇၊ မန္တလေးအနီး။ လွန်ခဲ့သော ၂ နာရီက မြန်မာစံတော်ချိန် ၂၀၂၅ ခုနှစ် မတ် ၂၈ ရက် ၁၂:၅၀ နာရီ။ |
+| The nearest in the last 10 years was 74 km away: magnitude 7.7, on 28 Mar 2025. | ပြီးခဲ့သော ၁၀ နှစ်အတွင်း အနီးဆုံးငလျင်မှာ ၇၄ ကီလိုမီတာအကွာတွင် ဖြစ်ပါသည်။ ပြင်းအား ၇.၇၊ ၂၈-၃-၂၀၂၅။ |
+| It was also the nearest in the last 10 years. | ဤငလျင်သည် ပြီးခဲ့သော ၁၀ နှစ်အတွင်း အနီးဆုံးငလျင်လည်း ဖြစ်ပါသည်။ |
+| It is the only one listed in the last year. | ပြီးခဲ့သော တစ်နှစ်အတွင်း စာရင်းတွင် ဤငလျင်တစ်ကြိမ်သာ ရှိပါသည်။ |
+| No earthquake is listed within 50 km of Mandalay in the last year | ပြီးခဲ့သော တစ်နှစ်အတွင်း မန္တလေးမှ ၅၀ ကီလိုမီတာအတွင်း ငလျင် စာရင်းတွင် မရှိပါ |
+| USGS lists few earthquakes below magnitude 4 here. You may have felt one that is not in the list, and a new one can take a while to appear. | USGS သည် ဤဒေသရှိ ပြင်းအား ၄ အောက် ငလျင်အနည်းငယ်ကိုသာ စာရင်းသွင်းပါသည်။ စာရင်းတွင် မပါသော ငလျင်ကို သင် ခံစားခဲ့ရခြင်း ဖြစ်နိုင်ပါသည်။ ငလျင်အသစ် ပေါ်လာရန်လည်း အချိန်အနည်းငယ် ကြာနိုင်ပါသည်။ |
+| Look within 200 km | ၂၀၀ ကီလိုမီတာအတွင်း ရှာရန် |
+| Within (km) | အကွာအဝေး (ကီလိုမီတာ) |
+| Period | ကာလ |
+| 74 earthquakes within 100 km in the last 10 years | ပြီးခဲ့သော ၁၀ နှစ်အတွင်း ၁၀၀ ကီလိုမီတာအတွင်း ငလျင် ၇၄ ကြိမ် |
+| Newest | အသစ်ဆုံး |
+| Nearest | အနီးဆုံး |
+| Strongest | အပြင်းဆုံး |
+| km | ကီလိုမီတာ |
+| away | အကွာ |
+| You seem to be far from Myanmar | သင်သည် မြန်မာနိုင်ငံမှ ဝေးနေပုံရပါသည် |
+| This site only lists earthquakes in and around Myanmar. You can still choose a town. | ဤဝဘ်ဆိုက်သည် မြန်မာနိုင်ငံနှင့် အနီးတစ်ဝိုက်ရှိ ငလျင်များကိုသာ ပြပါသည်။ မြို့တစ်မြို့ကို ရွေးနိုင်ပါသည်။ |
+| Your location is not available | သင့်တည်နေရာကို မရရှိပါ |
+| The browser did not share it. Choose the nearest town instead. | ဘရောက်ဇာက တည်နေရာကို မပေးပါ။ အနီးဆုံးမြို့ကို ရွေးပါ။ |
+| Your location is only known to about 30 km | သင့်တည်နေရာကို ၃၀ ကီလိုမီတာခန့် အမှားဖြင့်သာ သိရပါသည် |
+| The distances can be wrong by as much. Choose your town for better ones. | အကွာအဝေးများလည်း ထိုမျှ မှားနိုင်ပါသည်။ ပိုမှန်ကန်စေရန် သင့်မြို့ကို ရွေးပါ။ |
+| Map of the surroundings with a circle, beside a timeline. Both share the north to south axis. The list below has the same earthquakes. | စက်ဝိုင်းပါသော အနီးတစ်ဝိုက်မြေပုံနှင့် အချိန်မျဉ်း။ နှစ်ခုစလုံး မြောက်မှတောင်သို့ အမြင့်တူ ပြထားပါသည်။ အောက်ပါစာရင်းတွင် တူညီသော ငလျင်များ ပါရှိပါသည်။ |
+
+## Notifications
+
+| English | Burmese |
+| --- | --- |
+| Notifications | အသိပေးချက်များ |
+| A notification after an earthquake near your town, on your phone or computer. | သင့်မြို့အနီး ငလျင်လှုပ်ပြီးနောက် သင့်ဖုန်း သို့မဟုတ် ကွန်ပျူတာသို့ အသိပေးချက် ပို့ပါသည်။ |
+| Magnitude 5.1, 18 km from Mandalay | ပြင်းအား ၅.၁၊ မန္တလေးမှ ၁၈ ကီလိုမီတာအကွာ |
+| 10 km south of Mandalay. 28 March 2025 at 12:50 Myanmar time. | မန္တလေး တောင်ဘက် ၁၀ ကီလိုမီတာ။ မြန်မာစံတော်ချိန် ၂၀၂၅ ခုနှစ် မတ် ၂၈ ရက် ၁၂:၅၀ နာရီ။ |
+| Hear about earthquakes near you | သင့်အနီးရှိ ငလျင်များကို သိရှိရန် |
+| Choose a town. When USGS lists an earthquake around it, you get a notification, also on the lock screen. | မြို့ကို ရွေးပါ။ ထိုမြို့အနီးရှိ ငလျင်ကို USGS က စာရင်းသွင်းသည့်အခါ အသိပေးချက် ရောက်လာပါမည်။ ဖုန်းပိတ်ထားသည့် မျက်နှာပြင်ပေါ်တွင်လည်း ပေါ်ပါမည်။ |
+| They come after the shaking, not before. USGS needs minutes to list an earthquake, sometimes hours. | ငလျင်မလှုပ်မီ မဟုတ်ဘဲ လှုပ်ပြီးမှ ရောက်ပါသည်။ USGS က စာရင်းသွင်းရန် မိနစ်အနည်းငယ် ကြာပါသည်။ တစ်ခါတစ်ရံ နာရီပေါင်းများစွာ ကြာနိုင်ပါသည်။ |
+| Town | မြို့ |
+| Distance (km) | အကွာအဝေး (ကီလိုမီတာ) |
+| All of Myanmar | တစ်နိုင်ငံလုံး |
+| Magnitude | ပြင်းအား |
+| Get notifications | အသိပေးချက်များ ရယူရန် |
+| Turn on notifications | အသိပေးချက်များ ဖွင့်ရန် |
+| Save changes | ပြောင်းလဲမှုများ သိမ်းရန် |
+| Turn off | ပိတ်ရန် |
+| Notifications are on | အသိပေးချက်များ ဖွင့်ထားပါသည် |
+| Magnitude 4 or more, within 100 km of Mandalay. | မန္တလေးမှ ၁၀၀ ကီလိုမီတာအတွင်း ပြင်းအား ၄ နှင့်အထက် ငလျင်များ။ |
+| Our server keeps an address that Google, Apple, Mozilla or Microsoft made for this device, and what you chose here. No name and no location. Turning them off deletes it. | Google၊ Apple၊ Mozilla သို့မဟုတ် Microsoft က ဤစက်အတွက် ပြုလုပ်ပေးသော လိပ်စာနှင့် ဤနေရာတွင် သင်ရွေးထားသည်များကိုသာ ကျွန်ုပ်တို့၏ ဆာဗာတွင် သိမ်းပါသည်။ အမည်နှင့် တည်နေရာကို မသိမ်းပါ။ ပိတ်လိုက်ပါက ဖျက်ပါသည်။ |
+| Notifications are blocked | အသိပေးချက်များကို ပိတ်ထားပါသည် |
+| Allow them in the settings of your browser or phone, then try again. | ဘရောက်ဇာ သို့မဟုတ် ဖုန်း၏ ဆက်တင်တွင် ခွင့်ပြုပြီး ထပ်စမ်းကြည့်ပါ။ |
+| Open settings | ဆက်တင်များ ဖွင့်ရန် |
+| Notifications could not be changed | အသိပေးချက်များကို ပြောင်း၍မရပါ |
+| Check your connection, then try again. What you had before still counts. | အင်တာနက်ချိတ်ဆက်မှုကို စစ်ဆေးပြီး ထပ်စမ်းကြည့်ပါ။ ယခင်ရွေးထားသည်များ ဆက်လက် အသုံးဝင်ပါသည်။ |
+| The notifications are late | အသိပေးချက်များ နောက်ကျနေပါသည် |
+| Our server has not reached USGS for a while. Look at the list for the newest earthquakes. | ကျွန်ုပ်တို့၏ ဆာဗာက USGS ကို အတန်ကြာ မဆက်သွယ်နိုင်သေးပါ။ နောက်ဆုံးငလျင်များကို စာရင်းတွင် ကြည့်ပါ။ |
+| This browser cannot show notifications | ဤဘရောက်ဇာသည် အသိပေးချက်များကို မပြနိုင်ပါ |
+| Try Chrome, Edge, Firefox or Safari, and not a private window. | Chrome၊ Edge၊ Firefox သို့မဟုတ် Safari ကို သုံးပါ။ Private window ကို မသုံးပါနှင့်။ |
+| Notifications do not work on this phone | ဤဖုန်းတွင် အသိပေးချက်များ မရနိုင်ပါ |
+| They need the Google Play services. | Google Play services လိုအပ်ပါသည်။ |
+| First add this site to your home screen | ဤဝဘ်ဆိုက်ကို ပင်မမျက်နှာပြင်သို့ အရင်ထည့်ပါ |
+| Touch the Share button in Safari. | Safari ရှိ Share ခလုတ်ကို နှိပ်ပါ။ |
+| Choose “Add to Home Screen”. | “Add to Home Screen” ကို ရွေးပါ။ |
+| Open the site from the new icon, and come back to this page. | အိုင်ကွန်အသစ်မှ ဝဘ်ဆိုက်ကို ဖွင့်ပြီး ဤစာမျက်နှာသို့ ပြန်လာပါ။ |
+| An iPhone only allows notifications this way. It needs iOS 16.4 or newer. | iPhone တွင် ဤနည်းဖြင့်သာ အသိပေးချက်များ ရနိုင်ပါသည်။ iOS 16.4 နှင့်အထက် လိုအပ်ပါသည်။ |
+| They are for Tokyo. When you choose a town here, they change to it. | Tokyo အတွက် ဖြစ်ပါသည်။ ဤနေရာတွင် မြို့တစ်မြို့ကို ရွေးပါက ထိုမြို့အတွက် ပြောင်းသွားပါမည်။ |
+| Magnitude 4 or more, anywhere in and around Myanmar. | မြန်မာနိုင်ငံနှင့် အနီးတစ်ဝိုက်ရှိ ပြင်းအား ၄ နှင့်အထက် ငလျင်များ။ |
 
 ## History
 
@@ -301,3 +402,28 @@ The examples use the Mandalay earthquake of 2025. The other numbers are made up.
 | Yamethin | ရမည်းသင်း |
 | Yangon | ရန်ကုန် |
 | Yenangyaung | ရေနံချောင်း |
+
+## For countries with a second service
+
+Not shown yet, because only Thailand has one and it has no Burmese pages.
+
+| English | Burmese |
+| --- | --- |
+| Across the border | နယ်စပ်တစ်ဖက် |
+| It was across the border, in a neighbouring country. | နယ်စပ်တစ်ဖက်ရှိ အိမ်နီးချင်းနိုင်ငံတွင် လှုပ်ခဲ့ပါသည်။ |
+| Some weak earthquakes are missing | အားနည်းသော ငလျင်အချို့ မပါပါ |
+| The Thai service has not answered since … What USGS lists is still here. | ထိုင်းဌာနသည် … မှစ၍ မဖြေပါ။ USGS ၏ စာရင်းမှာ ရှိပါသည်။ |
+| Only the Thai service lists it, so nobody could report it to USGS. | ထိုင်းဌာန၏ စာရင်းတွင်သာ ပါသောကြောင့် USGS သို့ သတင်းပို့၍ မရပါ။ |
+| Latest at the Thai service (in Thai) | ထိုင်းဌာန၏ နောက်ဆုံးငလျင်များ (ထိုင်းဘာသာ) |
+
+## The list of all countries
+
+The page is only in English. In Burmese pages, the links to it are translated, and the app also shows the search in Burmese.
+
+| English | Burmese |
+| --- | --- |
+| All countries | နိုင်ငံအားလုံး |
+| Map of Myanmar above a timeline (for screen readers, only for wide countries) | မြေပုံနှင့် အချိန်မျဉ်း။ နှစ်ခုစလုံးသည် အနောက်မှ အရှေ့သို့ တူညီပြီး အသစ်ဆုံးမှာ အပေါ်ဆုံးတွင် ရှိပါသည်။ |
+| USGS lists no earthquake in or near Myanmar since 1900 (not shown for Myanmar) | ၁၉၀၀ ပြည့်နှစ်မှစ၍ USGS ၏ စာရင်းတွင် ငလျင် မရှိပါ |
+| You may still have felt one. In most countries weak ones are missing. | သို့သော် ငလျင်ကို ခံစားခဲ့ရနိုင်ပါသည်။ နိုင်ငံအများစုတွင် အားနည်းသော ငလျင်များ မပါပါ။ |
+| Country (the switch at the top) | နိုင်ငံ |

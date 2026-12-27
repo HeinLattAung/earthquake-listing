@@ -27,6 +27,43 @@ jobs:
       - run: npm run typecheck
       - run: npm test
 
+  app:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+      # Not the packages of the website: the app must not need them.
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npx expo export --platform ios --platform android
+
+  server:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: server
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: server/package-lock.json
+      # Not the packages of the website: the server must not need them.
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+
   browser:
     runs-on: ubuntu-latest
     timeout-minutes: 15

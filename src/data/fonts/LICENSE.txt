@@ -1,6 +1,7 @@
 Archivo: archivo-latin-*.ttf
 Noto Sans Myanmar: noto-sans-myanmar.ttf, Copyright 2022 The Noto Project Authors (https://github.com/notofonts/myanmar)
-Both have the same license.
+Noto Sans Thai: noto-sans-thai-*, Copyright 2022 The Noto Project Authors (https://github.com/notofonts/thai)
+All have the same license.
 
 Copyright 2020 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo)
 

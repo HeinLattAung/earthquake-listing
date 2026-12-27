@@ -1,4 +1,4 @@
-import type { Earthquake } from "../core/earthquake.ts";
+import type { Earthquake, Service } from "../core/earthquake.ts";
 
 /** One earthquake as a short list, which keeps the file small. */
 export type HistoryRow = [
@@ -10,13 +10,16 @@ export type HistoryRow = [
   depth: number | null,
   place: string,
   felt: number,
-  isInside: 0 | 1,
+  zone: 0 | 1 | 2,
   nearBorder: 0 | 1,
+  source?: Service,
 ];
 export type HistoryFile = { savedAt: number; earthquakes: HistoryRow[] };
 
+const ZONES = ["offshore", "inside", "abroad"] as const;
+
 export function toRow(q: Earthquake): HistoryRow {
-  return [
+  const row: HistoryRow = [
     q.id,
     q.magnitude,
     q.time,
@@ -25,9 +28,11 @@ export function toRow(q: Earthquake): HistoryRow {
     q.depth,
     q.place,
     q.felt,
-    q.zone === "inside" ? 1 : 0,
+    ZONES.indexOf(q.zone) as 0 | 1 | 2,
     q.nearBorder ? 1 : 0,
   ];
+  if (q.source) row.push(q.source);
+  return row;
 }
 
 export function fromRow([
@@ -39,8 +44,9 @@ export function fromRow([
   depth,
   place,
   felt,
-  isInside,
+  zone,
   nearBorder,
+  source,
 ]: HistoryRow): Earthquake {
   return {
     id,
@@ -51,7 +57,8 @@ export function fromRow([
     depth,
     place,
     felt,
-    zone: isInside ? "inside" : "offshore",
+    zone: ZONES[zone],
     nearBorder: nearBorder === 1,
+    ...(source && { source }),
   };
 }

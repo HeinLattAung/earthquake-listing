@@ -48,17 +48,14 @@ export function QuakeList({ title, quakes, city, selectedId, onSelect, empty }: 
                 </button>
               ) : (
                 <Link
-                  href={quakePath(t.lang, quake)}
+                  href={quakePath(t, quake)}
                   className={`${rowStyle} transition-colors hover:bg-hover active:bg-press`}
                 >
                   <RowText quake={quake} city={city} />
                 </Link>
               )}
               {onSelect && quake.id === selectedId && (
-                <Link
-                  href={quakePath(t.lang, quake)}
-                  className={buttonStyle({ kind: "text", className: "ml-15 md:ml-18" })}
-                >
+                <Link href={quakePath(t, quake)} className={buttonStyle({ kind: "text", className: "ml-15 md:ml-18" })}>
                   {t.common.open}
                 </Link>
               )}
