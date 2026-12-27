@@ -147,9 +147,10 @@ To add a language: a file like `src/words/th.ts` (TypeScript lists what is missi
 
 ### Going live, in this order
 
-0. ~~Add quakesbycountry.vercel.app to the Vercel project.~~ Done on 2026-12-27. It shows the live site, and the code of the server and the app uses it. **On the day the website goes live,** let myanmarquakes.vercel.app and the oldest address lead there: the new server only accepts sign-ups for notifications from the new address.
+0. ~~Add quakesbycountry.vercel.app to the Vercel project.~~ Done on 2026-12-27. The code of the server and the app uses it. Since the same day, myanmarquakes.vercel.app and the oldest address lead there, and every page names it as the main address.
 1. ~~Make the table of the online server again, with the country, and deploy the server.~~ Done on 2026-12-27.
-2. Then the website. The app comes last, because it loads its countries from the website.
+2. ~~Then the website.~~ Live since 2026-12-27.
+3. The app comes last, because it loads its countries from the website.
 
 After `node scripts/update-world.ts`, also run `node scripts/update-areas.ts`. It writes the outlines for the server.
 
