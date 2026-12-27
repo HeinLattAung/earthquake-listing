@@ -1,0 +1,56 @@
+{
+  "expo": {
+    "name": "Quakes by Country",
+    "slug": "quakesbycountry",
+    "scheme": "quakesbycountry",
+    "version": "0.1.0",
+    "orientation": "default",
+    "userInterfaceStyle": "light",
+    "icon": "./assets/images/icon.png",
+    "ios": {
+      "bundleIdentifier": "app.vercel.quakesbycountry",
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "app.vercel.quakesbycountry",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/icon-android.png",
+        "backgroundColor": "#123c46"
+      },
+      "blockedPermissions": ["android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE"]
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      "expo-localization",
+      "expo-status-bar",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#ffffff"
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "To show the earthquakes around you. Your location stays on this device."
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/images/notification.png",
+          "color": "#123c46",
+          "defaultChannel": "earthquakes"
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "platforms": ["ios", "android"]
+  }
+}
