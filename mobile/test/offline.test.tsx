@@ -2,6 +2,8 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { getLocales } from "expo-localization";
 import { cleanup, fireEvent, renderRouter, screen } from "expo-router/testing-library";
 import { Linking } from "react-native";
+import { englishSafety } from "../../src/words/safety.ts";
+import { ICONS } from "../src/safety/icons.ts";
 
 jest.mock("expo-localization", () => ({ getLocales: jest.fn(() => [{ languageCode: "en" }]) }));
 
@@ -29,6 +31,11 @@ it("says what to do, without a connection", async () => {
   const openURL = jest.spyOn(Linking, "openURL").mockResolvedValue(undefined);
   await fireEvent.press(screen.getByRole("link", { name: "Red Cross (IFRC)" }));
   expect(openURL).toHaveBeenCalledWith(expect.stringMatching(/^https:\/\/www\.ifrc\.org\//));
+});
+
+it("has an icon for every piece of advice", () => {
+  for (const name of ["places", "after", "before"] as const)
+    expect(ICONS[name]).toHaveLength(englishSafety.parts[name].advice.length);
 });
 
 it("does not show Burmese advice that nobody has checked", async () => {

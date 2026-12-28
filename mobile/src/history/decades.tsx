@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import { StyleSheet, View } from "react-native";
 import type { Catalogue } from "../../../src/core/catalogue.ts";
 import { countByDecade } from "../../../src/core/filters.ts";
-import { PLAIN } from "../colours.ts";
+import { PLAIN, UNDERGROUND } from "../colours.ts";
 import { Phrases, useScale, Words } from "../parts/text.tsx";
 import { useRegion, useWords } from "../settings.tsx";
 
@@ -71,7 +71,15 @@ function Bar({ share, count }: { share: number; count: string }) {
     <View style={[styles.column, styles.bar]}>
       {/* Every number has the same room, so every bar has the same scale. */}
       <View style={{ flex: 1 }}>
-        <View style={{ width: `${100 * share}%`, minWidth: 1, height: 12, backgroundColor: PLAIN.control }} />
+        <View
+          style={{
+            width: `${100 * share}%`,
+            minWidth: 1,
+            height: 12,
+            borderRadius: 6,
+            backgroundColor: UNDERGROUND.page,
+          }}
+        />
       </View>
       <Words kind="small" style={{ width: 38 * scale, textAlign: "right" }}>
         {count}

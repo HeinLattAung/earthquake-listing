@@ -43,7 +43,7 @@ export function Choice<Value extends string | number>({ label, options, value, o
 }
 
 const styles = StyleSheet.create({
-  choice: { flexDirection: "row", borderWidth: 1, borderRadius: 4, overflow: "hidden", maxWidth: 480 },
+  choice: { flexDirection: "row", borderWidth: 1, borderRadius: 12, overflow: "hidden", maxWidth: 480 },
   option: { flex: 1, minHeight: 44, justifyContent: "center", paddingHorizontal: 6, paddingVertical: 4 },
   label: { textAlign: "center" },
 });

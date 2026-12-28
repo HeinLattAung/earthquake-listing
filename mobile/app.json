@@ -3,7 +3,7 @@
     "name": "Quakes by Country",
     "slug": "quakesbycountry",
     "scheme": "quakesbycountry",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "orientation": "default",
     "userInterfaceStyle": "light",
     "icon": "./assets/images/icon.png",
@@ -13,10 +13,10 @@
     },
     "android": {
       "package": "app.vercel.quakesbycountry",
-      "versionCode": 1,
+      "versionCode": 2,
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/icon-android.png",
-        "backgroundColor": "#123c46"
+        "backgroundColor": "#1b34b8"
       },
       "blockedPermissions": ["android.permission.ACCESS_FINE_LOCATION",
         "android.permission.SYSTEM_ALERT_WINDOW",
@@ -32,7 +32,9 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#ffffff"
+          "backgroundColor": "#1b34b8",
+          "image": "./assets/images/splash.png",
+          "imageWidth": 116
         }
       ],
       [
@@ -45,7 +47,7 @@
         "expo-notifications",
         {
           "icon": "./assets/images/notification.png",
-          "color": "#123c46",
+          "color": "#1b34b8",
           "defaultChannel": "earthquakes"
         }
       ]

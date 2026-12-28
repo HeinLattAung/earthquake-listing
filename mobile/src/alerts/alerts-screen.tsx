@@ -1,7 +1,9 @@
+import BellRing from "lucide-react-native/icons/bell-ring";
 import { useEffect, useState } from "react";
-import { Linking, View } from "react-native";
+import { Linking, StyleSheet, View } from "react-native";
 import { ALERT_MAGNITUDES, ALERT_RADII, type AlertChoice, FIRST_CHOICE } from "../../../src/core/alerts.ts";
 import { askStatus, LATE_AFTER } from "../../../src/data/alerts.ts";
+import { PLAIN, SEA } from "../colours.ts";
 import { Button } from "../parts/button.tsx";
 import { Choice } from "../parts/choice.tsx";
 import { TownField } from "../parts/field.tsx";
@@ -47,8 +49,12 @@ export function AlertsScreen() {
   return (
     <Screen
       isPage
+      isDeep
       top={
         <>
+          <View style={styles.bell}>
+            <BellRing size={30} color={PLAIN.ink} />
+          </View>
           <Phrases kind="headline" accessibilityRole="header">
             {alerts.heading}
           </Phrases>
@@ -110,7 +116,7 @@ export function AlertsScreen() {
           </Labelled>
           {(!isOn || hasChanged) && (
             <Button
-              kind="outline"
+              kind="main"
               isWaiting={status === "waiting"}
               isOff={!town}
               onPress={() => {
@@ -148,3 +154,15 @@ function useIsLate() {
   }, []);
   return isLate;
 }
+
+const styles = StyleSheet.create({
+  bell: {
+    width: 60,
+    height: 60,
+    borderRadius: 30,
+    marginBottom: 16,
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: SEA.shallow,
+  },
+});

@@ -1,7 +1,6 @@
 import { createContext, type ReactNode, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { AppState } from "react-native";
 import type { Catalogue } from "../../../src/core/catalogue.ts";
-import type { Earthquake } from "../../../src/core/earthquake.ts";
 import type { RegionId } from "../../../src/core/region.ts";
 import type { Loaded } from "../../../src/data/earthquake-list.ts";
 import { useSettings } from "../settings.tsx";
@@ -14,8 +13,6 @@ const seconds = () => Math.floor(Date.now() / 1000);
 type List = Loaded & {
   /** When the list last changed. The pictures end here, so they are not drawn again every ten seconds. */
   changedAt: number;
-  /** An earthquake that arrived while the app was open. */
-  arrived: Earthquake | null;
 };
 type Quakes = {
   /** Null until USGS answers, or until its answer takes too long. Then the last list is shown. */
@@ -72,11 +69,7 @@ export function useQuakes(): Quakes {
 /** Keeps the old list when the new one says the same. */
 function follow(before: List | null, next: Loaded): List {
   if (before && isSame(before.catalogue, next.catalogue)) return { ...before, ...next, catalogue: before.catalogue };
-  const newest = next.catalogue[0];
-  const known = before?.catalogue[0];
-  // The list also changes when USGS deletes its newest earthquake, or when it answers at last. Those are not arrivals.
-  const isArrival = before?.isLive && next.isLive && newest && known && newest.time > known.time;
-  return { ...next, changedAt: seconds(), arrived: isArrival ? newest : null };
+  return { ...next, changedAt: seconds() };
 }
 
 /** Earthquakes from the saved file are the same objects each time. Only the last weeks are really compared. */

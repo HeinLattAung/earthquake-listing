@@ -1,7 +1,6 @@
 import { type ReactNode, useEffect, useState } from "react";
 import { Animated, type StyleProp, type ViewStyle } from "react-native";
 import Svg, { Ellipse } from "react-native-svg";
-import type { Placed } from "../../../src/features/plots/axis-layout.ts";
 import { useColours } from "../colours.ts";
 import { lasting } from "../still.ts";
 
@@ -29,7 +28,7 @@ function Moving({ box: { left, top, width, height }, style, children }: MovingPr
   return <Animated.View style={[{ position: "absolute" }, now, style]}>{children}</Animated.View>;
 }
 
-function Ring({ x, y, r }: { x: number; y: number; r: number }) {
+export function Ring({ x, y, r }: { x: number; y: number; r: number }) {
   const { ink } = useColours();
   const side = 2 * r + 2;
   return (
@@ -37,26 +36,6 @@ function Ring({ x, y, r }: { x: number; y: number; r: number }) {
       box={{ left: x - side / 2, top: y - side / 2, width: side, height: side }}
       style={{ borderWidth: 2, borderColor: ink, borderRadius: 999 }}
     />
-  );
-}
-
-/** The same earthquake on the map and on the timeline. */
-export function AxisMark({ mapX, timeX, y, timeY, r }: Placed) {
-  const { ink } = useColours();
-  const ring = r + 4;
-  return (
-    <>
-      <Ring x={mapX} y={y} r={ring} />
-      <Ring x={timeX} y={timeY} r={ring} />
-      <Moving
-        box={
-          timeY === y
-            ? { left: mapX + ring, top: y - 1, width: Math.max(0, timeX - mapX - 2 * ring), height: 2 }
-            : { left: mapX - 1, top: y + ring, width: 2, height: Math.max(0, timeY - y - 2 * ring) }
-        }
-        style={{ backgroundColor: ink }}
-      />
-    </>
   );
 }
 
@@ -85,21 +64,16 @@ export function DepthMark({ x, ground, y, r, isKnown }: DepthMarkProps) {
   );
 }
 
-/** One ring that grows and disappears, once, when an earthquake arrives while the app is open. */
-export function Arrival({ mapX, timeX, y, timeY, r }: Placed) {
+/** One ring that grows and disappears, once. */
+export function Pulse({ x, y, r }: { x: number; y: number; r: number }) {
   const { ink } = useColours();
   const [passed] = useState(() => new Animated.Value(0));
   useEffect(() => {
     Animated.timing(passed, { toValue: 1, duration: lasting(1200), useNativeDriver: true }).start();
   }, [passed]);
   const side = 2 * (r + 22);
-  const places = [
-    { x: mapX, y },
-    { x: timeX, y: timeY },
-  ];
-  return places.map(({ x, y }) => (
+  return (
     <Animated.View
-      key={`${x} ${y}`}
       style={{
         position: "absolute",
         left: x - side / 2,
@@ -113,5 +87,5 @@ export function Arrival({ mapX, timeX, y, timeY, r }: Placed) {
         transform: [{ scale: passed.interpolate({ inputRange: [0, 1], outputRange: [0.1, 1] }) }],
       }}
     />
-  ));
+  );
 }

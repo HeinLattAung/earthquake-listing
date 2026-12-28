@@ -168,6 +168,15 @@ The examples use the Mandalay earthquake of 2025. The other numbers are made up.
 | Location, or the phone's Location Accuracy, is switched off. Turn it on, or choose the nearest town. | ဖုန်း၏ တည်နေရာ သို့မဟုတ် Location Accuracy ကို ပိတ်ထားပါသည်။ ဖွင့်ပါ။ သို့မဟုတ် အနီးဆုံးမြို့ကို ရွေးပါ။ |
 | The phone could not find it. Check that Wi-Fi or mobile data is on and try again, or choose the nearest town. | ဖုန်းက တည်နေရာကို ရှာမတွေ့ပါ။ Wi-Fi သို့မဟုတ် မိုဘိုင်းဒေတာ ဖွင့်ထားခြင်း ရှိမရှိ စစ်ပြီး ထပ်စမ်းပါ။ သို့မဟုတ် အနီးဆုံးမြို့ကို ရွေးပါ။ |
 | Turn on location | တည်နေရာ ဖွင့်ရန် |
+| Map of Myanmar with its earthquakes. The table below has the same ones. (for screen readers) | မြန်မာမြေပုံနှင့် ငလျင်များ။ အောက်ရှိ ဇယားတွင်လည်း ပါပါသည်။ |
+| Size (title of a column) | ပြင်းအား |
+| Place (title of a column) | နေရာ |
+| When (title of a column) | အချိန် |
+| Sort (for screen readers, after the title of a column) | စီရန် |
+| Map of the surroundings with a circle. The table below has the same earthquakes. (for screen readers) | စက်ဝိုင်းပါသော အနီးတစ်ဝိုက်မြေပုံ။ အောက်ရှိ ဇယားတွင်လည်း ပါပါသည်။ |
+| Distance (title of a column) | အကွာ |
+| By time and magnitude (above the timeline) | အချိန်နှင့် ပြင်းအားအလိုက် |
+| Timeline of these earthquakes by magnitude. The table below has the same ones. (for screen readers) | အချိန်နှင့် ပြင်းအားအလိုက် ငလျင်များ။ အောက်ရှိ ဇယားတွင်လည်း ပါပါသည်။ |
 | This list only has earthquakes in and around Myanmar. You can choose another country at the top. | ဤစာရင်းတွင် မြန်မာနိုင်ငံနှင့် အနီးတစ်ဝိုက်ရှိ ငလျင်များသာ ပါပါသည်။ အပေါ်တွင် အခြားနိုင်ငံကို ရွေးနိုင်ပါသည်။ |
 | Loading your country | သင့်နိုင်ငံကို ဖွင့်နေပါသည် |
 | Choose your country | သင့်နိုင်ငံကို ရွေးပါ |

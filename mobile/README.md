@@ -29,7 +29,7 @@ The file is then in `android/app/build/outputs/apk/release`. For real notificati
 `plugins/with-signing.js` signs with the key in `signing/`, which git ignores. **Keep a copy of that folder somewhere safe.** Android only installs an update that has the same key. Without the folder, the build takes a test key that everybody has, and such a file must never be given to others.
 
 - `src/app`: the screens. The name of a file is its address.
-- `src/now`: the first screen. `src/near`, `src/history` and `src/safety`: the others. `src/quake`: the page of one earthquake, and what every list shows. `src/plots`: the pictures. `src/parts`: text, header, bar, fields with their sheets, and other shared parts.
+- `src/now`: the first screen. `src/near`, `src/history` and `src/safety`: the others. `src/intro`: the animation at the start. `src/quake`: the page of one earthquake. `src/plots`: the pictures. `src/parts`: text, header, bar, fields with their sheets, and other shared parts.
 - `src/alerts`: the notifications.
 - `src/countries`: the choice of the country, and its data. Myanmar is in the app. The others come from the website, `/jp/app.json`, and stay on the phone.
 - `EXPO_PUBLIC_SITE_URL=http://localhost:3000` loads countries from the website on this computer, and `EXPO_PUBLIC_ALERTS_URL=http://localhost:8787` uses the server on it. For the emulator, `adb reverse` both ports.

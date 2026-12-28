@@ -2,15 +2,17 @@ import "../setup.ts";
 import { useFonts } from "expo-font";
 import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
-import { useEffect } from "react";
 import { LogBox } from "react-native";
 import { MessageTaps } from "../alerts/message-taps.tsx";
 import { AlertsProvider } from "../alerts/use-alerts.tsx";
 import { WithCountry } from "../countries/start-screen.tsx";
 import { QuakesProvider } from "../data/use-quakes.tsx";
+import { WithIntro } from "../intro/intro.tsx";
 import { SettingsProvider } from "../settings.tsx";
 
 void SplashScreen.preventAutoHideAsync();
+// The intro begins with the same picture, so nothing has to fade.
+SplashScreen.setOptions({ duration: 0, fade: false });
 // The screen itself says when USGS cannot be reached.
 LogBox.ignoreLogs(["Showing earlier earthquakes"]);
 
@@ -25,9 +27,7 @@ export default function Layout() {
   });
   // Without our letters the phone uses its own. That is better than no app.
   const isReady = hasFonts || error !== null;
-  useEffect(() => {
-    if (isReady) SplashScreen.hide();
-  }, [isReady]);
+  // The splash screen goes when the intro, or the start screen, is there.
   if (!isReady) return null;
 
   return (
@@ -35,7 +35,9 @@ export default function Layout() {
       <WithCountry>
         <QuakesProvider>
           <AlertsProvider>
-            <Stack screenOptions={{ headerShown: false }} />
+            <WithIntro>
+              <Stack screenOptions={{ headerShown: false }} />
+            </WithIntro>
             {/* After the pages, which must be there first. */}
             <MessageTaps />
           </AlertsProvider>

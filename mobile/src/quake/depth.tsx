@@ -1,5 +1,5 @@
 import { StyleSheet, View } from "react-native";
-import { DEPTHS, type DepthKind, depthKind } from "../../../src/core/depth.ts";
+import { DEPTHS, type DepthKind } from "../../../src/core/depth.ts";
 import { useColours } from "../colours.ts";
 import { Words } from "../parts/text.tsx";
 import { useWords } from "../settings.tsx";
@@ -7,21 +7,6 @@ import { useWords } from "../settings.tsx";
 /** Always next to the depth in words: the colour alone says nothing to some readers. */
 function DepthDot({ kind }: { kind: DepthKind }) {
   return <View style={[styles.dot, { backgroundColor: useColours()[kind] }]} />;
-}
-
-type DepthProps = { depth: number | null; isSmall?: boolean };
-
-export function Depth({ depth, isSmall = false }: DepthProps) {
-  const { depthOf } = useWords();
-  const text = depthOf(depth);
-  return (
-    <View style={styles.line} accessible accessibilityLabel={text}>
-      {depth !== null && <DepthDot kind={depthKind(depth)} />}
-      <Words kind={isSmall ? "small" : "strong"} colour={isSmall ? "soft" : "ink"}>
-        {depth === null ? text[0]!.toUpperCase() + text.slice(1) : text}
-      </Words>
-    </View>
-  );
 }
 
 export function DepthLegend() {

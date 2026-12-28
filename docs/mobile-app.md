@@ -1,6 +1,6 @@
 # Plan: the Android app
 
-**Status: version 1.0.0 is published** on [GitHub](https://github.com/HeinLattAung/myanmarquakes/releases) since 2026-12-28. Written and started on 2026-12-27. One step at a time, as with the [website](new-features.md): check it, show the result, get approval, continue.
+**Status: version 1.1.0 is published** on [GitHub](https://github.com/HeinLattAung/myanmarquakes/releases) since 2026-12-28: the map first, in cobalt, with an intro ([drafts](design/app2/README.md)). Version 1.0.0 came on the same day. Written and started on 2026-12-27. One step at a time, as with the [website](new-features.md): check it, show the result, get approval, continue.
 
 **Decided on 2026-12-27: the app is for Android, and iPhones use the website.** Everything stays at $0. On iPhone, notifications come from the website after it is added to the home screen.
 
@@ -156,6 +156,13 @@ So 500 people can each get about 50 messages a day, and 5,000 people about 5. Th
 - **Not checked:** a message about an earthquake on Android (it takes the way of the first message, and the queue before it was tried with Chrome), an old phone, a screen reader.
 - **On a real phone:** the first message arrived, and the app found the location.
 - To put a made-up message into the online queue, a small helper has to run at Cloudflare. A producer in `wrangler dev` with `"remote": true` answers "queued", but nothing arrives.
+
+### 7. The new look: version 1.1.0
+
+**Published on 2026-12-28.** Every screen is new: the intro, the map behind the sheet, the sortable table, the drawn steps of "What to do", the page of an earthquake and the notifications. The data, the server and the website stay the same.
+
+- Looked at in the emulator: Myanmar and Japan, English and Burmese, large letters, a small phone, and the red state.
+- **Not checked:** the last two pages on a real phone, a screen reader, an iPhone.
 
 ## Decisions
 

@@ -1,3 +1,4 @@
+import * as SplashScreen from "expo-splash-screen";
 import { type ReactNode, useEffect, useState } from "react";
 import { ActivityIndicator, StyleSheet, View } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
@@ -20,7 +21,11 @@ function StartScreen() {
     const timer = setTimeout(() => setIsSlow(true), QUIET_FOR);
     return () => clearTimeout(timer);
   }, []);
-  if (state === "loading" && !isSlow) return null;
+  const isQuiet = state === "loading" && !isSlow;
+  useEffect(() => {
+    if (!isQuiet) SplashScreen.hide();
+  }, [isQuiet]);
+  if (isQuiet) return null;
   return (
     <SafeAreaProvider>
       <SafeAreaView style={styles.screen}>

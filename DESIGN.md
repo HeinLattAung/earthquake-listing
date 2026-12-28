@@ -49,14 +49,28 @@ Say "followed", never "aftershock", and always "at least". The grouping is a rul
 
 ## The Android and iPhone app
 
-The same rules, sentences, colours and bar as the website on a phone. What is different:
+The same sentences and pages as the website on a phone. Since version 1.1 the app has a look of its own, chosen by the user on 2026-12-28 from the [three drafts](docs/design/app2/README.md): B, the map first, in cobalt. The website keeps its colours.
 
+- **Colours:** cobalt `#1b34b8` for the map and everything below the ground, white for the sheet, dark blue `#11194a` for text. Depth is yellow, pink or mint on cobalt, and a darker shade of each on white. Red is only for a strong earthquake. The values are in [colours.ts](mobile/src/colours.ts), and a test checks the contrast.
+- **"Now" begins with the map.** The country fills the top of the screen, and the answer lies on it in a sheet with round corners. The map moves slower than the sheet. After a strong earthquake the top of the sheet is red.
+- **One selection:** a touch on a dot or a row changes the sheet and the ring on the map. After a row, the screen goes back up to the map. "Open this earthquake" leads to its page.
+- **A table instead of two lists:** size, place, depth and when. A touch on Size, Depth or When sorts everything in the period, not only the rows that show, and a second touch turns the order around. The size stands in a ball with the colour of its depth on the map.
+- **"History" begins with the number,** for example "3,179 earthquakes since 1900", then the filters. Nothing is selected until a touch, and a new filter brings the number back. A chosen town turns the map into the circle.
+- **Its timeline has the years to the right and the magnitude upwards,** in the same blue field as the legend. The strong ones stand out, and one can see that the weak ones are only listed since lately. The selected one is named below it, because the headline is out of sight.
+- With more than 1,500 earthquakes the dots of the map are smaller.
+- The page of an earthquake begins with the circle of 150 km around it. The map, the timeline, the table and the cut through the ground share one list and one selection. Another earthquake that is touched shows above the headline and leads to its page. The page's own one keeps a thin ring.
+- **"Near me" is the same page around one place.** A circle of 50, 100 or 200 km always has the same size on the screen, and outside it the map is darker, because nothing is listed there. Before a choice the map shows the whole country and is only a picture. The table has the distance instead of the depth, and sorting replaces "Newest, Nearest, Strongest".
+- The map around a place names the known cities, then the towns that the table mentions.
+- **"What to do" has no map and nothing on it moves.** The three pictures and "Stay inside" are on cobalt and fit on the first screen. The person is yellow like the dot of the app: here it does not mean a depth. Then the white sheet with the exception in a light blue field, and an icon beside every piece of advice. The coast comes first and is the only one on cobalt.
+- For a reader whose language has no advice yet, the buttons to the later parts stand below the pictures, so that the message about it hides none of them.
+- **The bar floats** and is round. The current page has a dark field. Every screen leaves room for it at the end.
+- **The intro** is the only thing that moves by itself. It starts from the app icon: the ground shakes, and the dot flies to the latest earthquake. It takes about 2 seconds, or up to 4 while the list loads. A touch skips it. It does not play after a touched notification or with reduced motion, and it is cut short when a strong earthquake has the headline.
+- Gradients only hide where the drawing of the neighbours ends. They are not decoration.
 - The city is chosen in a sheet, because phones have no list field of their own that looks the same on both.
-- Letters grow with the setting of the phone. Normal text has no limit. Headlines stop at 1.2 to 1.5 times and the bar at 1.4, or a single word would fill the screen.
-- Above 1.3 times, the date in a list moves below the place.
-- A row in a list opens the page of that earthquake. On the website it selects the earthquake in the pictures first, but on a phone the pictures are out of sight by then.
-- That page has a way back at the top and no bar.
-- Names in the pictures have a light background instead of a halo. The selection is drawn above them.
+- Letters grow with the setting of the phone. Normal text has no limit. Headlines stop at 1.2 to 1.5 times and the bar at 1.25, or a single word would fill the screen.
+- Above 1.3 times, the date in a list, and the depth and time in the table, move below the place.
+- The page of an earthquake and the notifications have a way back at the top and no bar.
+- Names in the pictures have a light background instead of a halo, or a blue one on the map. The selection is drawn above them.
 - Every Burmese sentence uses `Phrases`, not only headlines: Android breaks lines inside words.
 
 ## Near me, top to bottom

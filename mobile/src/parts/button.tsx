@@ -5,7 +5,8 @@ import { useColours } from "../colours.ts";
 import { Phrases, Words } from "./text.tsx";
 
 type ButtonProps = {
-  kind?: "outline" | "text";
+  /** `main` is for the one thing a page is about. */
+  kind?: "outline" | "main" | "text";
   children: string;
   onPress?: () => void;
   isOff?: boolean;
@@ -21,8 +22,11 @@ type ButtonProps = {
 
 export function Button({ kind = "text", children, onPress, isLink = false, style, ...rest }: ButtonProps) {
   const { icon: Icon, isWaiting = false, isOff = false, lang } = rest;
-  const { ink, control, press } = useColours();
+  const colours = useColours();
+  const { ink, control, press } = colours;
   const isText = kind === "text";
+  const isMain = kind === "main" && !isOff;
+  const front = isMain ? "page" : "ink";
   return (
     <Pressable
       accessibilityRole={isLink ? "link" : "button"}
@@ -32,7 +36,12 @@ export function Button({ kind = "text", children, onPress, isLink = false, style
       onPress={onPress}
       style={({ pressed }) => [
         styles.button,
-        !isText && [styles.outline, { borderColor: control }, pressed && { backgroundColor: press }],
+        !isText && [
+          styles.outline,
+          { borderColor: control },
+          isMain && { borderColor: ink, backgroundColor: ink },
+          pressed && { backgroundColor: isMain ? colours.soft : press },
+        ],
         style,
       ]}
     >
@@ -47,8 +56,12 @@ export function Button({ kind = "text", children, onPress, isLink = false, style
           </Words>
         ) : (
           <View style={styles.inside}>
-            {isWaiting ? <ActivityIndicator size={18} color={ink} /> : Icon && <Icon size={18} color={ink} />}
-            <Phrases lang={lang} colour={isOff ? "soft" : "ink"}>
+            {isWaiting ? (
+              <ActivityIndicator size={18} color={colours[front]} />
+            ) : (
+              Icon && <Icon size={18} color={colours[front]} />
+            )}
+            <Phrases lang={lang} colour={isOff ? "soft" : front}>
               {children}
             </Phrases>
           </View>
@@ -61,5 +74,5 @@ export function Button({ kind = "text", children, onPress, isLink = false, style
 const styles = StyleSheet.create({
   button: { minHeight: 44, justifyContent: "center" },
   inside: { flexDirection: "row", alignItems: "center", gap: 8 },
-  outline: { borderWidth: 1, borderRadius: 4, paddingHorizontal: 24, alignItems: "center" },
+  outline: { borderWidth: 1, borderRadius: 22, paddingHorizontal: 22, alignItems: "center" },
 });

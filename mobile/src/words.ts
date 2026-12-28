@@ -22,6 +22,19 @@ const en = {
   noCountry: "Your country could not be loaded",
   loadingCountry: (name: string) => `Loading ${name}`,
   countryFailed: (name: string) => `${name} could not be loaded`,
+  /** For a screen reader, instead of the map. */
+  map: (country: string) => `Map of ${country} with its earthquakes. The table below has the same ones.`,
+  /** The same for the surroundings of one place. */
+  mapAround: "Map of the surroundings with a circle. The table below has the same earthquakes.",
+  size: "Size",
+  place: "Place",
+  away: "Distance",
+  /** Above the timeline, and what a screen reader says instead of it. */
+  byTime: "By time and magnitude",
+  byTimeText: "Timeline of these earthquakes by magnitude. The table below has the same ones.",
+  when: "When",
+  /** Said after the title of a column. */
+  sort: "Sort",
 };
 const my: typeof en = {
   close: "ပိတ်ရန်",
@@ -40,6 +53,15 @@ const my: typeof en = {
   noCountry: "သင့်နိုင်ငံကို ဖွင့်၍မရပါ",
   loadingCountry: (name) => `${name} ကို ဖွင့်နေပါသည်`,
   countryFailed: (name) => `${name} ကို ဖွင့်၍မရပါ`,
+  map: (country) => `${country}မြေပုံနှင့် ငလျင်များ။ အောက်ရှိ ဇယားတွင်လည်း ပါပါသည်။`,
+  mapAround: "စက်ဝိုင်းပါသော အနီးတစ်ဝိုက်မြေပုံ။ အောက်ရှိ ဇယားတွင်လည်း ပါပါသည်။",
+  size: "ပြင်းအား",
+  place: "နေရာ",
+  away: "အကွာ",
+  byTime: "အချိန်နှင့် ပြင်းအားအလိုက်",
+  byTimeText: "အချိန်နှင့် ပြင်းအားအလိုက် ငလျင်များ။ အောက်ရှိ ဇယားတွင်လည်း ပါပါသည်။",
+  when: "အချိန်",
+  sort: "စီရန်",
 };
 const th: typeof en = {
   close: "ปิด",
@@ -58,5 +80,14 @@ const th: typeof en = {
   noCountry: "โหลดประเทศของคุณไม่สำเร็จ",
   loadingCountry: (name) => `กำลังโหลด ${name}`,
   countryFailed: (name) => `โหลด ${name} ไม่สำเร็จ`,
+  map: (country) => `แผนที่${country}พร้อมแผ่นดินไหว ตารางด้านล่างมีข้อมูลเดียวกัน`,
+  mapAround: "แผนที่บริเวณโดยรอบพร้อมวงกลม ตารางด้านล่างมีข้อมูลเดียวกัน",
+  size: "ขนาด",
+  place: "สถานที่",
+  away: "ระยะห่าง",
+  byTime: "ตามเวลาและขนาด",
+  byTimeText: "แผ่นดินไหวเหล่านี้ตามเวลาและขนาด ตารางด้านล่างมีข้อมูลเดียวกัน",
+  when: "เวลา",
+  sort: "เรียงลำดับ",
 };
 export const appWords: Record<Lang, typeof en> = { en, my, th };

@@ -196,3 +196,4 @@ Read or tried on 2026-12-27: [TMD earthquakes](https://earthquake.tmd.go.th/), [
 ## Known faults
 
 - **Going back at once, on a slow connection, can fail.** The address changes, but the page of the earthquake stays until the next click or a reload. With answers 1.2 seconds late and a browser 4 times slower, this happened in 2 of 36 tries, and with faster answers in none of 72. It looks like a fault of Next.js 16.5.3 when "back" comes while a page still loads. Look again after an update of Next.js.
+- **A touch in the first moment can be lost.** Before the scripts of a page have loaded, a field or a choice already takes the touch, but the page does not follow. The browser check of 2026-12-28 failed twice because of it, each time in another test. Not fixed yet.

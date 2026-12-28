@@ -8,12 +8,14 @@ import {
 import { getLocales } from "expo-localization";
 import { router } from "expo-router";
 import { act, cleanup, fireEvent, renderRouter, screen } from "expo-router/testing-library";
-import { Linking, Share, StyleSheet } from "react-native";
+import { Dimensions, Linking, Share, StyleSheet } from "react-native";
+import { distanceKm } from "../../src/core/geo.ts";
 import type { Earthquake } from "../../src/core/earthquake.ts";
-import { layoutAxis } from "../../src/features/plots/axis-layout.ts";
 import type { Dot } from "../../src/features/plots/plot.ts";
 import { MYANMAR } from "../../src/regions/myanmar/region.ts";
 import { wordsFor } from "../../src/words/words.ts";
+import { layoutTime } from "../src/plots/time-layout.ts";
+import { layoutAround, layoutMap, OVERLAP } from "../src/now/map-layout.ts";
 import { pathsOf } from "../src/plots/dots.tsx";
 
 jest.mock("expo-location", () => ({
@@ -109,7 +111,7 @@ it("starts in Burmese on a Burmese phone", async () => {
 
 it("shows another period, and steps to the earthquake before", async () => {
   await open(quiet);
-  expect(await screen.findByRole("header", { name: "The latest earthquake" })).toBeOnTheScreen();
+  expect(await screen.findByRole("header", { name: "Magnitude 4.4, 16 km south of Nyaungdon" })).toBeOnTheScreen();
   expect(screen.getByRole("button", { name: "Later" })).toBeDisabled();
   await fireEvent.press(screen.getByRole("radio", { name: "Since 1900" }));
   expect(screen.getByRole("header", { name: /^3,\d+ earthquakes since 1900$/ })).toBeOnTheScreen();
@@ -118,22 +120,82 @@ it("shows another period, and steps to the earthquake before", async () => {
   expect(screen.getByRole("button", { name: "Later" })).toBeEnabled();
 });
 
-it("selects the earthquake that is touched in a picture", async () => {
+it("selects the earthquake that is touched on the map", async () => {
   await open(quiet);
-  const plot = await screen.findByRole("image", { name: /^Map of Myanmar beside a timeline/ });
-  const size = StyleSheet.flatten(plot.props.style);
-  const { place } = layoutAxis({
-    size,
-    quakes: [],
-    period: "1y",
-    now: time / 1000,
-    city: null,
-    region: MYANMAR,
-    t: wordsFor("en", MYANMAR),
-  });
-  const { mapX, y } = place({ longitude: 94.9, latitude: 24.1, time: 0, magnitude: 4.9 } as Earthquake);
-  await fireEvent(plot, "responderRelease", { nativeEvent: { locationX: mapX + 2, locationY: y } });
+  const map = await screen.findByRole("image", { name: /^Map of Myanmar with its earthquakes/ });
+  const { width } = StyleSheet.flatten(map.props.style);
+  const { height } = Dimensions.get("window");
+  const { at } = layoutMap({ region: MYANMAR, quakes: [], city: null, width, height, top: 0 });
+  const { x, y } = at({ longitude: 94.9, latitude: 24.1 });
+  await fireEvent(map, "responderRelease", { nativeEvent: { locationX: x + 1, locationY: y } });
   expect(screen.getByRole("header", { name: /^Magnitude 4.9, 40 km east/ })).toBeOnTheScreen();
+});
+
+it("sorts the table, and shows a touched row on the map", async () => {
+  await open(quiet);
+  await fireEvent.press(await screen.findByRole("radio", { name: "Since 1900" }));
+  const rows = () => screen.getAllByRole("button", { name: /^Magnitude \d/ });
+  const labels = () => rows().map(({ props }) => String(props.accessibilityLabel));
+  expect(rows()).toHaveLength(12);
+  expect(labels()[0]).toMatch(/^Magnitude 4\.4/);
+  await fireEvent.press(screen.getByRole("button", { name: "Size. Sort" }));
+  expect(screen.getByRole("header", { name: "Strongest since 1900" })).toBeOnTheScreen();
+  const sizes = labels().map((label) => Number(/\d\.\d/.exec(label)![0]));
+  expect(sizes[0]).toBeGreaterThan(7.5);
+  expect(sizes).toEqual(sizes.toSorted((a, b) => b - a));
+  const strongest = labels()[0]!.split(". ")[0]!;
+  await fireEvent.press(rows()[0]!);
+  expect(screen.getByRole("header", { name: strongest })).toBeOnTheScreen();
+  const depths = () => labels().map((label) => Number(/([\d.]+) km deep/.exec(label)![1]));
+  await fireEvent.press(screen.getByRole("button", { name: "Depth. Sort" }));
+  expect(depths()).toEqual(depths().toSorted((a, b) => a - b));
+  await fireEvent.press(screen.getByRole("button", { name: "Depth. Sort" }));
+  expect(depths()[0]).toBeGreaterThan(100);
+});
+
+it("keeps the whole country between the header and the sheet", () => {
+  for (const [width, height] of [
+    [320, 568],
+    [411, 914],
+    [914, 411],
+  ] as const) {
+    const { size, at } = layoutMap({ region: MYANMAR, quakes: [], city: null, width, height, top: 24 });
+    const { north, south, west, east } = MYANMAR.map;
+    const [first, last] = [at({ longitude: west, latitude: north }), at({ longitude: east, latitude: south })];
+    expect(first.x).toBeGreaterThanOrEqual(20);
+    expect(last.x).toBeLessThanOrEqual(width - 20);
+    expect(first.y).toBeGreaterThanOrEqual(84);
+    expect(last.y).toBeLessThanOrEqual(size.height - 28);
+  }
+});
+
+const intro = () => screen.queryByTestId("intro", { includeHiddenElements: true });
+it("plays the intro once the list is there, and then takes it away", async () => {
+  await open(quiet);
+  await screen.findByRole("header", { name: /^Magnitude 4.4/ });
+  expect(intro()).not.toBeNull();
+  // The dot flies after the shock.
+  await act(() => jest.advanceTimersByTimeAsync(800));
+  await act(() => jest.advanceTimersByTimeAsync(1100));
+  expect(intro()).toBeNull();
+});
+
+it("skips the intro with a touch, and leaves it out on other pages", async () => {
+  await open(quiet);
+  await screen.findByRole("header", { name: /^Magnitude 4.4/ });
+  await fireEvent(intro()!, "responderRelease");
+  expect(intro()).toBeNull();
+  await cleanup();
+  await open(quiet, "/history");
+  await screen.findByRole("tab", { name: "History" });
+  expect(intro()).toBeNull();
+});
+
+it("cuts the intro short after a strong earthquake", async () => {
+  await open(strong);
+  await screen.findByRole("header", { name: /^Magnitude 7.7/ });
+  await act(() => jest.advanceTimersByTimeAsync(300));
+  expect(intro()).toBeNull();
 });
 
 it("shows an earthquake that arrives while the app is open", async () => {
@@ -166,8 +228,12 @@ it("shows what followed the earthquake of 2025, and links to it from what follow
   expect(screen.getByRole("image", { name: /^A cut through the ground/ })).toBeOnTheScreen();
   await fireEvent.press(screen.getByRole("radio", { name: "Since 1900" }));
   expect(screen.getByRole("header", { name: /earthquakes here since 1900$/ })).toBeOnTheScreen();
-  // The second row is the strongest that followed.
-  await fireEvent.press(screen.getAllByRole("link", { name: /\d{1,2} (Mar|Apr) 2025$/ })[0]!);
+  await fireEvent.press(screen.getByRole("radio", { name: "What followed" }));
+  expect(screen.getByRole("header", { name: "Strongest that followed" })).toBeOnTheScreen();
+  // The first row is the strongest that followed. The page stays about its own earthquake, and leads to that one.
+  await fireEvent.press(screen.getAllByRole("button", { name: /km away.* (Mar|Apr) 2025/ })[0]!);
+  expect(screen.getByRole("header", { name: "Magnitude 7.7 near Mandalay" })).toBeOnTheScreen();
+  await fireEvent.press(screen.getByRole("link", { name: /^Magnitude 6.* 2025\. Open this earthquake$/ }));
   expect(await screen.findByRole("link", { name: "Magnitude 7.7 near Mandalay" })).toBeOnTheScreen();
 });
 
@@ -220,11 +286,52 @@ it("says how close the latest earthquake was to a town, also a small one", async
   const before = count();
   await fireEvent.press(screen.getByRole("radio", { name: "200" }));
   expect(count()).toBeGreaterThan(before);
-  await fireEvent.press(screen.getByRole("radio", { name: "Nearest" }));
-  const far = screen.getAllByRole("link", { name: /km away/ }).map(({ props }) => {
+  await fireEvent.press(screen.getByRole("button", { name: "Distance. Sort" }));
+  const rows = screen.getAllByRole("button", { name: /km away/ });
+  const far = rows.map(({ props }) => {
     return Number(/(\d+) km away/.exec(props.accessibilityLabel)![1]);
   });
   expect(far).toEqual(far.toSorted((a, b) => a - b));
+  // A row shows its earthquake at the top, and a new town begins with its latest one again.
+  await fireEvent.press(rows.at(-1)!);
+  expect(screen.queryByRole("header", { name: /^The latest earthquake near/ })).toBeNull();
+  expect(screen.getByRole("header", { name: /^Magnitude/ })).toBeOnTheScreen();
+});
+
+it("draws everything within the distance inside the circle", () => {
+  const place = { name: "Mandalay", latitude: 21.97, longitude: 96.08 };
+  for (const [width, height] of [
+    [360, 640],
+    [411, 914],
+    [900, 412],
+  ] as const) {
+    for (const within of [50, 200]) {
+      const { at, circle, size } = layoutAround({
+        region: MYANMAR,
+        quakes: [],
+        place,
+        city: place,
+        within,
+        width,
+        height,
+        top: 24,
+      });
+      const { x, y, r } = circle!;
+      expect(at(place)).toEqual({ x, y });
+      expect(x - r).toBeGreaterThanOrEqual(0);
+      expect(y + r).toBeLessThan(size.height - OVERLAP);
+      for (const [north, east] of [
+        [1, 0],
+        [0, 1],
+        [-0.7, 0.7],
+      ] as const) {
+        const point = { latitude: 21.97 + north * 0.4, longitude: 96.08 + east * 0.4 };
+        const { x: px, y: py } = at(point);
+        // As far on the screen as on the ground, within 2 percent.
+        expect(Math.abs((Math.hypot(px - x, py - y) / r) * within - distanceKm(place, point))).toBeLessThan(1);
+      }
+    }
+  }
 });
 
 it("uses the location only when asked, and does not save it", async () => {
@@ -288,6 +395,28 @@ it("says so when the phone finds nothing", async () => {
   expect(screen.getByText(/^The phone could not find it/)).toBeOnTheScreen();
 });
 
+it("puts later earthquakes to the right and stronger ones higher on the timeline", () => {
+  const at = (id: string, magnitude: number, year: number) =>
+    ({ id, magnitude, time: Date.UTC(year, 5) / 1000, depth: 10 }) as Earthquake;
+  const quakes = [at("new", 4.2, 2020), at("strong", 7.9, 1950), at("old", 5, 1905)];
+  const range = { start: Date.UTC(1900, 0) / 1000, end: Date.UTC(2026, 0) / 1000 };
+  const size = { width: 300, height: 220 };
+  const { place, dots, ticks, magnitudes, floor } = layoutTime({ quakes, range, size, t: wordsFor("en", MYANMAR) });
+  const [late, strongest, early] = quakes.map(place);
+  expect(early!.x).toBeLessThan(strongest!.x);
+  expect(strongest!.x).toBeLessThan(late!.x);
+  expect(strongest!.y).toBeLessThan(early!.y);
+  expect(early!.y).toBeLessThan(late!.y);
+  expect(magnitudes.map(({ value }) => value)).toEqual([4, 5, 6, 7, 8]);
+  expect(ticks.length).toBeGreaterThan(2);
+  for (const { x, y, r } of dots) {
+    expect(x - r).toBeGreaterThan(0);
+    expect(x + r).toBeLessThan(size.width);
+    expect(y - r).toBeGreaterThan(0);
+    expect(y).toBeLessThan(floor);
+  }
+});
+
 it("filters all earthquakes since 1900", async () => {
   await open(quiet, "/history");
   expect(await screen.findByText(/^50 of 3,\d+ shown$/)).toBeOnTheScreen();
@@ -298,15 +427,21 @@ it("filters all earthquakes since 1900", async () => {
   await fireEvent.press(await screen.findByRole("radio", { name: "7 or more" }));
   await fireEvent.press(screen.getByRole("button", { name: /^To: 20/ }));
   await fireEvent.press(await screen.findByRole("radio", { name: "1950" }));
-  const strongOnes = screen.getAllByRole("link", { name: /^Magnitude/ });
+  const strongOnes = screen.getAllByRole("button", { name: /^Magnitude [78]/ });
   expect(strongOnes.length).toBeGreaterThan(3);
-  for (const { props } of strongOnes) expect(props.accessibilityLabel).toMatch(/^Magnitude [78]\..* 19[0-5]\d$/);
+  for (const { props } of strongOnes) expect(props.accessibilityLabel).toMatch(/^Magnitude [78]\..* 19[0-5]\d(\.|$)/);
+
+  // A row puts its earthquake at the top, and another filter brings back the number.
+  await fireEvent.press(strongOnes[1]!);
+  expect(screen.getByRole("header", { name: /^Magnitude [78]\./ })).toBeOnTheScreen();
+  expect(screen.getByRole("link", { name: "Open this earthquake" })).toBeOnTheScreen();
 
   // An end before the beginning moves the beginning.
   await fireEvent.press(screen.getByRole("button", { name: "From: 1900" }));
   await fireEvent.press(await screen.findByRole("radio", { name: "2024" }));
   expect(screen.getByRole("button", { name: "To: 2024" })).toBeOnTheScreen();
   expect(screen.getByText("Nothing in the list fits these filters")).toBeOnTheScreen();
+  expect(screen.queryByRole("header", { name: /^Magnitude [78]\./ })).toBeNull();
   await fireEvent.press(screen.getByRole("button", { name: "Clear filters" }));
   expect(screen.getByText(/^50 of 3,\d+ shown$/)).toBeOnTheScreen();
 });

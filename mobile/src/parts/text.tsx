@@ -24,6 +24,9 @@ const KINDS = {
   text: { en: [16, 24], my: [16, 29], th: [16, 27], isStrong: false, most: Infinity },
   leadStrong: { en: [18, 25], my: [18, 31], th: [18, 29], isStrong: false, most: Infinity },
   small: { en: [15, 22], my: [15, 27], th: [15, 25], isStrong: false, most: Infinity },
+  smallStrong: { en: [15, 22], my: [15, 27], th: [15, 25], isStrong: true, most: Infinity },
+  // The magnitude inside a ball, which grows as much.
+  ball: { en: [15, 20], my: [15, 24], th: [15, 22], isStrong: true, most: 1.8 },
   // Beside dots and lines. The layouts leave 18 pixels for a line.
   plot: { en: [12, 16], my: [12, 19], th: [12, 18], isStrong: false, most: 1.2 },
   plotStrong: { en: [12, 16], my: [12, 19], th: [12, 18], isStrong: true, most: 1.2 },

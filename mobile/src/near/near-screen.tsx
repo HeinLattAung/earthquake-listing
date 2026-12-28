@@ -1,22 +1,12 @@
 import LocateFixed from "lucide-react-native/icons/locate-fixed";
-import { type ReactNode, useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { Linking, View } from "react-native";
 import type { City } from "../../../src/core/cities.ts";
+import type { Catalogue } from "../../../src/core/catalogue.ts";
 import type { Earthquake } from "../../../src/core/earthquake.ts";
 import { turn } from "../../../src/core/geo.ts";
-import {
-  findAround,
-  type Found,
-  inOrder,
-  coverageOf,
-  isCovered,
-  type NearChoice,
-  nearestOf,
-  ORDERS,
-  RADII,
-} from "../../../src/core/near.ts";
+import { findAround, coverageOf, isCovered, type NearChoice, nearestOf, RADII } from "../../../src/core/near.ts";
 import { inPeriod, PERIODS } from "../../../src/core/period.ts";
-import type { Span } from "../../../src/features/plots/local-layout.ts";
 import { AlertsLink } from "../alerts/alerts-link.tsx";
 import { PLAIN } from "../colours.ts";
 import { useQuakes } from "../data/use-quakes.tsx";
@@ -25,33 +15,38 @@ import { Choice } from "../parts/choice.tsx";
 import { TownField } from "../parts/field.tsx";
 import { Labelled } from "../parts/labelled.tsx";
 import { Notice } from "../parts/notice.tsx";
-import { Screen } from "../parts/screen.tsx";
+import type { ScrollRef } from "../parts/screen.tsx";
 import { Phrases, Words } from "../parts/text.tsx";
-import { LocalPlot } from "../plots/axis-plot.tsx";
-import { Depth, DepthLegend } from "../quake/depth.tsx";
-import { QuakeDetails } from "../quake/quake-details.tsx";
-import { QuakeRow, rowStyles } from "../quake/quake-row.tsx";
-import { useSettings, useWords } from "../settings.tsx";
+import { useAroundLayout } from "../now/map-layout.ts";
+import { MapLegend } from "../now/map-legend.tsx";
+import { MapPage } from "../now/map-page.tsx";
+import { QuakeMap } from "../now/quake-map.tsx";
+import { QuakeTable } from "../now/quake-table.tsx";
+import { useOpen } from "../quake/use-open.ts";
+import { useSettings } from "../settings.tsx";
+import { lasting } from "../still.ts";
 import { appWords } from "../words.ts";
 import { useHere } from "./use-here.ts";
 
 const PAGE = 20;
 /** Above this the reader should know that the distances are rough. */
 const ROUGH_KM = 10;
-/** The map shows a little more than the circle. */
-const AROUND_CIRCLE = 1.16;
+const NONE: Catalogue = [];
 
+/** The surroundings of a town or of the reader. Until there is a place, the map shows the whole country. */
 export function NearScreen() {
   const { t, region, city: town, setCity } = useSettings();
   const { outline, towns } = coverageOf(region);
   const { loaded, now } = useQuakes();
   const { here, locate, switchOn, forget } = useHere();
+  const open = useOpen();
+  const scroller = useRef<ScrollRef>(null);
   // The town is "Your city", which the other screens use too.
-  const [choice, setChoice] = useState<Omit<NearChoice, "town">>({ radius: 100, period: "1y", order: "newest" });
+  const [choice, setChoice] = useState<Pick<NearChoice, "radius" | "period">>({ radius: 100, period: "1y" });
   const [length, setLength] = useState(PAGE);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [hasChanged, setHasChanged] = useState(false);
-  const { radius, period, order } = choice;
+  const { radius, period } = choice;
 
   const point = here.status === "found" ? here.point : null;
   /** The place everything is measured from. The reader's own location has a word instead of a name. */
@@ -62,18 +57,19 @@ export function NearScreen() {
   );
   // "Your city" can also be a town that is not covered.
   const isFar = place !== null && !isCovered(place, outline);
+  const centre = isFar ? null : place;
 
-  const catalogue = loaded?.catalogue;
+  const catalogue = loaded?.catalogue ?? NONE;
   const changedAt = loaded?.changedAt ?? now;
-  const found = useMemo(
-    () => (place && !isFar && catalogue ? findAround(inPeriod(catalogue, period, changedAt), place, radius) : []),
-    [place, isFar, catalogue, period, changedAt, radius],
-  );
+  const listed = useMemo(() => inPeriod(catalogue, period, changedAt), [catalogue, period, changedAt]);
+  const found = useMemo(() => (centre ? findAround(listed, centre, radius) : []), [listed, centre, radius]);
   const quakes = useMemo(() => found.map(({ quake }) => quake), [found]);
-  const listed = useMemo(() => inOrder(found, order), [found, order]);
-  const span = useMemo((): Span => ({ from: "period", period }), [period]);
-
-  if (!loaded) return <Screen top={<Words colour="soft">{t.common.loading}</Words>} />;
+  const away = useMemo(() => new Map(found.map(({ quake, km }) => [quake.id, km])), [found]);
+  const around = useMemo(
+    () => centre && { place: centre, city: centre, label: point ? t.near.yourPlace : undefined, within: radius },
+    [centre, point, radius, t],
+  );
+  const layout = useAroundLayout(region, centre ? quakes : listed, around);
 
   const latest = found[0];
   const nearest = nearestOf(found);
@@ -81,7 +77,8 @@ export function NearScreen() {
     0,
     quakes.findIndex((quake) => quake.id === selectedId),
   );
-  const marked = quakes[position];
+  const marked = quakes[position] ?? null;
+  const isLatest = marked === (latest?.quake ?? null);
   function change(changes: Partial<typeof choice>) {
     setChoice({ ...choice, ...changes });
     setLength(PAGE);
@@ -92,33 +89,69 @@ export function NearScreen() {
     const next = quakes[position + by];
     return next && (() => select(next));
   };
+  const [earlier, later] = [step(1), step(-1)];
+  const goUp = () => scroller.current?.scrollTo({ y: 0, animated: lasting(1) > 0 });
 
-  const name = place && !isFar ? t.town(place.name) : null;
+  const name = centre && t.town(centre.name);
   const wider = RADII.find((each) => each > radius);
 
+  if (!loaded) {
+    return (
+      <MapPage
+        layout={layout}
+        map={<QuakeMap layout={layout} marked={null} view="" fades={false} />}
+        top={<Words colour="soft">{t.common.loading}</Words>}
+      />
+    );
+  }
   return (
-    <Screen
+    <MapPage
+      scroller={scroller}
+      layout={layout}
+      map={
+        <QuakeMap
+          layout={layout}
+          marked={marked}
+          view={`${centre?.latitude} ${centre?.longitude} ${radius} ${period}`}
+          fades={hasChanged}
+          label={appWords[t.lang].mapAround}
+          onSelect={centre ? select : undefined}
+        />
+      }
       top={
         <>
           <View accessibilityLiveRegion="polite">
-            <Phrases kind="headline" accessibilityRole="header">
-              {!name
-                ? t.near.ask
-                : latest
-                  ? t.near.latest(name, t.page.km(latest.km))
-                  : t.near.none(name, radius, period)}
-            </Phrases>
-            <Phrases colour="soft" style={{ marginTop: 14 }}>
-              {!name ? t.near.askText : latest ? t.near.what(latest.quake, now) : t.near.noneText}
-            </Phrases>
-            {latest && nearest && (
-              <Phrases colour="soft">
-                {found.length === 1
-                  ? t.near.onlyOne(period)
-                  : nearest === latest
-                    ? t.near.alsoNearest(period)
-                    : t.near.nearest(nearest.quake, t.page.km(nearest.km), period)}
-              </Phrases>
+            {name && marked && !isLatest ? (
+              <>
+                <Phrases kind="headline" accessibilityRole="header">
+                  {t.describeQuake(marked)}
+                </Phrases>
+                <Phrases colour="soft" style={{ marginTop: 14 }}>
+                  {t.describeDetails(marked, centre)}
+                </Phrases>
+              </>
+            ) : (
+              <>
+                <Phrases kind="headline" accessibilityRole="header">
+                  {!name
+                    ? t.near.ask
+                    : latest
+                      ? t.near.latest(name, t.page.km(latest.km))
+                      : t.near.none(name, radius, period)}
+                </Phrases>
+                <Phrases colour="soft" style={{ marginTop: 14 }}>
+                  {!name ? t.near.askText : latest ? t.near.what(latest.quake, now) : t.near.noneText}
+                </Phrases>
+                {latest && nearest && (
+                  <Phrases colour="soft">
+                    {found.length === 1
+                      ? t.near.onlyOne(period)
+                      : nearest === latest
+                        ? t.near.alsoNearest(period)
+                        : t.near.nearest(nearest.quake, t.page.km(nearest.km), period)}
+                  </Phrases>
+                )}
+              </>
             )}
           </View>
           {name && !latest && wider && (
@@ -129,6 +162,19 @@ export function NearScreen() {
             >
               {t.near.wider(wider)}
             </Button>
+          )}
+          {marked && (
+            <View style={{ flexDirection: "row", flexWrap: "wrap", columnGap: 24, marginTop: 8 }}>
+              <Button isLink onPress={() => open(marked)}>
+                {t.common.open}
+              </Button>
+              <Button isOff={!earlier} onPress={earlier}>
+                {t.common.earlier}
+              </Button>
+              <Button isOff={!later} onPress={later}>
+                {t.common.later}
+              </Button>
+            </View>
           )}
         </>
       }
@@ -142,11 +188,20 @@ export function NearScreen() {
           town={point ? null : town}
           onChoose={(next) => {
             forget();
+            setSelectedId(null);
             setCity(next?.name ?? null);
             change({});
           }}
         />
-        <Button kind="outline" icon={LocateFixed} isWaiting={here.status === "waiting"} onPress={locate}>
+        <Button
+          kind="outline"
+          icon={LocateFixed}
+          isWaiting={here.status === "waiting"}
+          onPress={() => {
+            setSelectedId(null);
+            locate();
+          }}
+        >
           {t.near.locate}
         </Button>
         <Phrases kind="small" colour="soft">
@@ -192,88 +247,31 @@ export function NearScreen() {
         </View>
       )}
 
-      {place && marked && (
+      {marked && (
         <>
-          <LocalPlot
-            quakes={quakes}
-            centre={place}
-            reach={radius * AROUND_CIRCLE}
-            around={radius}
-            span={span}
-            view={`${place.latitude} ${place.longitude} ${radius} ${period}`}
-            label={t.near.map}
-            now={changedAt}
-            city={place}
-            cityLabel={point ? t.near.yourPlace : undefined}
-            marked={marked}
-            fades={hasChanged}
-            onSelect={select}
+          <MapLegend />
+          <QuakeTable
+            {...{ quakes, period, now, marked, away }}
+            city={null}
+            title={t.near.count(found.length, radius, period)}
+            rows={length}
+            onSelect={(quake) => {
+              select(quake);
+              // The map is above, and it shows what was touched.
+              goUp();
+            }}
           />
-          <QuakeDetails
-            quake={marked}
-            title={marked === latest?.quake ? t.now.theLatest : undefined}
-            city={place}
-            canOpen
-            onEarlier={step(1)}
-            onLater={step(-1)}
-          />
-          <DepthLegend />
-
-          <View style={{ marginTop: 32, marginBottom: 16, gap: 12 }}>
-            <Phrases kind="list" accessibilityRole="header">
-              {t.near.count(found.length, radius, period)}
-            </Phrases>
-            <Choice
-              label={t.history.order}
-              options={ORDERS.map((value) => ({ value, label: t.near.orders[value] }))}
-              value={order}
-              onChange={(order) => change({ order })}
-            />
-          </View>
+          {length < found.length && (
+            <Button kind="outline" style={{ marginTop: 16 }} onPress={() => setLength(length + PAGE)}>
+              {t.history.showMore(Math.min(PAGE, found.length - length))}
+            </Button>
+          )}
+          <Phrases kind="small" colour="soft" style={{ marginTop: 16, marginBottom: 8 }}>
+            {period === "all" ? t.common.incomplete : t.now.mostly}
+          </Phrases>
           <AlertsLink />
-          <View style={{ height: 16 }} />
-          {listed.slice(0, length).map((each) => (
-            <Row key={each.quake.id} {...each} />
-          ))}
-          <View style={{ borderTopWidth: 1, borderTopColor: PLAIN.line, paddingTop: 20, gap: 12 }}>
-            {length < found.length && (
-              <Button kind="outline" onPress={() => setLength(length + PAGE)}>
-                {t.history.showMore(Math.min(PAGE, found.length - length))}
-              </Button>
-            )}
-            <Phrases kind="small" colour="soft">
-              {period === "all" ? t.common.incomplete : t.now.mostly}
-            </Phrases>
-          </View>
         </>
       )}
-    </Screen>
-  );
-}
-
-/** The distance is what people look for here, so it is as large as the magnitude. */
-function Row({ quake, km }: Found) {
-  const t = useWords();
-  const day = t.formatDay(quake.time);
-  return (
-    <QuakeRow
-      quake={quake}
-      details={[`${t.page.km(km)} ${t.near.away}`, day, t.depthOf(quake.depth)]}
-      side={
-        <View style={{ flexDirection: "row", alignItems: "baseline", gap: 4 }}>
-          <Words kind="list">{t.number(Math.round(km))}</Words>
-          <Words kind="small" colour="soft">
-            {t.near.km}
-          </Words>
-        </View>
-      }
-    >
-      <View style={rowStyles.facts}>
-        <Words kind="small" colour="soft">
-          {day}
-        </Words>
-        <Depth depth={quake.depth} isSmall />
-      </View>
-    </QuakeRow>
+    </MapPage>
   );
 }

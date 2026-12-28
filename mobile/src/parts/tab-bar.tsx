@@ -3,19 +3,26 @@ import Activity from "lucide-react-native/icons/activity";
 import Clock from "lucide-react-native/icons/clock";
 import MapPin from "lucide-react-native/icons/map-pin";
 import Shield from "lucide-react-native/icons/shield";
-import { Pressable, StyleSheet, View } from "react-native";
+import { Animated, Pressable, StyleSheet } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { PLAIN } from "../colours.ts";
+import { useOpening } from "../intro/opening.ts";
 import { useWords } from "../settings.tsx";
 import { Words } from "./text.tsx";
 
 const ICONS = { index: Activity, near: MapPin, history: Clock, safety: Shield };
 type Page = keyof typeof ICONS;
 
-/** The same bar as on the website. White on every screen: red belongs to the earthquake, not to the menu. */
+const HEIGHT = 64;
+const GAP = 10;
+/** The bar floats over the end of every screen, so that must leave this much free. */
+export const useBarSpace = () => useSafeAreaInsets().bottom + GAP + HEIGHT + 16;
+
+/** The pages of the website. White on every screen: red belongs to the earthquake, not to the menu. */
 export function TabBar({ state, emitter, navigateToTab }: BottomTabBarProps) {
   const { site } = useWords();
   const insets = useSafeAreaInsets();
+  const open = useOpening();
   const labels: Record<Page, string> = {
     index: site.now,
     near: site.near,
@@ -23,9 +30,17 @@ export function TabBar({ state, emitter, navigateToTab }: BottomTabBarProps) {
     safety: site.safety,
   };
   return (
-    <View
+    <Animated.View
       accessibilityRole="tablist"
-      style={[styles.bar, { paddingBottom: insets.bottom, paddingLeft: insets.left, paddingRight: insets.right }]}
+      style={[
+        styles.bar,
+        {
+          bottom: insets.bottom + GAP,
+          left: insets.left + 12,
+          right: insets.right + 12,
+          transform: [{ translateY: open.interpolate({ inputRange: [0, 1], outputRange: [HEIGHT + 80, 0] }) }],
+        },
+      ]}
     >
       {state.routes.map((route, i) => {
         const page = route.name as Page;
@@ -43,13 +58,14 @@ export function TabBar({ state, emitter, navigateToTab }: BottomTabBarProps) {
             }}
             style={({ pressed }) => [
               styles.page,
-              { borderTopColor: isCurrent ? PLAIN.ink : "transparent" },
               pressed && { backgroundColor: PLAIN.press },
+              isCurrent && { backgroundColor: PLAIN.ink },
             ]}
           >
-            <Icon size={20} color={PLAIN.ink} />
+            <Icon size={20} color={isCurrent ? PLAIN.page : PLAIN.ink} />
             <Words
               kind={isCurrent ? "barStrong" : "bar"}
+              colour={isCurrent ? "page" : "ink"}
               numberOfLines={1}
               adjustsFontSizeToFit
               minimumFontScale={0.75}
@@ -59,11 +75,27 @@ export function TabBar({ state, emitter, navigateToTab }: BottomTabBarProps) {
           </Pressable>
         );
       })}
-    </View>
+    </Animated.View>
   );
 }
 
 const styles = StyleSheet.create({
-  bar: { flexDirection: "row", backgroundColor: PLAIN.page, borderTopWidth: 1, borderTopColor: PLAIN.control },
-  page: { flex: 1, minHeight: 60, marginTop: -1, borderTopWidth: 3, alignItems: "center", justifyContent: "center" },
+  bar: {
+    position: "absolute",
+    flexDirection: "row",
+    minHeight: HEIGHT,
+    padding: 4,
+    borderRadius: HEIGHT / 2,
+    borderWidth: 1,
+    borderColor: PLAIN.control,
+    backgroundColor: PLAIN.page,
+  },
+  page: {
+    flex: 1,
+    minHeight: 54,
+    paddingHorizontal: 4,
+    borderRadius: 27,
+    alignItems: "center",
+    justifyContent: "center",
+  },
 });
