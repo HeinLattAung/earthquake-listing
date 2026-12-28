@@ -5,8 +5,7 @@ import { Notice } from "../../components/ui/notice.tsx";
 import { TextField } from "../../components/ui/field.tsx";
 import { useRegion, useWords } from "../../components/words.tsx";
 import { byLetter, type Country, findCountries } from "../../core/find-countries.ts";
-import { rememberSite } from "../../words/chosen-site.ts";
-import { pathIn } from "../../words/langs.ts";
+import { pathIn, siteName } from "../../words/langs.ts";
 
 export function CountryList({ countries }: { countries: readonly Country[] }) {
   const t = useWords();
@@ -60,7 +59,8 @@ function Row({ country: { id, name, strongest } }: { country: Country }) {
     // A full page load: another country is another site, with its own title and icon on the home screen.
     <a
       href={pathIn(site, "/")}
-      onClick={() => rememberSite(site)}
+      // Remembered from now on, see earlyScript.
+      data-site={siteName(site)}
       aria-current={isCurrent ? "true" : undefined}
       className="flex min-h-11 items-baseline justify-between gap-4 px-2 py-2.5 transition-colors hover:bg-hover active:bg-press"
     >

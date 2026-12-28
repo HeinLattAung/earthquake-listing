@@ -3,8 +3,7 @@
 import { cn } from "cn";
 import { Activity, Clock, Globe, MapPin } from "lucide-react";
 import Link from "next/link";
-import { rememberSite } from "../words/chosen-site.ts";
-import { LANG_NAMES, type Lang, langsOf, pathIn } from "../words/langs.ts";
+import { LANG_NAMES, type Lang, langsOf, pathIn, siteName } from "../words/langs.ts";
 import { useRegion, useWords } from "./words.tsx";
 
 type SiteHeaderProps = {
@@ -108,10 +107,11 @@ function LanguageLink({ other, path, query, className }: LanguageLinkProps) {
       href={query ? `${otherPath}?${query}` : otherPath}
       lang={other}
       hrefLang={other}
+      // Remembered from now on, see earlyScript.
+      data-site={siteName({ lang: other, region: region.id })}
       // The filters and the selection come along.
       onClick={(event) => {
         event.currentTarget.href = otherPath + location.search;
-        rememberSite({ lang: other, region: region.id });
       }}
       // One word is not worth a whole font. Burmese has a small file for it, and every device can write Thai.
       className={cn(

@@ -3,8 +3,11 @@ import { Archivo } from "next/font/google";
 import type { ReactNode } from "react";
 import { preload } from "react-dom";
 import { KeepAlerts } from "../../features/alerts/keep-alerts.tsx";
+import { earlyScript } from "../../features/early-touches/early-script.ts";
+import { EarlyTouches } from "../../features/early-touches/early-touches.tsx";
 import { RegionPage } from "../../features/regions/region-page.tsx";
 import { allSites, siteOf, type SiteParams } from "../../regions/sites.ts";
+import { CHOSEN_SITE } from "../../words/chosen-site.ts";
 import { type Lang, pathIn } from "../../words/langs.ts";
 import "../globals.css";
 
@@ -15,6 +18,8 @@ const FONTS: Partial<Record<Lang, string>> = {
   my: "/fonts/noto-sans-myanmar-1.woff2",
   th: "/fonts/noto-sans-thai-1.woff2",
 };
+
+const EARLY_SCRIPT = earlyScript(CHOSEN_SITE);
 
 type Props = { children: ReactNode; params: Promise<SiteParams> };
 
@@ -47,9 +52,11 @@ export default async function Layout({ children, params }: Props) {
   return (
     <html lang={lang} className={archivo.variable}>
       <body>
+        <script dangerouslySetInnerHTML={{ __html: EARLY_SCRIPT }} />
         <RegionPage id={region.id} lang={lang}>
           {children}
           <KeepAlerts />
+          <EarlyTouches />
         </RegionPage>
       </body>
     </html>
