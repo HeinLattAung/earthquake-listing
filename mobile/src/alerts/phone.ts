@@ -4,7 +4,7 @@ import type { Address } from "../../../src/data/alerts.ts";
 import type { Words } from "../../../src/words/en.ts";
 
 /** The server sends to this name. Android lists it in the settings of the app. */
-const CHANNEL = "earthquakes";
+export const CHANNEL = "earthquakes";
 
 /** Expo Go stops with an error as soon as this library is loaded, and an iPhone uses the website. */
 export const hasMessages = () => Platform.OS === "android" && !isRunningInExpoGo();

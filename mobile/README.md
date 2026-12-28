@@ -14,10 +14,19 @@ It runs inside Expo Go, which Expo installs in the emulator by itself. Only noti
 
 ```sh
 npx expo prebuild -p android
-cd android && ./gradlew assembleRelease
+cd android && ./gradlew assembleRelease -PreactNativeArchitectures=armeabi-v7a,arm64-v8a
 ```
 
 The file is then in `android/app/build/outputs/apk/release`. For real notifications, `google-services.json` from Firebase must be in this folder before `prebuild`, and the [server](../server/README.md) must run. The folder `android` is made again each time, so never change anything in it.
+
+## A release
+
+1. Raise `version` and `android.versionCode` in `app.json`.
+2. Put `google-services.json` into this folder. Without it, nobody can turn on notifications.
+3. Build as above. Gradle needs `JAVA_HOME`, for example `/Applications/Android Studio.app/Contents/jbr/Contents/Home`.
+4. `apksigner verify --print-certs` must show `CN=Quakes by Country` and the SHA-256 that begins with `8b901295` and ends with `ea30af12`.
+
+`plugins/with-signing.js` signs with the key in `signing/`, which git ignores. **Keep a copy of that folder somewhere safe.** Android only installs an update that has the same key. Without the folder, the build takes a test key that everybody has, and such a file must never be given to others.
 
 - `src/app`: the screens. The name of a file is its address.
 - `src/now`: the first screen. `src/near`, `src/history` and `src/safety`: the others. `src/quake`: the page of one earthquake, and what every list shows. `src/plots`: the pictures. `src/parts`: text, header, bar, fields with their sheets, and other shared parts.

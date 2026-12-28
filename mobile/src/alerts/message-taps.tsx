@@ -4,7 +4,7 @@ import { Linking } from "react-native";
 import { langsOf, siteName } from "../../../src/words/langs.ts";
 import { useRegion } from "../settings.tsx";
 import { SITE } from "../site.ts";
-import { hasMessages, library } from "./phone.ts";
+import { CHANNEL, hasMessages, library } from "./phone.ts";
 
 if (hasMessages()) {
   library().setNotificationHandler({
@@ -15,6 +15,15 @@ if (hasMessages()) {
       shouldPlaySound: true,
       shouldSetBadge: false,
     }),
+  });
+  // While the app is open, the library drops what comes from our server, so the app shows it itself. The same name
+  // lets a correction replace the first message.
+  library().addNotificationReceivedListener(({ request: { identifier, content, trigger } }) => {
+    if (!trigger || !("type" in trigger) || trigger.type !== "push") return;
+    const { title, body, data } = content;
+    void library()
+      .scheduleNotificationAsync({ identifier, content: { title, body, data }, trigger: { channelId: CHANNEL } })
+      .catch((error: unknown) => console.error("A message could not be shown:", error));
   });
 }
 

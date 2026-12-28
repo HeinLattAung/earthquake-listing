@@ -1,9 +1,14 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { getCurrentPositionAsync, getProviderStatusAsync, requestForegroundPermissionsAsync } from "expo-location";
+import {
+  enableNetworkProviderAsync,
+  getCurrentPositionAsync,
+  getProviderStatusAsync,
+  requestForegroundPermissionsAsync,
+} from "expo-location";
 import { getLocales } from "expo-localization";
 import { router } from "expo-router";
 import { act, cleanup, fireEvent, renderRouter, screen } from "expo-router/testing-library";
-import { Share, StyleSheet } from "react-native";
+import { Linking, Share, StyleSheet } from "react-native";
 import type { Earthquake } from "../../src/core/earthquake.ts";
 import { layoutAxis } from "../../src/features/plots/axis-layout.ts";
 import type { Dot } from "../../src/features/plots/plot.ts";
@@ -13,10 +18,11 @@ import { pathsOf } from "../src/plots/dots.tsx";
 
 jest.mock("expo-location", () => ({
   Accuracy: { Low: 2, High: 4 },
-  getProviderStatusAsync: jest.fn(async () => ({ networkAvailable: true })),
+  getProviderStatusAsync: jest.fn(async () => ({ locationServicesEnabled: true, networkAvailable: true })),
   requestForegroundPermissionsAsync: jest.fn(async () => ({ granted: true })),
   getLastKnownPositionAsync: jest.fn(async () => null),
   getCurrentPositionAsync: jest.fn(),
+  enableNetworkProviderAsync: jest.fn(),
 }));
 jest.mock("expo-localization", () => ({ getLocales: jest.fn(() => [{ languageCode: "en" }]) }));
 
@@ -235,20 +241,51 @@ it("uses the location only when asked, and does not save it", async () => {
   await fireEvent.press(screen.getByRole("button", { name: "Use my location" }));
   expect(await screen.findByText("Your location is only known to about 30 km")).toBeOnTheScreen();
   expect(getCurrentPositionAsync).toHaveBeenLastCalledWith(expect.objectContaining({ accuracy: 2 }));
-  // Without Wi-Fi and phone masts, only satellites are left.
-  jest.mocked(getProviderStatusAsync).mockResolvedValueOnce({ networkAvailable: false } as never);
   isAt(51.5, 0);
   await fireEvent.press(screen.getByRole("button", { name: "Use my location" }));
   expect(await screen.findByText("You seem to be far from Myanmar")).toBeOnTheScreen();
-  expect(getCurrentPositionAsync).toHaveBeenLastCalledWith(expect.objectContaining({ accuracy: 4 }));
 });
 
-it("says what to do when the location is refused", async () => {
+it("opens the settings when the location is refused", async () => {
+  const settings = jest.spyOn(Linking, "openSettings").mockResolvedValue();
   jest.mocked(requestForegroundPermissionsAsync).mockResolvedValueOnce({ granted: false } as never);
   await open(quiet, "/near");
   await fireEvent.press(await screen.findByRole("button", { name: "Use my location" }));
   expect(await screen.findByText("Your location is not available")).toBeOnTheScreen();
-  expect(screen.getByText("The phone did not share it. Choose the nearest town instead.")).toBeOnTheScreen();
+  expect(screen.getByText(/^This app may not use it/)).toBeOnTheScreen();
+  await fireEvent.press(screen.getByRole("link", { name: "Open settings" }));
+  expect(settings).toHaveBeenCalledTimes(1);
+});
+
+it.each([
+  ["location", { locationServicesEnabled: false, networkAvailable: false }],
+  ["Location Accuracy", { locationServicesEnabled: true, networkAvailable: false }],
+])("offers to switch on %s, and then finds the place", async (_, status) => {
+  jest.mocked(getProviderStatusAsync).mockResolvedValueOnce(status as never);
+  await open(quiet, "/near");
+  await fireEvent.press(await screen.findByRole("button", { name: "Use my location" }));
+  const button = await screen.findByRole("button", { name: "Turn on location" });
+  jest.mocked(enableNetworkProviderAsync).mockRejectedValueOnce(new Error("The reader said no"));
+  await fireEvent.press(button);
+  expect(screen.getByText(/is switched off/)).toBeOnTheScreen();
+  jest.mocked(enableNetworkProviderAsync).mockResolvedValueOnce();
+  isAt(16.95, 95.62);
+  await fireEvent.press(button);
+  expect(await screen.findByRole("header", { name: /near you was 0 km away$/ })).toBeOnTheScreen();
+});
+
+it("says so when the phone finds nothing", async () => {
+  await open(quiet, "/near");
+  const button = await screen.findByRole("button", { name: "Use my location" });
+  jest.mocked(getCurrentPositionAsync).mockRejectedValueOnce(new Error("Current location is unavailable"));
+  await fireEvent.press(button);
+  expect(await screen.findByText(/^The phone could not find it/)).toBeOnTheScreen();
+  // No answer at all.
+  jest.mocked(getCurrentPositionAsync).mockImplementationOnce(() => new Promise(() => {}));
+  await fireEvent.press(button);
+  expect(screen.queryByText(/^The phone could not find it/)).toBeNull();
+  await act(() => jest.advanceTimersByTimeAsync(21_000));
+  expect(screen.getByText(/^The phone could not find it/)).toBeOnTheScreen();
 });
 
 it("filters all earthquakes since 1900", async () => {

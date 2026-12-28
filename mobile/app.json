@@ -3,7 +3,7 @@
     "name": "Quakes by Country",
     "slug": "quakesbycountry",
     "scheme": "quakesbycountry",
-    "version": "0.1.0",
+    "version": "1.0.0",
     "orientation": "default",
     "userInterfaceStyle": "light",
     "icon": "./assets/images/icon.png",
@@ -13,6 +13,7 @@
     },
     "android": {
       "package": "app.vercel.quakesbycountry",
+      "versionCode": 1,
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/icon-android.png",
         "backgroundColor": "#123c46"
@@ -23,6 +24,7 @@
         "android.permission.WRITE_EXTERNAL_STORAGE"]
     },
     "plugins": [
+      "./plugins/with-signing.js",
       "expo-router",
       "expo-font",
       "expo-localization",

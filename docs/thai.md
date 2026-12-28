@@ -313,18 +313,21 @@ On the website it is only in English. The app shows its search in Thai, with the
 
 ## Only in the app
 
-| English                                                                                           | Thai                                                                 |
-| ------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| Close                                                                                             | ปิด                                                                   |
-| Back                                                                                              | กลับ                                                                  |
-| No city                                                                                           | ไม่เลือกเมือง                                                           |
-| The phone did not share it. Choose the nearest town instead.                                      | โทรศัพท์ไม่ได้ให้ตำแหน่ง เลือกเมืองที่ใกล้ที่สุดแทน                                |
-| This list only has earthquakes in and around Thailand. You can choose another country at the top. | รายการนี้มีเฉพาะแผ่นดินไหวในประเทศไทยและบริเวณใกล้เคียง เลือกประเทศอื่นได้ที่ด้านบน |
-| Loading your country                                                                              | กำลังโหลดประเทศของคุณ                                                  |
-| Choose your country                                                                               | เลือกประเทศของคุณ                                                      |
-| You can change it later at the top of the screen.                                                 | เปลี่ยนภายหลังได้ที่ด้านบนของหน้าจอ                                          |
-| Your country could not be loaded                                                                  | โหลดประเทศของคุณไม่สำเร็จ                                               |
-| Loading Japan                                                                                     | กำลังโหลด Japan                                                       |
-| Japan could not be loaded                                                                         | โหลด Japan ไม่สำเร็จ                                                   |
-| This advice is not available in Thai yet                                                          | ยังไม่มีคำแนะนำนี้เป็นภาษาไทย                                              |
-| Below are the pictures, and the advice in English only.                                           | ด้านล่างมีภาพประกอบ และข้อความเป็นภาษาอังกฤษเท่านั้น                          |
+| English                                                                                                       | Thai                                                                                   |
+| ------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| Close                                                                                                         | ปิด                                                                                     |
+| Back                                                                                                          | กลับ                                                                                    |
+| No city                                                                                                       | ไม่เลือกเมือง                                                                             |
+| This app may not use it. Allow Location in the settings, then try again, or choose the nearest town.          | แอปนี้ไม่ได้รับอนุญาตให้ใช้ตำแหน่ง อนุญาตในการตั้งค่าแล้วลองอีกครั้ง หรือเลือกเมืองที่ใกล้ที่สุด                 |
+| Location, or the phone's Location Accuracy, is switched off. Turn it on, or choose the nearest town.          | ตำแหน่งหรือ Location Accuracy ของโทรศัพท์ปิดอยู่ เปิดใช้งาน หรือเลือกเมืองที่ใกล้ที่สุด                  |
+| The phone could not find it. Check that Wi-Fi or mobile data is on and try again, or choose the nearest town. | โทรศัพท์หาตำแหน่งไม่พบ ตรวจสอบว่าเปิด Wi-Fi หรืออินเทอร์เน็ตมือถืออยู่แล้วลองอีกครั้ง หรือเลือกเมืองที่ใกล้ที่สุด |
+| Turn on location                                                                                              | เปิดตำแหน่ง                                                                              |
+| This list only has earthquakes in and around Thailand. You can choose another country at the top.             | รายการนี้มีเฉพาะแผ่นดินไหวในประเทศไทยและบริเวณใกล้เคียง เลือกประเทศอื่นได้ที่ด้านบน                   |
+| Loading your country                                                                                          | กำลังโหลดประเทศของคุณ                                                                    |
+| Choose your country                                                                                           | เลือกประเทศของคุณ                                                                        |
+| You can change it later at the top of the screen.                                                             | เปลี่ยนภายหลังได้ที่ด้านบนของหน้าจอ                                                            |
+| Your country could not be loaded                                                                              | โหลดประเทศของคุณไม่สำเร็จ                                                                 |
+| Loading Japan                                                                                                 | กำลังโหลด Japan                                                                         |
+| Japan could not be loaded                                                                                     | โหลด Japan ไม่สำเร็จ                                                                     |
+| This advice is not available in Thai yet                                                                      | ยังไม่มีคำแนะนำนี้เป็นภาษาไทย                                                                |
+| Below are the pictures, and the advice in English only.                                                       | ด้านล่างมีภาพประกอบ และข้อความเป็นภาษาอังกฤษเท่านั้น                                            |

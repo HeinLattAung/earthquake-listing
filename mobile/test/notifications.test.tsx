@@ -13,6 +13,8 @@ jest.mock("expo-notifications", () => ({
   getDevicePushTokenAsync: jest.fn(async () => ({ type: "android", data: "phone:1" })),
   unregisterForNotificationsAsync: jest.fn(async () => {}),
   setNotificationHandler: jest.fn(),
+  addNotificationReceivedListener: jest.fn(),
+  scheduleNotificationAsync: jest.fn(async () => ""),
   useLastNotificationResponse: jest.fn(() => null),
   clearLastNotificationResponse: jest.fn(),
 }));
@@ -80,6 +82,30 @@ it("leads to the settings when notifications are blocked", async () => {
   await renderRouter("./src/app", { initialUrl: "/notifications" });
   expect(await screen.findByRole("link", { name: "Open settings" })).toBeOnTheScreen();
   expect(screen.queryByRole("button", { name: "Turn on notifications" })).toBeNull();
+});
+
+it("shows a message that arrives while the app is open, once", async () => {
+  jest.isolateModules(() => void require("../src/alerts/message-taps.tsx"));
+  const receive = library.addNotificationReceivedListener.mock.calls.at(-1)![0];
+  const content = {
+    title: "Magnitude 5.0",
+    body: "Near Mandalay",
+    data: { path: "/earthquake/us1" },
+    sound: "default",
+  };
+  const arrive = (trigger: object) => receive({ request: { identifier: "us1", content, trigger } } as never);
+  arrive({ type: "push" });
+  // What the app shows itself arrives here too.
+  arrive({ type: "channel", channelId: "earthquakes" });
+  expect(library.scheduleNotificationAsync.mock.calls).toEqual([
+    [
+      {
+        identifier: "us1",
+        content: { title: "Magnitude 5.0", body: "Near Mandalay", data: { path: "/earthquake/us1" } },
+        trigger: { channelId: "earthquakes" },
+      },
+    ],
+  ]);
 });
 
 it("opens the earthquake of a touched notification, and nothing else", async () => {

@@ -164,7 +164,10 @@ The examples use the Mandalay earthquake of 2025. The other numbers are made up.
 | This advice is not available in Burmese yet | ဤအကြံပြုချက်များကို မြန်မာဘာသာဖြင့် မရသေးပါ |
 | Below are the pictures, and the advice in English only. | အောက်တွင် ပုံများနှင့် အင်္ဂလိပ်ဘာသာဖြင့်သာ ပြထားပါသည်။ |
 | UNICEF's advice in Burmese | UNICEF ၏ မြန်မာဘာသာ အကြံပြုချက်များ |
-| The phone did not share it. Choose the nearest town instead. | ဖုန်းက တည်နေရာကို မပေးပါ။ အနီးဆုံးမြို့ကို ရွေးပါ။ |
+| This app may not use it. Allow Location in the settings, then try again, or choose the nearest town. | ဤအက်ပ်ကို တည်နေရာ သုံးခွင့် မပေးထားပါ။ ဆက်တင်များတွင် ခွင့်ပြုပြီး ထပ်စမ်းပါ။ သို့မဟုတ် အနီးဆုံးမြို့ကို ရွေးပါ။ |
+| Location, or the phone's Location Accuracy, is switched off. Turn it on, or choose the nearest town. | ဖုန်း၏ တည်နေရာ သို့မဟုတ် Location Accuracy ကို ပိတ်ထားပါသည်။ ဖွင့်ပါ။ သို့မဟုတ် အနီးဆုံးမြို့ကို ရွေးပါ။ |
+| The phone could not find it. Check that Wi-Fi or mobile data is on and try again, or choose the nearest town. | ဖုန်းက တည်နေရာကို ရှာမတွေ့ပါ။ Wi-Fi သို့မဟုတ် မိုဘိုင်းဒေတာ ဖွင့်ထားခြင်း ရှိမရှိ စစ်ပြီး ထပ်စမ်းပါ။ သို့မဟုတ် အနီးဆုံးမြို့ကို ရွေးပါ။ |
+| Turn on location | တည်နေရာ ဖွင့်ရန် |
 | This list only has earthquakes in and around Myanmar. You can choose another country at the top. | ဤစာရင်းတွင် မြန်မာနိုင်ငံနှင့် အနီးတစ်ဝိုက်ရှိ ငလျင်များသာ ပါပါသည်။ အပေါ်တွင် အခြားနိုင်ငံကို ရွေးနိုင်ပါသည်။ |
 | Loading your country | သင့်နိုင်ငံကို ဖွင့်နေပါသည် |
 | Choose your country | သင့်နိုင်ငံကို ရွေးပါ |

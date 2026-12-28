@@ -1,5 +1,6 @@
 import {
   Accuracy,
+  enableNetworkProviderAsync,
   getCurrentPositionAsync,
   getLastKnownPositionAsync,
   getProviderStatusAsync,
@@ -9,30 +10,34 @@ import { useRef, useState } from "react";
 import type { Point } from "../../../src/core/earthquake.ts";
 
 type Here =
-  | { status: "unused" | "waiting" | "failed" }
+  | { status: "unused" | "waiting" }
+  /** The app may not know it, the phone has it switched off, or the phone did not find it. */
+  | { status: "refused" | "off" | "failed" }
   /** `rough` is how far off it can be, in kilometres. */
   | { status: "found"; point: Point; rough: number };
 
 const PATIENCE = 20_000;
 const FRESH_FOR = 300_000;
+/** When nothing newer can be found. */
+const USABLE_FOR = 3_600_000;
 
 const wait = (time: number) => new Promise<null>((resolve) => setTimeout(() => resolve(null), time));
 
-/** A town is close enough, so Wi-Fi and phone masts will do. Where those are switched off, only satellites are left. */
-async function locateNow() {
-  const { networkAvailable } = await getProviderStatusAsync();
-  return getCurrentPositionAsync({
-    accuracy: networkAvailable === false ? Accuracy.High : Accuracy.Low,
-    // Otherwise Android first asks people to share location data with Google.
-    mayShowUserSettingsDialog: false,
-  });
-}
-
+/**
+ * A town is close enough, so the app only asks for the approximate location. For that Android uses Wi-Fi and phone
+ * masts and never satellites, so without its "Location Accuracy" there is nothing to wait for.
+ */
 async function ask(): Promise<Here> {
   const { granted } = await requestForegroundPermissionsAsync();
-  if (!granted) return { status: "failed" };
+  if (!granted) return { status: "refused" };
+  const { locationServicesEnabled, networkAvailable } = await getProviderStatusAsync();
+  if (!locationServicesEnabled) return { status: "off" };
   const recent = await getLastKnownPositionAsync({ maxAge: FRESH_FOR });
-  const position = recent ?? (await Promise.race([locateNow(), wait(PATIENCE)]));
+  if (!recent && networkAvailable === false) return { status: "off" };
+  const position =
+    recent ??
+    (await Promise.race([getCurrentPositionAsync({ accuracy: Accuracy.Low }).catch(() => null), wait(PATIENCE)])) ??
+    (await getLastKnownPositionAsync({ maxAge: USABLE_FOR }));
   if (!position) return { status: "failed" };
   const { latitude, longitude, accuracy } = position.coords;
   return { status: "found", point: { latitude, longitude }, rough: (accuracy ?? 0) / 1000 };
@@ -51,9 +56,18 @@ export function useHere() {
       .catch((): Here => ({ status: "failed" }))
       .then((found) => own === latest.current && setHere(found));
   }
+  /** Android asks whether to switch on what is missing. */
+  function switchOn() {
+    const own = latest.current;
+    enableNetworkProviderAsync().then(
+      () => own === latest.current && locate(),
+      // The reader said no, and the message is still there.
+      () => {},
+    );
+  }
   function forget() {
     latest.current++;
     setHere({ status: "unused" });
   }
-  return { here, locate, forget };
+  return { here, locate, switchOn, forget };
 }

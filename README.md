@@ -2,7 +2,7 @@
 
 **Was that an earthquake, where, and how strong?** The latest earthquakes in and near any country, and those since 1900. It began with Myanmar, in Burmese and English.
 
-[Open the site](https://quakesbycountry.vercel.app) · [Burmese](https://quakesbycountry.vercel.app/my)
+[Open the site](https://quakesbycountry.vercel.app) · [Burmese](https://quakesbycountry.vercel.app/my) · [Android app](https://github.com/HeinLattAung/myanmarquakes/releases/latest)
 
 ![The main screen: the latest earthquake in one sentence, then a map of Myanmar beside a timeline of ten years](docs/images/main.webp)
 

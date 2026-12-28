@@ -4,3 +4,5 @@ dist/
 expo-env.d.ts
 /ios/
 /android/
+# The key that signs the app. Without it nobody can update an installed app, so keep a copy somewhere safe.
+/signing/

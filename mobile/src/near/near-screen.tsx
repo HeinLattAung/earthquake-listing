@@ -1,6 +1,6 @@
 import LocateFixed from "lucide-react-native/icons/locate-fixed";
 import { type ReactNode, useMemo, useState } from "react";
-import { View } from "react-native";
+import { Linking, View } from "react-native";
 import type { City } from "../../../src/core/cities.ts";
 import type { Earthquake } from "../../../src/core/earthquake.ts";
 import { turn } from "../../../src/core/geo.ts";
@@ -45,7 +45,7 @@ export function NearScreen() {
   const { t, region, city: town, setCity } = useSettings();
   const { outline, towns } = coverageOf(region);
   const { loaded, now } = useQuakes();
-  const { here, locate, forget } = useHere();
+  const { here, locate, switchOn, forget } = useHere();
   // The town is "Your city", which the other screens use too.
   const [choice, setChoice] = useState<Omit<NearChoice, "town">>({ radius: 100, period: "1y", order: "newest" });
   const [length, setLength] = useState(PAGE);
@@ -153,7 +153,19 @@ export function NearScreen() {
           {t.near.privacy}
         </Phrases>
       </View>
-      {here.status === "failed" && <Notice title={t.near.failed}>{appWords[t.lang].noLocation}</Notice>}
+      {(here.status === "refused" || here.status === "off" || here.status === "failed") && (
+        <Notice title={t.near.failed}>{appWords[t.lang].noLocation[here.status]}</Notice>
+      )}
+      {(here.status === "refused" || here.status === "off") && (
+        <Button
+          kind="outline"
+          isLink={here.status === "refused"}
+          style={{ marginTop: 16, marginBottom: 20, alignSelf: "flex-start" }}
+          onPress={here.status === "off" ? switchOn : () => void Linking.openSettings()}
+        >
+          {here.status === "off" ? appWords[t.lang].switchOn : t.alerts.settings}
+        </Button>
+      )}
       {isFar && <Notice title={t.near.far}>{appWords[t.lang].far(t.country)}</Notice>}
       {here.status === "found" && !isFar && here.rough > ROUGH_KM && (
         <Notice title={t.near.rough(Math.round(here.rough))}>{t.near.roughText}</Notice>

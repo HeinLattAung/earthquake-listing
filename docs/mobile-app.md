@@ -1,6 +1,6 @@
 # Plan: the Android app
 
-**Status: steps 1 to 5 are ready to look at.** The server of step 5 is online, the page on the website and the app are not. Written and started on 2026-12-27. One step at a time, as with the [website](new-features.md): check it, show the result, get approval, continue.
+**Status: version 1.0.0 is published** on [GitHub](https://github.com/HeinLattAung/myanmarquakes/releases) since 2026-12-28. Written and started on 2026-12-27. One step at a time, as with the [website](new-features.md): check it, show the result, get approval, continue.
 
 **Decided on 2026-12-27: the app is for Android, and iPhones use the website.** Everything stays at $0. On iPhone, notifications come from the website after it is added to the home screen.
 
@@ -89,7 +89,7 @@ Ready to look at, in the Android emulator.
 Ready to look at, in the Android emulator.
 
 - **Near me:** choose any town or use your location. It says how far away the latest and the nearest earthquakes were, with a map, a circle of 50, 100 or 200 km, and a list by date, distance or magnitude. The town you choose is also "Your city" on the other screens.
-- **Your location** is asked for only when you press the button. It stays in the memory of the app and is never saved or sent by it.
+- **Your location** is asked for only when you press the button. It stays in the memory of the app and is never saved or sent by it. The app only asks for the approximate location. Android never uses satellites for that, so the phone's Location Accuracy must be on; if it is off, a button opens Android's own question to switch it on. Found on a real phone on 2026-12-28, where the app only said that the location is not available.
 - **History:** all earthquakes since 1900, by town, years, magnitude and depth, with the picture, the list and the table of decades. Now and the page of an earthquake have links to it, and "back" returns to where you were.
 - Everything works from the list inside the app. Nothing more is downloaded.
 - Found in the emulator and fixed: the first touch on a town only closed the keyboard; the location was not found on a phone without Google's location help; and years broke in the middle in the Burmese table.
@@ -111,7 +111,7 @@ Ready to look at, in the Android emulator.
 
 ### 5. Notifications
 
-The server is **online since 2026-12-27.** The page on the website waits for "publish", and Android waits for the Firebase project, see below.
+The server is **online since 2026-12-27.** The page on the website is live since the same day, and the Android app is connected since 2026-12-28.
 
 - **A new page, "Notifications",** on the website and in the app, with a bell button on Now and Near me. You choose a town, 50, 100 or 200 km or the whole country, and magnitude 4, 5 or 6 or more. The first notification comes at once, so you see that it works.
 - The page says in bold that notifications come after the shaking, not before.
@@ -123,7 +123,7 @@ The server is **online since 2026-12-27.** The page on the website waits for "pu
 - **Tried online:** the check of USGS runs every minute. A made-up earthquake reached a real Chrome in 2 seconds, and only our own pages may subscribe.
 - **Computing time online:** Cloudflare allows 10 milliseconds. The check took 2 to 4, a group of 8 people 4 to 8. Turning notifications on took 2 to 13, and nothing was refused.
 - **The first app of our own** (33 MB) was built on this Mac and runs in the emulator. Android only offers the approximate location, and the app opens in airplane mode with its last list.
-- **Not checked:** a message to the Android app, which needs the Firebase project; an iPhone; a real phone; phones without Google Play services, where the app cannot get messages; many people at once on the online server; a screen reader. The new Burmese sentences are in `docs/burmese.md` for the native reader.
+- **Not checked:** an iPhone; a real phone; phones without Google Play services, where the app cannot get messages; many people at once on the online server; a screen reader. The new Burmese sentences are in `docs/burmese.md` for the native reader.
 
 **Free limits** (read on 2026-12-27; none of these pages asks for a card):
 
@@ -139,11 +139,23 @@ So 500 people can each get about 50 messages a day, and 5,000 people about 5. Th
 **What only you can do:**
 
 1. ~~Say yes to putting the server online in your Cloudflare account.~~ Done.
-2. Create a free Firebase project with an Android app named `app.vercel.quakesbycountry` (it was `app.vercel.myanmarquakes` until the site got its new name; a project made with the old one needs a second Android app), and save its `google-services.json` in `mobile/`. Its service account key goes to Cloudflare as a secret, never into the repository or a chat.
+2. ~~Create a free Firebase project and give its key to the server.~~ Done on 2026-12-28: project `quakesbycountry`, Android app `app.vercel.quakesbycountry`. The key is at Cloudflare as a secret, never in the repository or a chat.
 
 "Did you feel it?" joins the app after it works on the website.
 
 **Checked on this Mac:** Xcode 27.3 with iPhone simulators, and Android Studio with one emulator, are installed. Expo 58 needs Xcode 26.4 or newer, and runs on iOS 16.4 and Android 7 or newer.
+
+### 6. Review and release
+
+**Published on 2026-12-28,** after a test on a real phone.
+
+- **Version 1.0.0** is built and signed with a key of our own. The file has 50 MB and runs on phones with 32 and 64 bits. How to build it is in [`mobile/README.md`](../mobile/README.md).
+- Tried in the emulator with the live website and server: the first start opened the country of the visitor, changing to Japan, all four entries of the bar, and starting in airplane mode.
+- **Notifications work,** with the Firebase project `quakesbycountry`. The first message came about a second later, on the lock screen while the app was closed, and also while it was open. A touch on it opened the right page, and turning them off deleted the entry on the server.
+- Found and fixed: while the app is open, `expo-notifications` 58.1 drops messages like ours, so the app shows them itself (`mobile/src/alerts/message-taps.tsx`).
+- **Not checked:** a message about an earthquake on Android (it takes the way of the first message, and the queue before it was tried with Chrome), an old phone, a screen reader.
+- **On a real phone:** the first message arrived, and the app found the location.
+- To put a made-up message into the online queue, a small helper has to run at Cloudflare. A producer in `wrangler dev` with `"remote": true` answers "queued", but nothing arrives.
 
 ## Decisions
 
